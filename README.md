@@ -8,6 +8,7 @@ Use Node.js 24.12 or newer and npm. Run these commands from the project root and
 
 ```sh
 npm ci
+npm exec -- playwright install chromium --only-shell
 npm run dev
 ```
 
@@ -15,7 +16,10 @@ npm run dev
 | --- | --- |
 | `npm run dev` | Start the development server |
 | `npm run typecheck` | Check TypeScript without emitting files |
-| `npm test` | Test validation, search, discovery, classification, caching and management offline |
+| `npm test` | Run offline tests, including Chromium menu fixtures |
+| `npm run screenshots -- repo-name` | Capture or retry one project, or supply several names separated by spaces |
+| `npm run screenshots -- --force repo-name` | Refresh all four views for one project |
+| `npm run screenshots` | Process all accepted projects incrementally |
 | `npm run discover` | Read public repository metadata for the configured source account |
 | `npm run discover -- --gh` | Refresh discovery with the GitHub CLI session |
 | `npm run classify` | Inspect deployed projects and source trees, write the report and populate the catalogue |
@@ -78,11 +82,35 @@ The site reads `public/data/catalogue.json` at runtime. The file starts with `sc
 | `createdAt` | UTC creation timestamp with seconds and a trailing Z, or null |
 | `lastIndexedRevision` | Inspected Git tree SHA or null when unavailable |
 | `indexingStatus` | `unknown`, `pending`, `indexed`, or `failed` |
+| `screenshots` (optional) | Map of attempted views to capture records, described below |
 
 `core/catalogue.ts` defines the types, runtime validators and search function. The frontend in `src/` shows a load error if the catalogue fails validation. Test fixtures stay in `tests/`.
+
+## Screenshots
+
+The browser install is required for screenshots and the browser tests. The frontend and build work without it. For a limited run, pass repository names or owner/name pairs. Omitting names selects the entire catalogue, including with `--force`. To repeat the initial five-project sample, run
+
+```sh
+npm run screenshots -- green-anchor brightobject clearharbor nexaero line-puzzle
+```
+
+Playwright processes one viewport at a time in a fresh headless Chromium context. It waits for load, fonts and decoded images, scrolls in half-screen steps for lazy content, returns to the top and settles transitions. It reduces motion and hides common cookie banners locally without accepting cookies. Sharp encodes WebPs under `public/screenshots/<owner>/<repo>/`.
+
+| View and filename stem | Dimensions | WebP quality |
+| --- | --- | --- |
+| `desktop` | Full page from a 1440 × 900 viewport | 80 |
+| `mobile` | Full page from a 390 × 844 touch viewport | 80 |
+| `mobile-menu` | Open navigation at 390 × 844 | 80 |
+| `thumbnail` | 560 × 350 from the desktop viewport | 74 |
+
+Each attempted view has a `status`, relative `path` (or null), source tree `revision` and deployed `url`. Unattempted views are absent. The grid lazy-loads thumbnails and links to full WebPs. Classification carries forward these records. The command skips current successes, retries failed or missing files, and refreshes views when the URL or indexed revision changes. Use `--force` for deployment changes independent of those fields.
+
+Menu detection scores visible controls using ARIA, labels, classes, header placement and icons. Verification requires at least two newly visible, unobscured navigation items on the same page. A missing toggle yields `not-applicable`. A nonworking toggle, timeout or loss of a previously captured menu yields `failed`. Icon-only controls, single-link menus, custom overlays and delayed content can require manual inspection. The viewport budget is 60 seconds, with a scroll guard around 30,000 pixels. WebP dimensions are limited to 16,383 pixels per side. Very tall pages can fail encoding.
+
+The command saves metadata after each project and exits nonzero on capture failures. A `failed` record can retain the last good path because each image is replaced only after successful encoding. Run the same command again to retry. A `success` record describes a completed capture, not a guarantee that every dynamic element rendered correctly.
 
 ## GitHub Pages
 
 Vite uses a relative base so the contents of `dist/` can be hosted at the domain root or a repository subpath. Keep the directory structure intact and serve over HTTP or HTTPS. The public JSON is available at `./data/catalogue.json` relative to the site entry page.
 
-Projects without an inspected source revision use `pending`. Discovery alone does not populate the catalogue. Synchronization, screenshot generation, deployment workflows, MCP and AI integration are outside this stage.
+Projects without an inspected source revision use `pending`. Discovery alone does not populate the catalogue. Synchronization, deployment workflows, MCP and AI integration are outside this stage.

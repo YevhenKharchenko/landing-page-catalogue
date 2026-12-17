@@ -22,7 +22,9 @@ async function main() {
   const projects = results.flatMap((result, i) => {
     const old = previous.get(result.fullName.toLowerCase())
     if (result.decision === 'accepted') {
-      return [project(repos[i], result.evidence.tree?.revision ?? old?.lastIndexedRevision ?? null)]
+      const entry = project(repos[i], result.evidence.tree?.revision ?? old?.lastIndexedRevision ?? null)
+      if (old?.screenshots && old.fullName === entry.fullName) entry.screenshots = old.screenshots
+      return [entry]
     }
     if (old && result.decision === 'needs review' && result.evidence.errors.length) return [old]
     return []

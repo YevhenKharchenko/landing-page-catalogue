@@ -7,7 +7,33 @@
       "deployedUrl": "https://yevhenkharchenko.github.io/green-anchor/",
       "createdAt": "2026-12-17T13:05:41Z",
       "lastIndexedRevision": "5366ea3b927ed8db0385d1cf44f2f8678db430f8",
-      "indexingStatus": "indexed"
+      "indexingStatus": "indexed",
+      "screenshots": {
+        "desktop": {
+          "revision": "5366ea3b927ed8db0385d1cf44f2f8678db430f8",
+          "url": "https://yevhenkharchenko.github.io/green-anchor/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/green-anchor/desktop.webp"
+        },
+        "thumbnail": {
+          "revision": "5366ea3b927ed8db0385d1cf44f2f8678db430f8",
+          "url": "https://yevhenkharchenko.github.io/green-anchor/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/green-anchor/thumbnail.webp"
+        },
+        "mobile": {
+          "revision": "5366ea3b927ed8db0385d1cf44f2f8678db430f8",
+          "url": "https://yevhenkharchenko.github.io/green-anchor/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/green-anchor/mobile.webp"
+        },
+        "mobile-menu": {
+          "revision": "5366ea3b927ed8db0385d1cf44f2f8678db430f8",
+          "url": "https://yevhenkharchenko.github.io/green-anchor/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/green-anchor/mobile-menu.webp"
+        }
+      }
     },
     {
       "fullName": "YevhenKharchenko/unitnode",
@@ -487,7 +513,33 @@
       "deployedUrl": "https://yevhenkharchenko.github.io/brightobject/",
       "createdAt": "2026-06-05T05:54:35Z",
       "lastIndexedRevision": "012718a4e2c26eeafa43c1e57b3d4f1819b2fae9",
-      "indexingStatus": "indexed"
+      "indexingStatus": "indexed",
+      "screenshots": {
+        "desktop": {
+          "revision": "012718a4e2c26eeafa43c1e57b3d4f1819b2fae9",
+          "url": "https://yevhenkharchenko.github.io/brightobject/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/brightobject/desktop.webp"
+        },
+        "thumbnail": {
+          "revision": "012718a4e2c26eeafa43c1e57b3d4f1819b2fae9",
+          "url": "https://yevhenkharchenko.github.io/brightobject/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/brightobject/thumbnail.webp"
+        },
+        "mobile": {
+          "revision": "012718a4e2c26eeafa43c1e57b3d4f1819b2fae9",
+          "url": "https://yevhenkharchenko.github.io/brightobject/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/brightobject/mobile.webp"
+        },
+        "mobile-menu": {
+          "revision": "012718a4e2c26eeafa43c1e57b3d4f1819b2fae9",
+          "url": "https://yevhenkharchenko.github.io/brightobject/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/brightobject/mobile-menu.webp"
+        }
+      }
     },
     {
       "fullName": "YevhenKharchenko/longbinary",
@@ -967,7 +1019,33 @@
       "deployedUrl": "https://yevhenkharchenko.github.io/clearharbor/",
       "createdAt": "2026-04-04T07:14:00Z",
       "lastIndexedRevision": "559c684a47530609d622f4b5bb8ceb61c2ba3b54",
-      "indexingStatus": "indexed"
+      "indexingStatus": "indexed",
+      "screenshots": {
+        "desktop": {
+          "revision": "559c684a47530609d622f4b5bb8ceb61c2ba3b54",
+          "url": "https://yevhenkharchenko.github.io/clearharbor/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/clearharbor/desktop.webp"
+        },
+        "thumbnail": {
+          "revision": "559c684a47530609d622f4b5bb8ceb61c2ba3b54",
+          "url": "https://yevhenkharchenko.github.io/clearharbor/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/clearharbor/thumbnail.webp"
+        },
+        "mobile": {
+          "revision": "559c684a47530609d622f4b5bb8ceb61c2ba3b54",
+          "url": "https://yevhenkharchenko.github.io/clearharbor/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/clearharbor/mobile.webp"
+        },
+        "mobile-menu": {
+          "revision": "559c684a47530609d622f4b5bb8ceb61c2ba3b54",
+          "url": "https://yevhenkharchenko.github.io/clearharbor/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/clearharbor/mobile-menu.webp"
+        }
+      }
     },
     {
       "fullName": "YevhenKharchenko/wideframe",
@@ -2015,7 +2093,33 @@
       "deployedUrl": "https://yevhenkharchenko.github.io/nexaero/",
       "createdAt": "2025-07-26T18:12:50Z",
       "lastIndexedRevision": "48f8fa42cb3c5a6b45febf024b2be2fd5dc3f2fd",
-      "indexingStatus": "indexed"
+      "indexingStatus": "indexed",
+      "screenshots": {
+        "desktop": {
+          "revision": "48f8fa42cb3c5a6b45febf024b2be2fd5dc3f2fd",
+          "url": "https://yevhenkharchenko.github.io/nexaero/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/nexaero/desktop.webp"
+        },
+        "thumbnail": {
+          "revision": "48f8fa42cb3c5a6b45febf024b2be2fd5dc3f2fd",
+          "url": "https://yevhenkharchenko.github.io/nexaero/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/nexaero/thumbnail.webp"
+        },
+        "mobile": {
+          "revision": "48f8fa42cb3c5a6b45febf024b2be2fd5dc3f2fd",
+          "url": "https://yevhenkharchenko.github.io/nexaero/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/nexaero/mobile.webp"
+        },
+        "mobile-menu": {
+          "revision": "48f8fa42cb3c5a6b45febf024b2be2fd5dc3f2fd",
+          "url": "https://yevhenkharchenko.github.io/nexaero/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/nexaero/mobile-menu.webp"
+        }
+      }
     },
     {
       "fullName": "YevhenKharchenko/consultaro",
@@ -2367,7 +2471,33 @@
       "deployedUrl": "https://yevhenkharchenko.github.io/line-puzzle/",
       "createdAt": "2024-08-22T17:19:24Z",
       "lastIndexedRevision": "bacf93171ea75940b1a0556bda49396ca1061fd8",
-      "indexingStatus": "indexed"
+      "indexingStatus": "indexed",
+      "screenshots": {
+        "desktop": {
+          "revision": "bacf93171ea75940b1a0556bda49396ca1061fd8",
+          "url": "https://yevhenkharchenko.github.io/line-puzzle/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/line-puzzle/desktop.webp"
+        },
+        "thumbnail": {
+          "revision": "bacf93171ea75940b1a0556bda49396ca1061fd8",
+          "url": "https://yevhenkharchenko.github.io/line-puzzle/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/line-puzzle/thumbnail.webp"
+        },
+        "mobile": {
+          "revision": "bacf93171ea75940b1a0556bda49396ca1061fd8",
+          "url": "https://yevhenkharchenko.github.io/line-puzzle/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/line-puzzle/mobile.webp"
+        },
+        "mobile-menu": {
+          "revision": "bacf93171ea75940b1a0556bda49396ca1061fd8",
+          "url": "https://yevhenkharchenko.github.io/line-puzzle/",
+          "status": "success",
+          "path": "screenshots/YevhenKharchenko/line-puzzle/mobile-menu.webp"
+        }
+      }
     }
   ]
 }

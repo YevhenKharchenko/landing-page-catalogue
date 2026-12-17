@@ -20,9 +20,32 @@ function link(text: string, href: string) {
 
 function projectCard(project: Project) {
   const card = document.createElement('li')
+  const shots = project.screenshots
+  const thumbnail = shots?.thumbnail?.path
+  if (thumbnail) {
+    const preview = document.createElement('img')
+    preview.loading = 'lazy'
+    preview.decoding = 'async'
+    preview.alt = project.fullName + ' desktop preview'
+    preview.width = 560
+    preview.height = 350
+    preview.src = import.meta.env.BASE_URL + thumbnail
+    const full = link('', import.meta.env.BASE_URL + (shots?.desktop?.path ?? thumbnail))
+    full.className = 'preview'
+    full.append(preview)
+    card.append(full)
+  }
   const title = document.createElement('h2')
   title.textContent = project.fullName
-  card.append(title, link('Repository', project.repositoryUrl))
+  card.append(title)
+  const views = document.createElement('div')
+  views.className = 'views'
+  for (const [kind, label] of [['desktop', 'Desktop'], ['mobile', 'Mobile'], ['mobile-menu', 'Menu']] as const) {
+    const path = shots?.[kind]?.path
+    if (path) views.append(link(label, import.meta.env.BASE_URL + path))
+  }
+  if (views.childElementCount) card.append(views)
+  card.append(link('Repository', project.repositoryUrl))
   if (project.deployedUrl) card.append(link('Website ↗', project.deployedUrl))
   return card
 }

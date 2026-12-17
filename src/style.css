@@ -81,6 +81,10 @@ ul {
 li { padding: 24px; overflow-wrap: anywhere; }
 li h2 { font-size: 20px; margin-bottom: 24px; }
 li a + a { margin-left: 20px; }
+.preview { display: block; margin: -16px -16px 18px; }
+.preview img { width: 100%; border-radius: 12px; margin: 0; }
+.views { margin: -8px 0 18px; }
+.views a { color: #a73a12; }
 
 @media (max-width: 680px) {
   .bar { height: 64px; }

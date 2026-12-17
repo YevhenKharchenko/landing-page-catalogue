@@ -10,6 +10,15 @@ export interface Catalogue {
   projects: Project[]
 }
 
+export const shotKinds = ['desktop', 'mobile', 'mobile-menu', 'thumbnail'] as const
+export type ShotKind = typeof shotKinds[number]
+export interface Shot {
+  status: 'success' | 'failed' | 'not-applicable'
+  path: string | null
+  revision: string | null
+  url: string | null
+}
+
 export interface Project {
   fullName: string
   repositoryUrl: string
@@ -17,6 +26,7 @@ export interface Project {
   createdAt: string | null
   lastIndexedRevision: string | null
   indexingStatus: 'unknown' | 'pending' | 'indexed' | 'failed'
+  screenshots?: Partial<Record<ShotKind, Shot>>
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -51,12 +61,25 @@ function isWebUrl(value: unknown): value is string {
   return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password
 }
 
+function validScreenshots(value: unknown, name: string) {
+  return isRecord(value) && Object.entries(value).every(([kind, shot]) => {
+    if (!shotKinds.some(k => k === kind) || !isRecord(shot)) return false
+    const expected = 'screenshots/' + name + '/' + kind + '.webp'
+    return (shot.revision === null || typeof shot.revision === 'string')
+      && (shot.url === null || isWebUrl(shot.url))
+      && ((shot.status === 'success' && shot.path === expected)
+        || (shot.status === 'failed' && (shot.path === null || shot.path === expected))
+        || (shot.status === 'not-applicable' && kind === 'mobile-menu' && shot.path === null))
+  })
+}
+
 function isProject(value: unknown): value is Project {
   if (!isRecord(value) || !isFullName(value.fullName)) return false
   const { repositoryUrl, deployedUrl, createdAt, lastIndexedRevision, indexingStatus } = value
   return typeof repositoryUrl === 'string'
     && repositoryUrl.toLowerCase() === 'https://github.com/' + value.fullName.toLowerCase()
     && (deployedUrl === null || isWebUrl(deployedUrl))
+    && (value.screenshots === undefined || validScreenshots(value.screenshots, value.fullName))
     && (createdAt === null || (typeof createdAt === 'string'
       && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(createdAt)
       && Number.isFinite(Date.parse(createdAt))))

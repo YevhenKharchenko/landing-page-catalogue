@@ -59,5 +59,6 @@ Keep the catalogue's data schema stable, documented and usable independently of 
 - Add focused tests for data validation, filtering, classification and override behavior as applicable.
 - Run available tests, type checking and production build before reporting completion. Do not claim commands succeeded unless actually run.
 - Update README with setup, commands, configuration and limitations.
+- After each development stage, update `PROGRESS.md` with completed work, key technical decisions, verification results, known limitations and the next planned stage. Keep it concise and label unconfirmed plans as proposed.
 - Do not commit, push, deploy, change GitHub settings or modify source repositories unless explicitly requested.
 - If necessary information is missing, report it and ask rather than inventing data. Summarize changes, checks, limitations and next steps.

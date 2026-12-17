@@ -10,6 +10,7 @@
     "discover": "node scripts/discover.ts",
     "classify": "node scripts/classify.ts",
     "catalogue": "node scripts/catalogue.ts",
+    "screenshots": "node scripts/screenshots.ts",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
@@ -18,6 +19,8 @@
   "devDependencies": {
     "@octokit/rest": "^22.0.1",
     "@types/node": "^24.19.5",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"
   }
