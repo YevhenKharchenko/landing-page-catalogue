@@ -15,7 +15,13 @@ npm run dev
 | --- | --- |
 | `npm run dev` | Start the development server |
 | `npm run typecheck` | Check TypeScript without emitting files |
-| `npm test` | Run Node's test runner against the schemas and search logic |
+| `npm test` | Test validation, search, discovery, classification, caching and management offline |
+| `npm run discover` | Read public repository metadata for the configured source account |
+| `npm run discover -- --gh` | Refresh discovery with the GitHub CLI session |
+| `npm run classify` | Inspect deployed projects and source trees, write the report and populate the catalogue |
+| `npm run classify -- --pages-only` | Use public page HTML and any cached trees without GitHub API calls |
+| `npm run catalogue -- add repo-name` | Include a discovered Pages project |
+| `npm run catalogue -- remove repo-name` | Exclude a discovered project |
 | `npm run build` | Create the production site in `dist/` |
 | `npm run preview` | Serve the latest build locally |
 
@@ -23,7 +29,42 @@ npm run dev
 
 `catalogue.config.json` is user-maintained and stays outside the public site. Version 1 requires `schemaVersion: 1`, a `sourceAccount` (GitHub account name or `null` while unset), and two arrays, `include` and `exclude`. Use full `owner/name` strings. A name may appear only once across both lists, ignoring case.
 
-These lists reserve manual overrides for future discovery. Changing configuration has no effect on the current grid. No credentials are needed.
+Discovery ignores both lists and leaves the public grid unchanged. Classification applies overrides after automatic decisions. The management commands update the lists and catalogue immediately, accept a short name or full name, and remove the opposite override. Repeating a command is safe. Adding requires a known Pages deployment. Delete the corresponding override and rerun classification to restore automatic handling. No command changes source repositories.
+
+## Repository discovery
+
+Set `sourceAccount` in `catalogue.config.json` and run `npm run discover`. Octokit follows GitHub's pagination links with 100 repositories per page. The command keeps all public repositories owned by the account, including forks and archived projects. It sorts by creation time, newest first, with missing dates last. It never checks legal files, applies a date cutoff, clones projects or writes to GitHub.
+
+Public discovery works without credentials. To use authentication, supply `GITHUB_TOKEN` in the shell environment before running the command. Use read-only access and grant Pages read permission if needed for site lookups. The script does not load a .env file. Keep tokens out of configuration and client-side variables.
+
+Open [the local report](discovery/repositories.json) after a successful run. This Git-ignored file stays outside the production build. Its version 1 format includes the account, UTC discovery time, `listingComplete`, summary counts, failures and a `repositories` array. Records include the repository name and URL, description, language, default branch, timestamps, fork and archive flags, homepage and Pages metadata.
+
+- `hasPages` comes from GitHub's `has_pages` flag. It indicates enablement, not build success or current availability.
+- For enabled sites, `urlSource: "homepage"` means the supplied repository homepage matches the account's HTTPS GitHub Pages host and expected repository path. Discovery does not probe live sites.
+- For missing or nonstandard homepages, discovery requests the Pages API's `html_url` (`urlSource: "pages-api"`). If inaccessible, the deployment URL stays null. A 404 on this endpoint can mean insufficient access.
+
+Incomplete runs exit with code 1 and write `discovery/repositories.partial.json`, preserving the last complete report. Check the command's printed path to identify the current run. If pagination fails, counts cover only fetched repositories. Individual Pages failures leave other records intact. Rate limits stop further requests and include a UTC retry time when GitHub provides one. Rerun after the limit resets or correct the token for authentication errors.
+
+## Classification and review
+
+Start with a complete discovery report. For the full run, install GitHub CLI, check the active github.com session with `gh auth status`, then run `npm run classify`. Set `GH_PATH` to the executable path if it is outside PATH. The script captures `gh auth token` in memory for Octokit. It never sends credentials to deployed pages. Source inspection uses read-only recursive Git tree requests on the default branch.
+
+The public fallback `npm run classify -- --pages-only` also writes the catalogue. It skips new tree requests, so unlinked documents may go undetected. Live HTML inspection is limited to the owner's HTTPS github.io host and does not follow redirects. The parser checks local document links in static markup, without running JavaScript or checking the destination contents.
+
+The sample included the modular `src/index.html` and footer partials of green-anchor, nexaero and line-puzzle, plus older root-level templates such as goodlyfe. The rules in `core/classification.ts` use the following evidence.
+
+- Pages-disabled repositories are rejected separately. Missing status or URL requires review.
+- A footer with multiple sections or a modular source layout plus a legal document supports acceptance. One HTML or PDF document suffices, including shared PDFs with page fragments, alternate filenames and mixed formats. Empty links are ignored.
+- Creation dates provide context around the August 2024 sample. A newer modular multi-section site can qualify without legal files. Older projects with legal evidence can still qualify. Coursework and older projects lacking landing-page structure and legal evidence are rejected. Ambiguous evidence goes to review.
+- A Vite starter with the default New App Template title, a Vite promo partial, no footer and no legal documents is rejected even if it has several HTML partials.
+- The expected 298 is a comparison value only. Overrides take precedence. The report is a snapshot of the last classification run.
+
+Local files under `discovery/` are ignored by Git.
+
+- [Classification report](discovery/classification.json) contains the deployed-only summary, uncertain list and per-repository evidence, reasons, automatic and final decisions for the whole account.
+- [Inspection cache](discovery/inspections.json) stores successful evidence by repository, push timestamp, branch and site URL. Rerun discovery before classification to pick up pushes. Remove the cache to force fresh checks if deployment content changes independently. Failed inspections are retried on the next run.
+
+An incomplete authenticated tree pass leaves the catalogue unchanged. Check GitHub CLI access and rate limits before retrying. Manual changes still apply without a network connection when a complete discovery file is available.
 
 ## Catalogue format
 
@@ -35,7 +76,7 @@ The site reads `public/data/catalogue.json` at runtime. The file starts with `sc
 | `repositoryUrl` | Canonical `https://github.com/{owner}/{name}` URL |
 | `deployedUrl` | Verified HTTP or HTTPS website URL without credentials, or null |
 | `createdAt` | UTC creation timestamp with seconds and a trailing Z, or null |
-| `lastIndexedRevision` | Nonempty source revision string or null |
+| `lastIndexedRevision` | Inspected Git tree SHA or null when unavailable |
 | `indexingStatus` | `unknown`, `pending`, `indexed`, or `failed` |
 
 `core/catalogue.ts` defines the types, runtime validators and search function. The frontend in `src/` shows a load error if the catalogue fails validation. Test fixtures stay in `tests/`.
@@ -44,4 +85,4 @@ The site reads `public/data/catalogue.json` at runtime. The file starts with `sc
 
 Vite uses a relative base so the contents of `dist/` can be hosted at the domain root or a repository subpath. Keep the directory structure intact and serve over HTTP or HTTPS. The public JSON is available at `./data/catalogue.json` relative to the site entry page.
 
-This stage has no deployment workflow, discovery, synchronization, CLI, screenshot generation, MCP or AI integration. The directories `scripts/` and `public/screenshots/` are placeholders. The catalogue remains empty until real records are supplied.
+Projects without an inspected source revision use `pending`. Discovery alone does not populate the catalogue. Synchronization, screenshot generation, deployment workflows, MCP and AI integration are outside this stage.

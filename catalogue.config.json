@@ -2,5 +2,16 @@
   "schemaVersion": 1,
   "sourceAccount": "YevhenKharchenko",
   "include": [],
-  "exclude": []
+  "exclude": [
+    "YevhenKharchenko/grid-cat-house",
+    "YevhenKharchenko/figma-land",
+    "YevhenKharchenko/asana",
+    "YevhenKharchenko/mntn",
+    "YevhenKharchenko/owl-labs",
+    "YevhenKharchenko/goodlyfe",
+    "YevhenKharchenko/robinhood",
+    "YevhenKharchenko/clerksy",
+    "YevhenKharchenko/simply-chocolate-4-6",
+    "YevhenKharchenko/simply-chocolate-1-3"
+  ]
 }
