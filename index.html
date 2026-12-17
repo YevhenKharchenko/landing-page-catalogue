@@ -25,23 +25,48 @@
       </div>
     </header>
     <main class="wrap">
-      <div class="toolbar">
-        <h1>Landing pages <span id="count"></span></h1>
+      <h1>Landing pages <span id="count" aria-live="polite"></span></h1>
+      <form>
+        <fieldset class="toolbar" disabled>
         <label>
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
           </svg>
-          <input type="search" aria-label="Search projects" placeholder="Search projects…" disabled />
+          <input type="search" aria-label="Search repositories" placeholder="Search repositories…" />
         </label>
-      </div>
-      <div aria-live="polite">
+        <select id="legal" aria-label="Legal document format"><option value="">All legal formats</option></select>
+        <select id="year" aria-label="Creation year"><option value="">All years</option></select>
+        <select id="sort" aria-label="Sort projects">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az">Name A–Z</option>
+          <option value="za">Name Z–A</option>
+        </select>
+        <button type="reset">Reset filters</button>
+        </fieldset>
+      </form>
+      <div>
         <ul></ul>
-        <section>
+        <section role="status">
           <img src="./src/pages.svg" width="240" height="156" alt="" />
           <h2>Loading catalogue…</h2>
           <p></p>
         </section>
       </div>
+      <nav aria-label="Project pages"></nav>
+      <aside hidden aria-label="Comparison selection">
+        <div id="selection"></div>
+        <button id="clear">Clear</button>
+        <button id="compare"></button>
+      </aside>
     </main>
+    <dialog aria-labelledby="heading">
+      <div class="controls">
+        <h2 id="heading"></h2>
+        <div id="views"></div>
+        <button id="close" autofocus>Close ×</button>
+      </div>
+      <div id="columns"></div>
+    </dialog>
   </body>
 </html>

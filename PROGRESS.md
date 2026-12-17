@@ -6,15 +6,21 @@
 2. **Discovery.** Octokit paginated all 358 public repositories. Discovery reports stay separate from the public catalogue. GitHub Pages was enabled on 331 repositories.
 3. **Classification and management.** Inspected all 331 deployed trees without errors. Cached source and page evidence yielded 296 accepted, 35 rejected (including 10 manual exclusions) and 0 awaiting review. Add/remove commands persist overrides in `catalogue.config.json` and leave source repositories untouched.
 4. **Screenshot pilot.** Playwright and Sharp generated desktop, mobile, open-menu and thumbnail WebPs for five projects. Captures run sequentially, retry failures and preserve previous images. The grid lazy-loads thumbnails and links to full-size views.
-5. **Full screenshot verification.** All 296 projects have all four views. Retried only the failed `trueanchor` desktop and thumbnail captures. The other 1,182 files retained their SHA-256 hashes and modification times.
+   **Full screenshot verification.** All 296 projects have all four views. Retried only the failed `trueanchor` desktop and thumbnail captures. The other 1,182 files retained their SHA-256 hashes and modification times.
+5. **Browsing and comparison.** Added 24-project pages, date and name sorting, year and legal filters, reset and counts. Native dialogs preserve the grid and load only the requested screenshot type. Compare two or three selections across pages with synchronized views and metadata.
+6. **Incremental synchronization and Pages workflow.** Added `npm run sync`, tracked inspection state for clean runners, retry handling, content-aware writes and build-time exclusions. Daily and manual syncs conditionally commit generated files and deploy in the same serialized workflow. Main pushes build and deploy directly.
 
 ## Verification and limitations
 
-- All 18 tests, type checking and the production build passed. Under a local repository subpath, all 296 thumbnail previews loaded and all 1,184 image responses matched their source files.
+- All 22 tests, type checking and the production build passed. Offline sync tests cover new and changed sources, retries, outages and exclusions. Chromium verified the production build under a subpath with JSON, thumbnails and all three full views.
+- Three live local syncs found 358 repositories, 331 Pages sites and 296 published projects. Both repeats skipped 321 candidates after 10 exclusions, inspected zero and captured zero. All 1,191 checked files retained hashes and modification times.
+- Workflow YAML parsed locally. Hosted Actions, branch permissions and Pages deployment remain unverified. No GitHub settings were changed. Deployment-only changes may require forced capture. Missing projects are retained until explicitly excluded.
+- Optional legal formats come from revision-matched classification evidence (272 HTML, 23 PDF, 1 mixed). Extensions indicate observed formats only. Missing evidence stays unknown. Selection and filters reset on reload.
+- During screenshot verification under a local repository subpath, all 296 thumbnail previews loaded and all 1,184 image responses matched their source files.
 - The 1,184 WebPs total 210,522,804 bytes. Each type has 296 successes, no failures and no missing files. All images decoded and passed dimension and blank-image checks. All 296 open menus differed from their closed views and showed navigation on visual review.
 - Spot checks of short pages, low-detail regions and footers found no obvious truncation. Automated checks cannot confirm every dynamic element rendered.
 - Review found no evidence for adding two more projects to reach the expected 298. The catalogue remains at 296.
 
 ## Proposed next stage
 
-Add incremental synchronization that preserves manual overrides and refreshes screenshots for changed projects.
+After authorization, verify the first hosted workflow run, Pages permissions and published subpath.

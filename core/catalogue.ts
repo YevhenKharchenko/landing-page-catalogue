@@ -19,7 +19,10 @@ export interface Shot {
   url: string | null
 }
 
+export const legalFormats = ['HTML', 'PDF', 'Mixed', 'Unknown'] as const
+
 export interface Project {
+  legalFormat?: typeof legalFormats[number]
   fullName: string
   repositoryUrl: string
   deployedUrl: string | null
@@ -79,6 +82,7 @@ function isProject(value: unknown): value is Project {
   return typeof repositoryUrl === 'string'
     && repositoryUrl.toLowerCase() === 'https://github.com/' + value.fullName.toLowerCase()
     && (deployedUrl === null || isWebUrl(deployedUrl))
+    && (value.legalFormat === undefined || legalFormats.some(format => format === value.legalFormat))
     && (value.screenshots === undefined || validScreenshots(value.screenshots, value.fullName))
     && (createdAt === null || (typeof createdAt === 'string'
       && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(createdAt)

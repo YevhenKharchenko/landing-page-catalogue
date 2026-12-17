@@ -1,0 +1,93 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { chromium } from 'playwright'
+import { createServer } from 'vite'
+import { browse } from '../core/browse.ts'
+import { isCatalogue, type Project } from '../core/catalogue.ts'
+import { legalFormat, inspectHtml, inspectTree } from '../core/evidence.ts'
+
+test('format combines legal links and files and preserves unknowns', () => {
+  const page = inspectHtml('<a href="terms.PDF#conditions">Terms</a>')
+  const tree = inspectTree(['privacy.htm'], 'rev')
+  assert.equal(legalFormat({ errors: [] }), 'Unknown')
+  assert.equal(legalFormat({ page, errors: [] }), 'PDF')
+  assert.equal(legalFormat({ tree, errors: [] }), 'HTML')
+  assert.equal(legalFormat({ page, tree, errors: [] }), 'Mixed')
+})
+
+test('filter and sort before pagination, with missing dates last', () => {
+  const projects: Project[] = Array.from({ length: 26 }, (_, i) => ({
+    fullName: 'fixture/site' + i, repositoryUrl: 'https://github.com/fixture/site' + i,
+    createdAt: i ? new Date(Date.UTC(2025, 0, i)).toISOString() : null,
+    legalFormat: i ? 'HTML' : undefined, indexingStatus: 'unknown',
+    deployedUrl: null, lastIndexedRevision: null,
+  }))
+  assert.equal(browse(projects).items.length, 24)
+  assert.deepEqual(browse(projects, { page: 2 }).items, [projects[1], projects[0]])
+  assert.deepEqual(browse(projects, { sort: 'oldest', page: 3 }).items, [projects[25], projects[0]])
+  assert.equal(browse(projects, { query: 'SITE2', year: '2025', legal: 'HTML' }).total, 7)
+  assert.equal(browse(projects, { legal: 'Unknown' }).items[0], projects[0])
+  assert.equal(browse(projects, { sort: 'az' }).items[0], projects[0])
+  assert.equal(browse(projects, { sort: 'za' }).items[0], projects[9])
+  assert.ok(!isCatalogue({ schemaVersion: 1, projects: [{ ...projects[0], legalFormat: 'doc' }] }))
+})
+
+test('Chromium browses under a subpath and requests only selected views', async t => {
+  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
+  assert.ok(isCatalogue(data))
+  if (data.projects.length < 26 || !data.projects.every(p => p.screenshots?.['mobile-menu']?.path)) {
+    return t.skip('Requires a multi-page catalogue with menu captures')
+  }
+  const server = await createServer({ base: '/index-test/', server: { host: '127.0.0.1', port: 0 } })
+  t.after(() => server.close())
+  await server.listen()
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 1366, height: 820 } })
+  page.setDefaultTimeout(6000)
+  const requests: string[] = []
+  page.on('request', request => {
+    if (request.url().endsWith('.webp')) requests.push(request.url())
+  })
+  await page.goto(server.resolvedUrls!.local[0])
+  await page.waitForSelector('li img')
+  assert.equal(await page.locator('li').count(), 24)
+  assert.ok(requests.every(url => url.endsWith('/thumbnail.webp')))
+  const boxes = page.getByRole('checkbox')
+  await boxes.first().check()
+  await page.fill('input[type=search]', 'a')
+  await page.selectOption('#legal', 'HTML')
+  await page.selectOption('#sort', 'az')
+  await page.selectOption('nav select', '2')
+  const first = await page.locator('li h2').first().innerText()
+  await page.locator('.preview').first().click()
+  const images = page.locator('dialog img')
+  await images.first().evaluate((img: HTMLImageElement) => img.decode())
+  assert.ok(requests.every(url => /\/(thumbnail|desktop)\.webp$/.test(url)))
+  await page.click('[value=mobile]')
+  assert.match(await page.locator('dialog a').last().getAttribute('href') ?? '', /mobile.webp$/)
+  await page.keyboard.press('Escape')
+  assert.equal(await page.inputValue('input[type=search]'), 'a')
+  assert.equal(await page.inputValue('#legal'), 'HTML')
+  assert.equal(await page.inputValue('nav select'), '2')
+  assert.equal(await page.locator('li h2').first().innerText(), first)
+  await page.locator('li input:not(:checked)').first().check()
+  await page.locator('li input:not(:checked)').first().check()
+  assert.ok(await boxes.nth(4).isDisabled())
+  await page.click('#compare')
+  await page.click('[value=mobile-menu]')
+  assert.equal(await images.count(), 3)
+  await images.evaluateAll(async nodes => Promise.all(nodes.map(node => (node as HTMLImageElement).decode())))
+  assert.ok((await images.evaluateAll(nodes => nodes.map(n => n.getAttribute('src')))).every(src => src?.endsWith('/mobile-menu.webp')))
+  await page.setViewportSize({ width: 375, height: 750 })
+  assert.ok(await page.locator('#columns').evaluate(el => el.scrollWidth > el.clientWidth))
+  await page.click('#close')
+  await page.click('#clear')
+  assert.equal(await page.evaluate(() => document.body.scrollWidth), 375)
+  await page.fill('input[type=search]', 'no match / /')
+  assert.equal(await page.innerText('#count'), '0')
+  await page.click('[type=reset]')
+  await page.waitForSelector('li')
+  assert.equal(await page.innerText('#count'), String(data.projects.length))
+})

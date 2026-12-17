@@ -1,4 +1,5 @@
 import { classify, project } from '../core/classification.ts'
+import { legalFormat } from '../core/evidence.ts'
 import { github, inspect } from './inspect.ts'
 import { inputs, save, saveCatalogue } from './files.ts'
 
@@ -23,6 +24,7 @@ async function main() {
     const old = previous.get(result.fullName.toLowerCase())
     if (result.decision === 'accepted') {
       const entry = project(repos[i], result.evidence.tree?.revision ?? old?.lastIndexedRevision ?? null)
+      entry.legalFormat = legalFormat(result.evidence)
       if (old?.screenshots && old.fullName === entry.fullName) entry.screenshots = old.screenshots
       return [entry]
     }

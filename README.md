@@ -2,6 +2,14 @@
 
 Page Index is a static catalogue built with Vite and vanilla TypeScript. Search matches any part of a repository's full name, ignoring case and surrounding whitespace. The grid links to each repository and to its website when available.
 
+## Browsing and comparison
+
+The grid shows 24 projects per page, newest first. Sort by creation time or repository name in either direction. Unknown dates sort last. Combine search with creation year and legal format. The count covers all matches. Changing a control returns to page one. Reset filters restores the initial search, filters and sort.
+
+Open a thumbnail to inspect Desktop, Mobile or Mobile menu. Only the active view loads full screenshots. Full size opens the original WebP in a new tab. Close or press Escape to return to the same grid position.
+
+Check Compare on two or three projects, even across pages or filters. The selection bar lets you remove individual projects or clear all. Comparison switches all columns together. Scroll horizontally on narrow screens. Missing captures have placeholders. Search and selection live in memory and reset on reload.
+
 ## Local setup
 
 Use Node.js 24.12 or newer and npm. Run these commands from the project root and open the local URL printed by Vite.
@@ -16,10 +24,11 @@ npm run dev
 | --- | --- |
 | `npm run dev` | Start the development server |
 | `npm run typecheck` | Check TypeScript without emitting files |
-| `npm test` | Run offline tests, including Chromium menu fixtures |
+| `npm test` | Run offline tests, including Chromium menu fixtures and catalogue browsing under a subpath |
 | `npm run screenshots -- repo-name` | Capture or retry one project, or supply several names separated by spaces |
 | `npm run screenshots -- --force repo-name` | Refresh all four views for one project |
 | `npm run screenshots` | Process all accepted projects incrementally |
+| `npm run sync` | Discover repositories, inspect changes and retry outstanding screenshots locally |
 | `npm run discover` | Read public repository metadata for the configured source account |
 | `npm run discover -- --gh` | Refresh discovery with the GitHub CLI session |
 | `npm run classify` | Inspect deployed projects and source trees, write the report and populate the catalogue |
@@ -34,6 +43,16 @@ npm run dev
 `catalogue.config.json` is user-maintained and stays outside the public site. Version 1 requires `schemaVersion: 1`, a `sourceAccount` (GitHub account name or `null` while unset), and two arrays, `include` and `exclude`. Use full `owner/name` strings. A name may appear only once across both lists, ignoring case.
 
 Discovery ignores both lists and leaves the public grid unchanged. Classification applies overrides after automatic decisions. The management commands update the lists and catalogue immediately, accept a short name or full name, and remove the opposite override. Repeating a command is safe. Adding requires a known Pages deployment. Delete the corresponding override and rerun classification to restore automatic handling. No command changes source repositories.
+
+## Incremental synchronization
+
+After local setup, set `sourceAccount`, supply a read-only `GITHUB_TOKEN` or sign in with GitHub CLI, then run `npm run sync`. The environment token takes precedence. The local command never runs Git or deploys. Run one writer at a time in a checkout.
+
+Every run lists all pages of public repositories. The tracked `sync-state.json` keeps successful checks outside the public site so clean CI runners can skip unchanged candidates, including rejected ones. Keep it with the generated catalogue. A missing state file rebuilds decisions from available inspection evidence. The sync checks push time, default branch, deployment URL, manual inclusion, indexed revision and status. A push can cause reinspection even when the default tree is identical. Only missing, failed or outdated views need capture. If a deployment changes independently of its URL and source revision, use `npm run screenshots -- --force repo-name`.
+
+Explicit exclusions apply even during discovery outages. Successful rejections remove entries. Missing repositories, unavailable deployments, incomplete inspections and uncertain decisions retain existing entries for review. Use an exclusion to retire a stale entry. Existing image files remain on disk and may still be accessible by URL. New manual inclusions need an accessible Pages deployment and successful inspection. The homepage inspector currently accepts only the owner's HTTPS GitHub Pages host.
+
+The last changed batch and its reasons are in `discovery/sync-inspections.json`. Identical discovery snapshots keep their original timestamp. Exit code 2 reports partial progress, including failed captures. Successful work is saved, failed checks remain eligible for retry and previous images survive. Check the printed failures and retry after any rate limit resets. Exit code 1 indicates a fatal error.
 
 ## Repository discovery
 
@@ -51,7 +70,7 @@ Incomplete runs exit with code 1 and write `discovery/repositories.partial.json`
 
 ## Classification and review
 
-Start with a complete discovery report. For the full run, install GitHub CLI, check the active github.com session with `gh auth status`, then run `npm run classify`. Set `GH_PATH` to the executable path if it is outside PATH. The script captures `gh auth token` in memory for Octokit. It never sends credentials to deployed pages. Source inspection uses read-only recursive Git tree requests on the default branch.
+Start with a complete discovery report. For the full run, supply `GITHUB_TOKEN` or check the active github.com session with `gh auth status`, then run `npm run classify`. Set `GH_PATH` to the executable path if it is outside PATH. Without an environment token the script captures `gh auth token` in memory for Octokit. It never sends credentials to deployed pages. Source inspection uses read-only recursive Git tree requests on the default branch.
 
 The public fallback `npm run classify -- --pages-only` also writes the catalogue. It skips new tree requests, so unlinked documents may go undetected. Live HTML inspection is limited to the owner's HTTPS github.io host and does not follow redirects. The parser checks local document links in static markup, without running JavaScript or checking the destination contents.
 
@@ -72,7 +91,7 @@ An incomplete authenticated tree pass leaves the catalogue unchanged. Check GitH
 
 ## Catalogue format
 
-The site reads `public/data/catalogue.json` at runtime. The file starts with `schemaVersion: 1` and an empty `projects` array. Each project requires all fields below. Use JSON `null` for unavailable nullable values.
+The site reads `public/data/catalogue.json` at runtime. It contains `schemaVersion: 1` and a `projects` array. Each project requires all fields below. Use JSON `null` for unavailable nullable values.
 
 | Field | Version 1 value |
 | --- | --- |
@@ -83,6 +102,9 @@ The site reads `public/data/catalogue.json` at runtime. The file starts with `sc
 | `lastIndexedRevision` | Inspected Git tree SHA or null when unavailable |
 | `indexingStatus` | `unknown`, `pending`, `indexed`, or `failed` |
 | `screenshots` (optional) | Map of attempted views to capture records, described below |
+| `legalFormat` (optional) | Detected legal document format |
+
+Classification also writes optional `legalFormat` from detected legal links and source files. Values are `HTML`, `PDF`, `Mixed` (both detected) and `Unknown` (also used in the UI for absent fields). This describes observed file extensions. It cannot confirm completeness, document content or availability. Older records and manual additions can lack this field until classification runs.
 
 `core/catalogue.ts` defines the types, runtime validators and search function. The frontend in `src/` shows a load error if the catalogue fails validation. Test fixtures stay in `tests/`.
 
@@ -113,4 +135,12 @@ The command saves metadata after each project and exits nonzero on capture failu
 
 Vite uses a relative base so the contents of `dist/` can be hosted at the domain root or a repository subpath. Keep the directory structure intact and serve over HTTP or HTTPS. The public JSON is available at `./data/catalogue.json` relative to the site entry page.
 
-Projects without an inspected source revision use `pending`. Discovery alone does not populate the catalogue. Synchronization, deployment workflows, MCP and AI integration are outside this stage.
+Projects without an inspected source revision use `pending`. Discovery alone does not populate the catalogue. The postbuild step also filters excluded entries from the built JSON so config-only pushes take effect immediately.
+
+### Actions workflow
+
+[Catalogue](.github/workflows/catalogue.yml) runs daily at 04:17 UTC and on manual dispatch from `main`. Pushes to `main` go directly to build and deployment. One workflow concurrency group serializes all three triggers. The sync job uses the built-in `GITHUB_TOKEN`, skips the catalogue repository itself unless manually included, and pushes only changed catalogue JSON, sync state and screenshot WebPs. It never force-pushes. A concurrent update to main may require another run.
+
+Build checks out main after sync, type-checks and uploads `dist/`. Deployment runs directly in the same workflow, independent of any push event from the bot. Partial runs publish valid progress and flag the run for retry. Fatal sync or build errors block that deployment.
+
+Before enabling publication, select **GitHub Actions** as the [Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). Repository rules must permit the workflow to push generated changes to main and the `github-pages` environment to deploy from main. Only the sync job requests contents write access. Only deployment requests Pages write and OIDC permissions. No personal token is required in CI. Pages metadata for other repositories can be unavailable to the built-in token.

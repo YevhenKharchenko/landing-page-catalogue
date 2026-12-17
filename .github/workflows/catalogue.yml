@@ -1,0 +1,99 @@
+name: Catalogue
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: catalogue-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  sync:
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      partial: ${{ steps.refresh.outputs.partial }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm exec -- playwright install --with-deps chromium --only-shell
+      - name: Refresh catalogue
+        id: refresh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          status=0
+          npm run sync || status=$?
+          if [ "$status" = 2 ]; then
+            echo "::warning::Partial sync. Publishing valid progress before reporting failures."
+            echo "partial=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$status"
+          fi
+      - name: Save generated changes only
+        run: |
+          git add -- sync-state.json public/data/catalogue.json ':(glob)public/screenshots/**/*.webp'
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh landing page catalogue"
+          git push origin HEAD:main
+
+  build:
+    needs: sync
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || needs.sync.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: [sync, build]
+    if: always() && !cancelled() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: pages
+      - name: Flag partial synchronization
+        if: needs.sync.outputs.partial == 'true'
+        run: |
+          echo "::error::Some projects need a retry. See the sync job."
+          exit 1

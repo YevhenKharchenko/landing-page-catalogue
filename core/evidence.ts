@@ -37,3 +37,14 @@ export interface Evidence {
   tree?: ReturnType<typeof inspectTree>
   errors: string[]
 }
+
+export function legalFormat({ page, tree }: Evidence) {
+  const paths = [...(page?.links ?? []), ...(tree?.legalFiles ?? [])]
+    .map(path => path.split(/[?#]/)[0])
+  const html = paths.some(path => /\.html?$/i.test(path))
+  const pdf = paths.some(path => /\.pdf$/i.test(path))
+  if (html && pdf) return 'Mixed'
+  if (html) return 'HTML'
+  if (pdf) return 'PDF'
+  return 'Unknown'
+}

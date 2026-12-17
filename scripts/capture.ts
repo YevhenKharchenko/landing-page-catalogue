@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
-import { mkdir, rename, writeFile } from 'node:fs/promises'
+import { mkdir } from 'node:fs/promises'
+import { replaceChanged } from './files.ts'
 import type { Browser } from 'playwright'
 import sharp from 'sharp'
 import { shotKinds, type Project, type ShotKind } from '../core/catalogue.ts'
@@ -48,9 +49,7 @@ export async function capture(browser: Browser, project: Project, kinds: ShotKin
           if (kind === 'thumbnail') image.resize(560)
           const { data, info } = await image.webp({ quality: kind === 'thumbnail' ? 74 : 80 }).toBuffer({ resolveWithObject: true })
           const path = directory + '/' + kind + '.webp'
-          const temp = 'public/' + path + '.' + process.pid + '.tmp'
-          await writeFile(temp, data)
-          await rename(temp, 'public/' + path)
+          await replaceChanged('public/' + path, data)
           shots[kind] = { ...source, status: 'success', path }
           console.log(kind, info.width + 'x' + info.height, data.length, 'bytes')
         } catch (error) {

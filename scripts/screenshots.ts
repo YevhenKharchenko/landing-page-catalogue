@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { chromium } from 'playwright'
-import { isCatalogue } from '../core/catalogue.ts'
+import { isCatalogue, type Catalogue, type Project } from '../core/catalogue.ts'
 import { cataloguePath, saveCatalogue } from './files.ts'
 import { capture, pending } from './capture.ts'
 
@@ -16,24 +16,31 @@ async function main() {
     if (matches.length !== 1) throw new Error('Unknown or ambiguous project: ' + name)
     return matches[0]
   }))] : [...catalogue.projects]
-  const jobs = selected.map(project => ({ project, kinds: pending(project, !!values.force) }))
+  if (await screenshots(catalogue, selected, !!values.force)) process.exitCode = 1
+  console.log('Elapsed', ((performance.now() - start) / 1000).toFixed(1), 'seconds')
+}
+
+export async function screenshots(catalogue: Catalogue, selected: Project[], force = false) {
+  const jobs = selected.map(project => ({ project, kinds: pending(project, force) }))
     .filter(job => job.kinds.length)
-  if (!jobs.length) return console.log('All selected screenshots are current.')
+  console.log('Projects requiring screenshots:', jobs.length)
+  if (!jobs.length) return 0
+  let failed = 0
   const browser = await chromium.launch()
   try {
     for (const { project, kinds } of jobs) {
       console.log(project.fullName)
       await capture(browser, project, kinds)
       await saveCatalogue(catalogue)
-      if (kinds.some(kind => project.screenshots?.[kind]?.status === 'failed')) process.exitCode = 1
+      if (kinds.some(kind => project.screenshots?.[kind]?.status === 'failed')) failed++
     }
   } finally {
     await browser.close()
   }
-  console.log(jobs.length, 'projects in', ((performance.now() - start) / 1000).toFixed(1), 'seconds')
+  return failed
 }
 
-main().catch(error => {
+if (import.meta.main) main().catch(error => {
   console.error(error instanceof Error ? error.message : 'Screenshot generation failed')
   process.exitCode = 1
 })

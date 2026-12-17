@@ -5,12 +5,17 @@ import type { discover } from './discovery.ts'
 export const configPath = 'catalogue.config.json'
 export const cataloguePath = 'public/data/catalogue.json'
 
-export async function inputs() {
+export async function settings() {
   const config: unknown = JSON.parse(await readFile(configPath, 'utf8'))
   const catalogue: unknown = JSON.parse(await readFile(cataloguePath, 'utf8'))
   if (!isConfig(config) || !config.sourceAccount || !isCatalogue(catalogue)) {
     throw new Error('Invalid config, source account or catalogue.')
   }
+  return { config, catalogue, account: config.sourceAccount }
+}
+
+export async function inputs() {
+  const { config, catalogue } = await settings()
   const data: Awaited<ReturnType<typeof discover>> =
     JSON.parse(await readFile('discovery/repositories.json', 'utf8'))
   if (data.schemaVersion !== 1 || data.sourceAccount !== config.sourceAccount || !data.listingComplete ||
@@ -21,10 +26,23 @@ export async function inputs() {
   return { config, catalogue, repos: data.repositories }
 }
 
-export async function save(path: string, data: unknown) {
+export async function readOptional(path: string) {
+  return readFile(path).catch(error => {
+    if (error.code !== 'ENOENT') throw error
+    return undefined
+  })
+}
+
+export async function replaceChanged(path: string, bytes: Buffer | string) {
+  const previous = await readOptional(path)
+  if (typeof bytes === 'string' ? previous?.toString().replaceAll('\r\n', '\n') === bytes : previous?.equals(bytes)) return
   const temp = path + '.' + process.pid + '.tmp'
-  await writeFile(temp, JSON.stringify(data, null, 2) + '\n')
+  await writeFile(temp, bytes)
   await rename(temp, path)
+}
+
+export async function save(path: string, data: unknown) {
+  await replaceChanged(path, JSON.stringify(data, null, 2) + '\n')
 }
 
 export async function saveCatalogue(catalogue: Catalogue) {

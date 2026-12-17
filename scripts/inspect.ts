@@ -1,30 +1,32 @@
 import { execFileSync } from 'node:child_process'
-import { readFile, writeFile, rename } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
+import { save } from './files.ts'
 import { Octokit } from '@octokit/rest'
 import { inspectHtml, inspectTree, type Evidence } from '../core/evidence.ts'
 import type { Repository } from './discovery.ts'
 
 export function github() {
   try {
-    const auth = execFileSync(process.env.GH_PATH || 'gh', ['auth', 'token', '--hostname', 'github.com'],
+    const auth = process.env.GITHUB_TOKEN?.trim() || execFileSync(process.env.GH_PATH || 'gh', ['auth', 'token', '--hostname', 'github.com'],
       { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
     if (auth) return new Octokit({ auth, request: { timeout: 30000 },
       log: { debug() {}, info() {}, warn() {}, error() {} } })
   } catch {
     // Do not propagate subprocess output.
   }
-  throw new Error('GitHub CLI login unavailable. Check gh auth status or GH_PATH.')
+  throw new Error('Set GITHUB_TOKEN or check gh auth status and GH_PATH.')
 }
 
 type Cached = Omit<Evidence, 'errors'> & { pushedAt: string | null, url: string | null, branch: string | null }
 type Cache = Record<string, Cached>
 
 export async function inspect(repos: Repository[], client?: Octokit, path = 'discovery/inspections.json') {
+  const results = new Map<string, Evidence>()
+  if (!repos.length) return results
   const cache: Cache = await readFile(path, 'utf8').then(JSON.parse, error => {
     if (error.code === 'ENOENT') return {}
     throw error
   })
-  const results = new Map<string, Evidence>()
   let stopped = false
   let cursor = 0
   async function worker() {
@@ -70,7 +72,6 @@ export async function inspect(repos: Repository[], client?: Octokit, path = 'dis
     }
   }
   await Promise.all(Array.from({ length: 4 }, worker))
-  await writeFile(path + '.tmp', JSON.stringify(cache, null, 2) + '\n')
-  await rename(path + '.tmp', path)
+  await save(path, cache)
   return results
 }
