@@ -13,13 +13,19 @@
    **Structural follow-up.** Extractor v2 records an ordered layout, image placement and column count independently of each section's purpose. It separates DOM hero layout, CSS backdrop evidence and visual layout. The CLI searches structural terms and reports CTA counts.
    **Full verification.** All 296 analyses are current. Retried only `booksie-escape-room`, the single pending project. The other 295 records matched the pre-retry snapshot. A cached repeat queued zero projects and preserved the catalogue hash and modification time.
 
+8. **Project matching.** Added a validated v1 design profile, ordered weighted section alignment, source exclusion and a read-only `match` CLI. The top ten results separate matches, differences and unknown evidence. Added a runnable fieldvista profile and same-section search constraints.
+
 ## Verification and limitations
+
+- Stage 8 passed all 32 tests, type checking and production build. Both `card grid 3 columns` and `three-column card grids` now return 112 projects. The two hero queries below still return 13 and 4.
+- Generated profiles from three current records using DOM hero, non-footer blocks, detected components and legal format. Each returned ten candidates without its source. Reviewed the first three alignments per profile. `green-anchor` ranked `greenanchor` first (100%), matching both grids, split and carousel. `fieldvista` ranked `digitalharvest` first (92.6%, 88.6% coverage), with the four-column grid unconfirmed. `elevzio` ranked `honey-adventure` first (82.6%), preserving the grid, split and accordion sequence despite different column counts, reversed images and mixed legal files instead of PDF.
+- Scores use heuristic weights and 35% credit for unknown evidence. Extra blocks are free to skip. These checks reuse extractor metadata and cannot establish visual fidelity, interaction behaviour or actual refactoring effort.
 
 - All 28 tests, type checking and production build passed. Chromium verified every legal, year, DOM hero and component option against the built JSON under a subpath, plus combined filters, reset and pagination. CLI search, inspection and ordered comparison passed text and JSON checks.
 - All 296 records matched cached tree revisions, entry paths, partial counts and legal formats. All recorded HTML, CSS, JavaScript and ES modules. Swiper appeared in 190. No failed, pending or stale analyses remain.
 - The 2,150 content sections (5–13 per site) include 296 heroes, 222 about, 185 FAQ, 181 features, 150 contact, 129 testimonials, 112 gallery and 875 unknown. All sites had a separate footer. Primary layouts include 427 grids, 413 splits, 307 carousels, 270 full-width images, 243 centered text, 171 accordions and 319 unknown. Both purpose and layout were unknown for 145 blocks. Placement was unconfirmed for 1,085 and columns for 1,062.
 - DOM heroes include 134 full-width, 77 centered, 51 split, 3 other and 31 unknown. Visual composition is unknown for 250, split for 38 and centered for 8. Both burger menus and sticky headers were detected on all 296 sites, carousels on 190, accordions on 172 and 349 CTA placements on 183. Unconfirmed components remain null. Counts measure detection coverage, not independently verified accuracy.
-- CLI queries returned 13 matches for `split hero carousel faq` and 4 for `centered hero accordion PDF`. Search matches terms across a project. Of 117 results for `card grid 3 columns`, 112 have both attributes in one block. Component flags can coexist even when a block has only one primary layout.
+- CLI queries returned 13 matches for `split hero carousel faq` and 4 for `centered hero accordion PDF`. Before stage 8, only 112 of 117 results for `card grid 3 columns` had both attributes in one block. Component flags can coexist even when a block has only one primary layout.
 - Three live local syncs found 358 repositories, 331 Pages sites and 296 published projects. Both repeats skipped 321 candidates after 10 exclusions, inspected zero and captured zero. All 1,191 checked files retained hashes and modification times.
 - Workflow YAML parsed locally. Hosted Actions, branch permissions and Pages deployment remain unverified. No GitHub settings were changed. Deployment-only changes may require forced capture. Missing projects are retained until explicitly excluded.
 - Optional legal formats come from revision-matched classification evidence (272 HTML, 23 PDF, 1 mixed). Extensions indicate observed formats only. Missing evidence stays unknown. Selection and filters reset on reload.
@@ -30,4 +36,4 @@
 
 ## Proposed next stage
 
-Review ambiguous layouts and consider same-section search constraints. Hosted workflow and Pages verification remain pending authorization.
+Compare rankings with independently authored profiles and inspect shortlisted source structures to calibrate weights. Hosted workflow and Pages verification remain pending authorization.

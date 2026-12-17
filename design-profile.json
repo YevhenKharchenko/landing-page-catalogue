@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sourceProject": "YevhenKharchenko/fieldvista",
+  "heroLayout": "split",
+  "sections": [
+    { "purpose": "hero", "layout": "split-text-image", "columns": 2, "imagePlacement": "right" },
+    { "purpose": "features", "layout": "card-grid", "columns": 4 },
+    { "layout": "card-grid", "columns": 3 },
+    { "purpose": "testimonials", "layout": "card-grid", "columns": 3 },
+    { "purpose": "faq", "layout": "accordion" }
+  ],
+  "components": ["accordion", "burger menu", "sticky header", "cta"],
+  "legalFormat": "HTML"
+}

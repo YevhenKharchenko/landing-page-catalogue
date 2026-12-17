@@ -3,17 +3,32 @@ import { cataloguePath, configPath, inputs, save, saveCatalogue } from './files.
 import { readFile } from 'node:fs/promises'
 import { isCatalogue } from '../core/catalogue.ts'
 import { currentAnalysis } from '../core/analysis.ts'
+import { parseProfile } from '../core/profile.ts'
+import { rankProjects } from '../core/match.ts'
 import { resolveProject, searchMetadata, summary } from '../core/search.ts'
 
 async function query(action: string, args: string[]) {
   const json = args.includes('--json')
   const names = args.filter(arg => arg !== '--json')
-  if (!names.length || (action === 'inspect' && names.length !== 1)
+  if (!names.length || (['inspect', 'match'].includes(action) && names.length !== 1)
     || (action === 'compare' && (names.length < 2 || names.length > 3))) {
-    throw new Error('Usage: search "terms" | inspect name | compare name name [name] [--json]')
+    throw new Error('Usage: match profile.json | search "terms" | inspect name | compare name name [name] [--json]')
   }
   const data: unknown = JSON.parse(await readFile(cataloguePath, 'utf8'))
   if (!isCatalogue(data)) throw new Error('Invalid catalogue')
+  if (action === 'match') {
+    const profile = parseProfile(JSON.parse(await readFile(names[0], 'utf8')))
+    const results = rankProjects(data.projects, profile)
+    if (json) console.log(JSON.stringify(results, null, 2))
+    else for (const r of results) {
+      console.log(r.fullName, r.score + '% similarity', r.coverage + '% coverage')
+      for (const group of ['matches', 'differences', 'unknown'] as const) {
+        console.log(' ', group, r[group].map(e => e.field + '=' + e.expected
+          + (group === 'differences' ? ' (found ' + e.actual + ')' : '')).join(', ') || '-')
+      }
+    }
+    return
+  }
   const projects = action === 'search' ? searchMetadata(data.projects, names.join(' '))
     : names.map(name => resolveProject(data.projects, name))
   if (json) {
@@ -32,7 +47,7 @@ async function query(action: string, args: string[]) {
 
 async function main() {
   const [action, name, ...extra] = process.argv.slice(2)
-  if (['search', 'inspect', 'compare'].includes(action)) return query(action, process.argv.slice(3))
+  if (['search', 'inspect', 'compare', 'match'].includes(action)) return query(action, process.argv.slice(3))
   if ((action !== 'add' && action !== 'remove') || !name || extra.length) {
     throw new Error('Usage: npm run catalogue -- add|remove repo-name')
   }

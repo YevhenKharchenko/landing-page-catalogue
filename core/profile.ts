@@ -1,0 +1,55 @@
+import { components, layouts, placements, sectionKinds, sections, type SectionLayout } from './analysis.ts'
+import { legalFormats } from './catalogue.ts'
+
+export interface DesignSection {
+  purpose?: typeof sections[number] | null
+  layout?: SectionLayout['layout'] | null
+  columns?: number | null
+  imagePlacement?: SectionLayout['imagePlacement']
+}
+
+export interface DesignProfile {
+  schemaVersion: 1
+  sourceProject?: string
+  heroLayout?: typeof layouts[number] | null
+  sections?: DesignSection[]
+  components?: (typeof components[number])[]
+  legalFormat?: typeof legalFormats[number] | null
+}
+
+export function known(value: unknown) {
+  return value != null && value !== 'Unknown' && value !== 'unknown'
+}
+
+function check(ok: unknown, field: string): asserts ok {
+  if (!ok) throw new Error('Invalid design profile: ' + field)
+}
+
+function fields(value: unknown, keys: string[], path: string) {
+  check(value && typeof value === 'object' && !Array.isArray(value), path)
+  for (const key of Object.keys(value)) check(keys.includes(key), path + '.' + key)
+}
+
+export function parseProfile(value: unknown): DesignProfile {
+  fields(value, ['schemaVersion', 'sourceProject', 'heroLayout', 'sections', 'components', 'legalFormat'], 'profile')
+  const p = value as DesignProfile
+  check(p.schemaVersion === 1, 'schemaVersion')
+  check(p.sourceProject === undefined || (typeof p.sourceProject === 'string'
+    && /^[^/\s]+\/[^/\s]+$/.test(p.sourceProject)), 'sourceProject')
+  check(p.heroLayout == null || layouts.includes(p.heroLayout), 'heroLayout')
+  check(p.legalFormat == null || legalFormats.includes(p.legalFormat), 'legalFormat')
+  check(p.components === undefined || (Array.isArray(p.components)
+    && p.components.every(c => components.includes(c)) && new Set(p.components).size === p.components.length), 'components')
+  check(p.sections === undefined || Array.isArray(p.sections), 'sections')
+  for (const [i, row] of (p.sections ?? []).entries()) {
+    const path = 'sections[' + i + ']'
+    fields(row, ['purpose', 'layout', 'columns', 'imagePlacement'], path)
+    check(row.purpose == null || sections.includes(row.purpose), path + '.purpose')
+    check(row.layout == null || sectionKinds.includes(row.layout), path + '.layout')
+    check(row.columns == null || (Number.isSafeInteger(row.columns) && row.columns > 0), path + '.columns')
+    check(row.imagePlacement == null || placements.includes(row.imagePlacement), path + '.imagePlacement')
+  }
+  check(known(p.heroLayout) || known(p.legalFormat) || p.components?.length
+    || p.sections?.some(row => Object.values(row).some(known)), 'provide at least one known characteristic')
+  return p
+}

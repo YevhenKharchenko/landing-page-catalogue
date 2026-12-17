@@ -31,6 +31,7 @@ npm run dev
 | `npm run sync` | Discover repositories, inspect changes and retry outstanding screenshots locally |
 | `npm run analyse -- repo-name another-name` | Analyse selected deployments with Chromium, skipping current records |
 | `npm run catalogue -- search "split hero faq"` | Find projects matching every word |
+| `npm run catalogue -- match design-profile.json --json` | Rank up to ten reusable projects against a design |
 | `npm run catalogue -- inspect repo-name` | Inspect one record |
 | `npm run catalogue -- compare repo-one repo-two` | Compare two or three records in the requested order |
 | `npm run discover` | Read public repository metadata for the configured source account |
@@ -61,6 +62,46 @@ The optional `analysis` object is cached in the catalogue by extractor version, 
 - `heroLayout` describes the desktop DOM at 1440 × 900 and drives the web filter. `heroBackground` flags a large image-bearing CSS backdrop. `heroVisualLayout` records only layouts supported by geometry, such as a narrow background painted beside text. The composition inside full-width artwork stays unknown. CLI search includes block layouts, placement and columns. A query like `split hero` requires a DOM split in the hero.
 - `components` uses true for detected features and null for unconfirmed ones. Signals include slider initialization, accordion markup, fixed or sticky navigation and successful revision-matched mobile-menu captures. `ctaCount` counts visible desktop controls, including repeated placements. Detection combines English action wording with button, styling or app-store evidence. Null means none confirmed. The detector does not test conversion flows.
 - `structure` contains index paths and the HTML partial count from revision-matched local inspection evidence, or null. `technologies` lists observed HTML, CSS, script, ES module and Swiper evidence. Fresh tree inspections also check for Vite configuration. Older caches may omit build tools. The separate `legalFormat` field remains authoritative.
+
+For a single block, combine a layout phrase, placement, column count and optional section label. For example, `card grid 3 columns` and `three-column card grids` require one three-column grid. `features split text image right` requires the image on the right in the features split. Standalone carousel and accordion terms remain project-wide component searches. Use a profile for constraints across multiple blocks.
+
+### Matching a design
+
+Run the checked-in [fieldvista example](design-profile.json) from the repository root. Remove `sourceProject` when starting a new design. Use the second command for pure JSON on stdout.
+
+```sh
+npm run catalogue -- match design-profile.json --json
+npm run --silent catalogue -- match design-profile.json --json
+```
+
+The CLI reads local files only. In TypeScript, pass the JSON value through `parseProfile` from `core/profile.ts`, then call `rankProjects(projects, profile)` from `core/match.ts`.
+
+#### Design profile schema v1
+
+Use a JSON object with the following exact keys and case-sensitive values. Only `schemaVersion` is mandatory, plus at least one known design characteristic. Omit uncertain fields or use null for scalar design attributes. Unknown keys and duplicate components are rejected.
+
+| Field | Value |
+| --- | --- |
+| `schemaVersion` | Number `1` |
+| `sourceProject` | Optional `owner/name` to exclude, case-insensitive |
+| `heroLayout` | `centered`, `split`, `full-width`, `other`, `unknown` |
+| `sections` | Array of objects in desktop reading order, including repeated blocks |
+| `sections[].purpose` | `hero`, `about`, `features`, `gallery`, `faq`, `testimonials`, `contact`, `footer`, `unknown` |
+| `sections[].layout` | `split-text-image`, `card-grid`, `centered-text`, `full-width-image`, `carousel`, `accordion`, `unknown` |
+| `sections[].columns` | Positive integer counting simultaneous desktop columns |
+| `sections[].imagePlacement` | `left`, `right`, `above`, `below`, `alternating`, `both-sides`, `background`, `full-width` |
+| `components` | Array of requested features from `carousel`, `accordion`, `burger menu`, `sticky header`, `cta` |
+| `legalFormat` | `HTML`, `PDF`, `Mixed`, `Unknown` |
+
+When reading a Figma frame or screenshot, use the desktop view closest to 1440 px wide. Record one block per top-level section, grouping repeated cards together. Mark the hero with `purpose: "hero"` if describing its block details. Use the expected desktop DOM arrangement for `heroLayout`. If artwork alone suggests a split, leave that field out. Include interactions or legal formats only when supported by evidence or requested by the brief. A static image rarely establishes sticky behaviour or document format.
+
+#### Reading results
+
+The JSON array contains project names, repository and deployment URLs, `score`, `coverage`, `matches`, `differences` and `unknown`. Each observation gives the requested field, expected and actual values, weight and, for aligned blocks, a zero-based `candidateSection` index into the inspected project. Profile indices are also zero-based.
+
+The engine maximizes weighted agreement over distinct candidate blocks in order. It can skip extra blocks for free. A requested block that cannot be paired in the best sequence appears as `unaligned` and earns zero. Only explicit footer requests can use the footer. Unknown profile attributes and entirely unknown rows contribute no weight. Hero layout weighs 8, each block layout 6, each component 5, columns and placement 3 each, legal format 2 and purpose 1. Names and page copy do not contribute.
+
+Scores are percentages of requested weight. Confirmed matches earn full credit, conflicts earn zero and unconfirmed metadata earns 35% as a heuristic. Coverage reports the percentage outside the unknown group. Projects with zero coverage are omitted. Ties favour coverage then repository name. The first ten results may include weak matches. Check the evidence before selecting a base. Scores measure requested structure and detected functionality, with no assessment of source quality, visual styling or the cost of removing extra sections.
 
 ### Ten-project pilot
 

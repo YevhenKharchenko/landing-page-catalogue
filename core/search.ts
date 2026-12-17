@@ -1,4 +1,4 @@
-import { currentAnalysis, describe, detected, layouts } from './analysis.ts'
+import { currentAnalysis, describe, detected, layouts, placements, sectionKinds, sections } from './analysis.ts'
 import type { Project } from './catalogue.ts'
 
 export function resolveProject(projects: Project[], name: string) {
@@ -13,14 +13,28 @@ function words(text: string): string[] {
 }
 
 export function searchMetadata(projects: Project[], query: string) {
-  const terms = words(query)
+  const counts = ['', 'one', 'two', 'three', 'four', 'five', 'six']
+  const terms = words(query.toLowerCase().replace(/\bgrids\b/g, 'grid')
+    .replace(/\b(one|two|three|four|five|six|\d+)[ -]+columns?\b/g,
+      (_, n) => (counts.includes(n) ? counts.indexOf(n) : n) + ' columns'))
   if (!terms.length) throw new Error('Enter search terms')
   // A split in a later content block must not satisfy "split hero".
-  const hero = terms.includes('hero') && layouts.find(layout => layout !== 'unknown'
-    && words(layout).every(word => terms.includes(word)))
+  const phrase = ' ' + terms.join(' ') + ' '
+  const has = (value: string) => phrase.includes(' ' + words(value).join(' ') + ' ')
+  const hero = layouts.find(l => l !== 'unknown' && (has(l + ' hero') || has('hero ' + l)))
+  const columns = phrase.match(/ (\d+) columns /)?.[1]
+  const layout = sectionKinds.find(k => k !== 'unknown' && k !== 'accordion' && k !== 'carousel' && has(k))
+    ?? (has('grid') ? 'card-grid' : undefined)
+  const placement = placements.find(p => has(p) && !(p === 'full-width' && (hero === p || layout === 'full-width-image')))
+  const purpose = sections.find(s => s !== 'unknown' && has(s) && !(s === 'hero' && hero))
+  const block = layout ?? ((columns || placement) && sectionKinds.find(k =>
+    (k === 'accordion' || k === 'carousel') && has(k)))
   return projects.filter(p => {
     const a = currentAnalysis(p)
     if (hero && a?.heroLayout !== hero) return false
+    if ((layout || placement || columns) && !a?.sectionLayouts?.some((row, i) =>
+      (!block || row.layout === block) && (!placement || row.imagePlacement === placement)
+      && (!columns || row.columns === Number(columns)) && (!purpose || a.sections[i] === purpose))) return false
     const fields = [p.fullName, p.legalFormat]
     if (a) {
       fields.push(...a.sections, a.heroLayout, ...detected(a), ...a.technologies)

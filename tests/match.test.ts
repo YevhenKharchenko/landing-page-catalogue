@@ -1,0 +1,75 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import type { Project } from '../core/catalogue.ts'
+import type { SectionLayout } from '../core/analysis.ts'
+import { parseProfile } from '../core/profile.ts'
+import { rankProjects } from '../core/match.ts'
+import { searchMetadata } from '../core/search.ts'
+
+const grid: SectionLayout = { layout: 'card-grid', columns: 3, imagePlacement: 'above' }
+const split: SectionLayout = { layout: 'split-text-image', columns: 2, imagePlacement: 'right' }
+const unknown: SectionLayout = { layout: 'unknown', columns: null, imagePlacement: null }
+
+function candidate(name: string, ...rows: SectionLayout[]): Project {
+  return {
+    fullName: 'fixture/' + name, repositoryUrl: 'https://github.com/fixture/' + name,
+    deployedUrl: 'https://example.org/', createdAt: null, lastIndexedRevision: 'a',
+    indexingStatus: 'indexed', legalFormat: 'HTML',
+    analysis: {
+      version: 2, revision: 'a', url: 'https://example.org/', sectionCount: rows.length,
+      sections: [...rows.map(() => 'features' as const), 'footer'], sectionLayouts: [...rows, unknown],
+      heroLayout: 'split', heroVisualLayout: 'unknown', heroBackground: null, ctaCount: null,
+      components: { carousel: true, accordion: null, 'sticky header': null, 'burger menu': null, cta: null },
+      technologies: [], structure: null,
+    },
+  }
+}
+
+test('search binds grid, columns, placement and section label to one row', () => {
+  const good = candidate('good', grid, split)
+  const bad = candidate('bad', { ...grid, columns: 2 }, { ...split, columns: 3 })
+  for (const query of ['card grid 3 columns', 'three-column card grids', 'features card-grid above 3 columns']) {
+    assert.deepEqual(searchMetadata([bad, good], query), [good])
+  }
+  assert.deepEqual(searchMetadata([good], 'card grid right'), [])
+  assert.deepEqual(searchMetadata([good], 'footer card grid'), [])
+})
+
+test('ordered alignment skips extra sections, cannot reuse rows or fill gaps with a footer', () => {
+  const profile = parseProfile({ schemaVersion: 1, sections: [grid, split, grid], sourceProject: 'FIXTURE/source' })
+  const results = rankProjects([
+    candidate('source', grid, split, grid), candidate('short', grid, split),
+    candidate('reordered', split, grid, grid), candidate('best', grid, unknown, split, grid),
+  ], profile)
+  assert.equal(results.length, 3)
+  assert.equal(results[0].fullName, 'fixture/best')
+  assert.equal(results[0].score, 100)
+  assert.ok(results.slice(1).every(r => r.score < 100))
+  assert.ok(results.find(r => r.fullName.endsWith('/short'))!.differences.some(e => e.actual === 'unaligned'))
+  assert.deepEqual([...new Set(results[0].matches.map(e => e.candidateSection))], [0, 2, 3])
+})
+
+test('unknowns are separate from conflicts and stale analysis cannot confirm a match', () => {
+  const stale = { ...candidate('stale', grid), lastIndexedRevision: 'b' }
+  const profile = parseProfile({ schemaVersion: 1, sections: [grid], components: ['carousel', 'accordion'],
+    heroLayout: 'split', legalFormat: 'PDF' })
+  const results = rankProjects([candidate('wrong', split), candidate('partial', unknown), stale,
+    candidate('best', grid)], profile)
+  assert.deepEqual(results.map(r => r.fullName), ['fixture/best', 'fixture/partial', 'fixture/wrong', 'fixture/stale'])
+  assert.deepEqual(results[1].differences.map(e => e.field), ['legalFormat'])
+  assert.equal(results[1].unknown.length, 4)
+  assert.equal(results[3].matches.length, 0)
+  assert.equal(results[0].matches.length, 5)
+})
+
+test('top ten ties are stable and profiles require valid, actionable evidence', () => {
+  const projects = Array.from({ length: 12 }, (_, i) => candidate(String(i + 10), grid))
+  const profile = parseProfile({ schemaVersion: 1, sections: [{ layout: 'unknown', columns: 3 }] })
+  assert.deepEqual(rankProjects(projects.reverse(), profile).map(r => r.fullName),
+    projects.slice().reverse().slice(0, 10).map(p => p.fullName))
+  for (const invalid of [{ schemaVersion: 2 }, { sections: [null] }, { sections: [{ columns: 0 }] },
+    { components: ['slider'] }, { sections: [{ layout: 'cards' }] }, { legalFormat: 'pdf' }, { typo: true }]) {
+    assert.throws(() => parseProfile({ schemaVersion: 1, heroLayout: 'split', ...invalid }))
+  }
+  assert.throws(() => parseProfile({ schemaVersion: 1, sections: [unknown] }))
+})
