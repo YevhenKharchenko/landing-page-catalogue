@@ -16,8 +16,8 @@ interface Options {
   page?: number
 }
 
-export function browse(projects: readonly Project[], {
-  query = '', legal, year, layout, component, sort = 'newest', page = 1,
+export function filterProjects(projects: readonly Project[], {
+  query = '', legal, year, layout, component, sort = 'newest',
 }: Options = {}) {
   const matches = searchProjects(projects, query).filter(project => {
     const a = currentAnalysis(project)
@@ -33,7 +33,13 @@ export function browse(projects: readonly Project[], {
     const delta = Date.parse(a.createdAt) - Date.parse(b.createdAt)
     return (sort === 'oldest' ? delta : -delta) || name
   })
+  return matches
+}
+
+export function browse(projects: readonly Project[], options: Options = {}) {
+  const matches = filterProjects(projects, options)
   const pages = Math.ceil(matches.length / pageSize)
+  const page = options.page ?? 1
   const current = Math.max(1, Math.min(page, pages))
   const start = (current - 1) * pageSize
   return { items: matches.slice(start, start + pageSize), total: matches.length, pages, current }

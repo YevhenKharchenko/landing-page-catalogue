@@ -15,7 +15,13 @@
 
 8. **Project matching.** Added a validated v1 design profile, ordered weighted section alignment, source exclusion and a read-only `match` CLI. The top ten results separate matches, differences and unknown evidence. Added a runnable fieldvista profile and same-section search constraints.
 
+9. **Read-only MCP server.** The official TypeScript SDK v2 serves search, inspection, comparison, design matching and screenshot URLs over stdio. Shared filters, CLI metadata and ranking functions operate on one validated local or remote snapshot. Remote installations can omit all images. README includes user-level Codex and Claude Code setup.
+
 ## Verification and limitations
+
+- Stage 9 passed 35 tests, type checking and the production build. SDK client tests initialized from an unrelated directory, checked the five-tool allowlist, input errors, pagination, stale analysis, subpath links and stderr-only startup errors. The HTTP fixture recorded one JSON request and no image requests.
+- Live stdio checks against the deployed 296-project catalogue exercised every tool. Three-column grid search returned 10 of 112, fieldvista matching returned 10 with digitalharvest first, and separate HEAD checks returned HTTP 200 for all four fieldvista screenshot URLs.
+- Restart MCP to refresh the snapshot. Screenshot availability reflects successful capture metadata. Client registration was documented without changing or testing personal Codex or Claude Code settings.
 
 - Stage 8 passed all 32 tests, type checking and production build. Both `card grid 3 columns` and `three-column card grids` now return 112 projects. The two hero queries below still return 13 and 4.
 - Generated profiles from three current records using DOM hero, non-footer blocks, detected components and legal format. Each returned ten candidates without its source. Reviewed the first three alignments per profile. `green-anchor` ranked `greenanchor` first (100%), matching both grids, split and carousel. `fieldvista` ranked `digitalharvest` first (92.6%, 88.6% coverage), with the four-column grid unconfirmed. `elevzio` ranked `honey-adventure` first (82.6%), preserving the grid, split and accordion sequence despite different column counts, reversed images and mixed legal files instead of PDF.
@@ -36,4 +42,4 @@
 
 ## Proposed next stage
 
-Compare rankings with independently authored profiles and inspect shortlisted source structures to calibrate weights. Hosted workflow and Pages verification remain pending authorization.
+Verify the documented MCP registrations in both clients and calibrate rankings with independently authored profiles. Hosted workflow execution remains unverified.

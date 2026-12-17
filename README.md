@@ -43,6 +43,69 @@ npm run dev
 | `npm run build` | Create the production site in `dist/` |
 | `npm run preview` | Serve the latest build locally |
 
+## Read-only MCP server
+
+The [official TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) runs locally over stdio. The client launches Node. GitHub Pages serves static data only. No token, browser installation, web server or repository write access is needed.
+
+### Install once
+
+Use Node.js 24.12+ and npm. An existing development checkout with `npm ci` is ready. For a separate lightweight installation, copy `package.json`, `package-lock.json`, `core/` and `scripts/mcp.ts` into a permanent directory, preserving the paths. Run `npm ci --omit=dev` there. Remote mode needs no `public/` files. Alternatively, once the server is present on the remote branch, use a sparse checkout from a parent directory.
+
+```sh
+git clone --filter=blob:none --no-checkout https://github.com/YevhenKharchenko/landing-page-catalogue.git
+cd landing-page-catalogue
+git sparse-checkout set --cone core scripts
+git checkout
+npm ci --omit=dev
+```
+
+Set `CATALOGUE_URL` to the final public HTTP(S) URL ending in `/data/catalogue.json`. The server loads and validates it once at startup, with a ten-second timeout and no redirects. Restart the server to refresh. Invalid or unavailable sources fail startup. Screenshot links are resolved relative to the site root above `data/`, preserving the Pages subpath. Images are never downloaded by the server.
+
+Omit the variable for local mode. This reads `public/data/catalogue.json` relative to the installed script and returns `file:` links for successful captures. Those links require the local images and a client that can open local files. Availability comes from the snapshot, without checking each file.
+
+### Configure Codex and Claude Code
+
+Replace the sample absolute script path with the path on your machine, such as `C:/Projects/landing-page-catalogue/scripts/mcp.ts` on Windows. Use an absolute path to Node too if the client lacks Node on its PATH. Run the relevant registration command once. Launch the client from any other project and check `/mcp`. The server never reads the calling project's working directory.
+
+[Codex MCP configuration](https://developers.openai.com/codex/mcp/) supports the CLI or a user-level entry in `~/.codex/config.toml`.
+
+```sh
+codex mcp add catalogue --env CATALOGUE_URL=https://yevhenkharchenko.github.io/landing-page-catalogue/data/catalogue.json -- node "/absolute/path/landing-page-catalogue/scripts/mcp.ts"
+codex mcp list
+```
+
+Equivalent TOML for users configuring the CLI or IDE directly
+
+```toml
+[mcp_servers.catalogue]
+command = "node"
+args = ["/absolute/path/landing-page-catalogue/scripts/mcp.ts"]
+
+[mcp_servers.catalogue.env]
+CATALOGUE_URL = "https://yevhenkharchenko.github.io/landing-page-catalogue/data/catalogue.json"
+```
+
+For [Claude Code](https://code.claude.com/docs/en/mcp), use user scope for access across projects.
+
+```sh
+claude mcp add --env CATALOGUE_URL=https://yevhenkharchenko.github.io/landing-page-catalogue/data/catalogue.json --scope user --transport stdio catalogue -- node "/absolute/path/landing-page-catalogue/scripts/mcp.ts"
+claude mcp get catalogue
+```
+
+Use direct Node invocation for clients. For manual stdio testing from the checkout, `npm run --silent mcp` suppresses the npm banner. The process waits for MCP messages on stdin. Stdout carries only protocol messages and startup errors go to stderr.
+
+### Tools
+
+| Tool | Example arguments | Result |
+| --- | --- | --- |
+| `search_projects` | `{"query":"card grid 3 columns","heroLayout":"split","limit":5}` | Total, offset and project summaries |
+| `get_project` | `{"name":"fieldvista"}` | Index metadata and current analysis, or null analysis if unavailable |
+| `compare_projects` | `{"names":["fieldvista","digitalharvest"]}` | CLI comparison fields for two or three distinct projects in order |
+| `match_design` | `{"profile":{"schemaVersion":1,"sections":[{"layout":"card-grid","columns":3}]},"limit":5}` | Scores, coverage, matched and unknown field paths, and differences |
+| `get_screenshots` | `{"name":"fieldvista"}` | Available desktop, mobile, mobile-menu and thumbnail links |
+
+Each result includes repository, deployed website and screenshot URLs for each returned project. Missing websites are null. Failed and unavailable shots are omitted. Names accept `owner/name` or an unambiguous short name. Search and match default to 10 results and accept limits of 1–10. Search accepts an empty object or any combination of `query` (CLI terms), `year` (four-digit string or `Unknown`), `legalFormat`, `heroLayout`, `component`, `sort` (`newest`, `oldest`, `az`, `za`) and a zero-based `offset`. Match takes the [v1 design profile](#design-profile-schema-v1) inline with at most 50 blocks. No tool accepts a local path or data source override. The server exposes no modification tools.
+
 ## Deterministic metadata and search
 
 Search, inspect and compare read only `public/data/catalogue.json`. Use an unambiguous short name or `owner/name`. Add `--json` for an array of records (search and compare) or one record (inspect). Use npm's silent flag to suppress its command banner when piping to tools.
