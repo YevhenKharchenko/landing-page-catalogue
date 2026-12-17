@@ -29,6 +29,10 @@ npm run dev
 | `npm run screenshots -- --force repo-name` | Refresh all four views for one project |
 | `npm run screenshots` | Process all accepted projects incrementally |
 | `npm run sync` | Discover repositories, inspect changes and retry outstanding screenshots locally |
+| `npm run analyse -- repo-name another-name` | Analyse selected deployments with Chromium, skipping current records |
+| `npm run catalogue -- search "split hero faq"` | Find projects matching every word |
+| `npm run catalogue -- inspect repo-name` | Inspect one record |
+| `npm run catalogue -- compare repo-one repo-two` | Compare two or three records in the requested order |
 | `npm run discover` | Read public repository metadata for the configured source account |
 | `npm run discover -- --gh` | Refresh discovery with the GitHub CLI session |
 | `npm run classify` | Inspect deployed projects and source trees, write the report and populate the catalogue |
@@ -37,6 +41,47 @@ npm run dev
 | `npm run catalogue -- remove repo-name` | Exclude a discovered project |
 | `npm run build` | Create the production site in `dist/` |
 | `npm run preview` | Serve the latest build locally |
+
+## Deterministic metadata and search
+
+Search, inspect and compare read only `public/data/catalogue.json`. Use an unambiguous short name or `owner/name`. Add `--json` for an array of records (search and compare) or one record (inspect). Use npm's silent flag to suppress its command banner when piping to tools.
+
+```sh
+npm run --silent catalogue -- search "split hero carousel faq" --json
+npm run --silent catalogue -- inspect unitnode --json
+npm run --silent catalogue -- compare fieldvista openmeadow --json
+```
+
+CLI search matches all case-insensitive words across repository names, section labels, layout, detected components, technologies, partials and legal format. Punctuation separates words. An empty result is valid. Web search retains repository substring matching. Combine the hero layout and component selectors to narrow the grid. Unanalysed projects remain visible by default.
+
+The optional `analysis` object is cached in the catalogue by extractor version, indexed tree revision and deployed URL. The read-only CLI returns `analysis: null` for missing or stale results. The grid also ignores stale data. Sync analyses new or changed accepted entries, retries failures marked `analysisPending` and refreshes outdated analyses. It leaves untouched pre-pilot entries alone. To backfill explicitly use `npm run analyse -- --all`. Add `--force` to refresh selected records after deployment-only changes. Failed loads preserve earlier evidence and exit with code 2.
+
+- `sections` records visible top-level sections, section-like blocks and the site footer in order. IDs, class names, accessible labels and headings provide evidence. Unknown blocks retain their position. `sectionCount` excludes the footer, nested sections, dialogs and cookie banners. It is null when no blocks are recognised.
+- Extractor v2 aligns `sectionLayouts` one-to-one with `sections`, including the footer. Each entry has a primary `layout` (carousel, accordion, card-grid, split-text-image, centered-text, full-width-image or unknown), `imagePlacement` and `columns`. Layout detection uses desktop geometry and controls independently of section names. Mixed sections favour interactive components, then grids, splits, centered text and full-width imagery. Variable-width grids can have null columns. Null placement means the main image position is uncertain or unavailable.
+- `heroLayout` describes the desktop DOM at 1440 × 900 and drives the web filter. `heroBackground` flags a large image-bearing CSS backdrop. `heroVisualLayout` records only layouts supported by geometry, such as a narrow background painted beside text. The composition inside full-width artwork stays unknown. CLI search includes block layouts, placement and columns. A query like `split hero` requires a DOM split in the hero.
+- `components` uses true for detected features and null for unconfirmed ones. Signals include slider initialization, accordion markup, fixed or sticky navigation and successful revision-matched mobile-menu captures. `ctaCount` counts visible desktop controls, including repeated placements. Detection combines English action wording with button, styling or app-store evidence. Null means none confirmed. The detector does not test conversion flows.
+- `structure` contains index paths and the HTML partial count from revision-matched local inspection evidence, or null. `technologies` lists observed HTML, CSS, script, ES module and Swiper evidence. Fresh tree inspections also check for Vite configuration. Older caches may omit build tools. The separate `legalFormat` field remains authoritative.
+
+### Ten-project pilot
+
+The sample covers short and long sites, HTML, PDF and mixed documents, image-heavy games and a consulting site. Counts below were checked against rendered content blocks. The table reports desktop DOM hero layouts. All ten had fixed headers and successful open-menu captures.
+
+| Repository | Sections | Detected hero | Additional signals |
+| --- | ---: | --- | --- |
+| green-anchor | 5 | full-width | carousel |
+| unitnode | 6 | other | accordion |
+| amberbridge | 5 | full-width | accordion |
+| fieldvista | 6 | split | accordion, CTA |
+| openmeadow | 9 | centered | carousel, accordion |
+| ironmeadow | 6 | full-width | carousel |
+| consultana | 13 | centered | CTA |
+| honey-adventure | 10 | centered | accordion |
+| bounce-mania | 6 | full-width | carousel |
+| master-arc-force | 8 | full-width | accordion |
+
+Section counts agreed on 10/10 sites. The detector labelled 43 of 74 content blocks and all ten footers. The other 31 blocks include custom gameplay and business categories. Fieldvista has a separate image beside text. Unitnode achieves a visual split with a right-aligned background. Amber Bridge uses one cover image, so its visual composition stays unknown. Four projects used initialized Swiper instances and six had FAQ controls that changed state when clicked.
+
+Desktop review found 11 CTA placements. The original rules matched five. The revised rules matched three on Fieldvista and eight on Consultana, including the header store link, three plan buttons, a case-study link and a library link missed previously. The same two sites had CTAs in both runs. This small sample informed the rules and cannot establish catalogue-wide accuracy. Translated labels, late-rendered content, custom controls and artwork inside backgrounds remain limitations.
 
 ## Configuration
 

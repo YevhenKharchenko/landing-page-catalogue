@@ -1,0 +1,56 @@
+import { currentAnalysis, describe, detected, layouts } from './analysis.ts'
+import type { Project } from './catalogue.ts'
+
+export function resolveProject(projects: Project[], name: string) {
+  const matches = projects.filter(p => [p.fullName, p.fullName.split('/')[1]]
+    .some(id => id.toLowerCase() === name.toLowerCase()))
+  if (matches.length !== 1) throw new Error('Unknown or ambiguous project: ' + name)
+  return matches[0]
+}
+
+function words(text: string): string[] {
+  return text.toLowerCase().match(/[a-z0-9]+/g) ?? []
+}
+
+export function searchMetadata(projects: Project[], query: string) {
+  const terms = words(query)
+  if (!terms.length) throw new Error('Enter search terms')
+  // A split in a later content block must not satisfy "split hero".
+  const hero = terms.includes('hero') && layouts.find(layout => layout !== 'unknown'
+    && words(layout).every(word => terms.includes(word)))
+  return projects.filter(p => {
+    const a = currentAnalysis(p)
+    if (hero && a?.heroLayout !== hero) return false
+    const fields = [p.fullName, p.legalFormat]
+    if (a) {
+      fields.push(...a.sections, a.heroLayout, ...detected(a), ...a.technologies)
+      for (const row of a.sectionLayouts ?? []) {
+        fields.push(row.layout)
+        if (row.imagePlacement) fields.push(row.imagePlacement)
+        if (row.columns) fields.push(row.columns + ' columns')
+      }
+      if (a.components.cta) fields.push('buttons')
+      if (a.structure?.partials) fields.push('partials')
+    }
+    const tokens = new Set(words(fields.join(' ')))
+    return terms.every(term => tokens.has(term))
+  })
+}
+
+export function summary(p: Project) {
+  const a = currentAnalysis(p)
+  return {
+    Project: p.fullName,
+    Layout: a ? describe(a) : 'Unknown',
+    Visual: a?.heroVisualLayout ?? 'unknown',
+    CTAs: a?.ctaCount?.toString() ?? 'Unknown',
+    Blocks: a?.sectionLayouts?.map(row => [row.layout, row.imagePlacement,
+      row.columns && row.columns + ' col'].filter(Boolean).join(' ')).join(' → ') ?? 'Unknown',
+    Sections: a?.sections.join(' → ') || 'Unknown',
+    Stack: a?.technologies.join(', ') || 'Unknown',
+    Structure: a?.structure ? a.structure.entries.join(', ') + ' / ' + a.structure.partials + ' partials' : 'Unknown',
+    Legal: p.legalFormat ?? 'Unknown',
+    Website: p.deployedUrl ?? 'Unknown',
+    GitHub: p.repositoryUrl,
+  }
+}

@@ -1,4 +1,5 @@
 import { searchProjects, type Project } from './catalogue.ts'
+import { currentAnalysis, detected } from './analysis.ts'
 
 export const pageSize = 24
 export const nameOf = (project: Project) => project.fullName.split('/')[1]
@@ -9,15 +10,21 @@ interface Options {
   query?: string
   legal?: string
   year?: string
+  layout?: string
+  component?: string
   sort?: string
   page?: number
 }
 
 export function browse(projects: readonly Project[], {
-  query = '', legal, year, sort = 'newest', page = 1,
+  query = '', legal, year, layout, component, sort = 'newest', page = 1,
 }: Options = {}) {
-  const matches = searchProjects(projects, query).filter(project =>
-    (!legal || formatOf(project) === legal) && (!year || yearOf(project) === year))
+  const matches = searchProjects(projects, query).filter(project => {
+    const a = currentAnalysis(project)
+    return (!legal || formatOf(project) === legal) && (!year || yearOf(project) === year)
+      && (!layout || (a?.heroLayout ?? 'unanalysed') === layout)
+      && (!component || (a && detected(a).some(k => k === component)))
+  })
   matches.sort((a, b) => {
     const name = nameOf(a).localeCompare(nameOf(b), 'en', { sensitivity: 'base' })
       || a.fullName.localeCompare(b.fullName)

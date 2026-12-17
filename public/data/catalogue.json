@@ -34,6 +34,76 @@
           "status": "success",
           "path": "screenshots/YevhenKharchenko/green-anchor/mobile-menu.webp"
         }
+      },
+      "analysis": {
+        "version": 2,
+        "revision": "5366ea3b927ed8db0385d1cf44f2f8678db430f8",
+        "url": "https://yevhenkharchenko.github.io/green-anchor/",
+        "sections": [
+          "hero",
+          "features",
+          "unknown",
+          "unknown",
+          "unknown",
+          "footer"
+        ],
+        "sectionCount": 5,
+        "heroLayout": "full-width",
+        "heroVisualLayout": "unknown",
+        "heroBackground": true,
+        "sectionLayouts": [
+          {
+            "layout": "full-width-image",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "card-grid",
+            "columns": 3,
+            "imagePlacement": null
+          },
+          {
+            "layout": "card-grid",
+            "columns": 3,
+            "imagePlacement": null
+          },
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "right"
+          },
+          {
+            "layout": "carousel",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "centered-text",
+            "columns": 1,
+            "imagePlacement": null
+          }
+        ],
+        "ctaCount": null,
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ES modules",
+          "Swiper"
+        ],
+        "components": {
+          "carousel": true,
+          "accordion": null,
+          "sticky header": true,
+          "cta": null,
+          "burger menu": true
+        },
+        "structure": {
+          "entries": [
+            "src/index.html"
+          ],
+          "partials": 10
+        }
       }
     },
     {
@@ -68,6 +138,81 @@
           "url": "https://yevhenkharchenko.github.io/unitnode/",
           "status": "success",
           "path": "screenshots/YevhenKharchenko/unitnode/mobile-menu.webp"
+        }
+      },
+      "analysis": {
+        "version": 2,
+        "revision": "584c43342ac9d364b9cb26060b11fc17b2d6d710",
+        "url": "https://yevhenkharchenko.github.io/unitnode/",
+        "sections": [
+          "hero",
+          "about",
+          "features",
+          "unknown",
+          "faq",
+          "contact",
+          "footer"
+        ],
+        "sectionCount": 6,
+        "heroLayout": "other",
+        "heroVisualLayout": "split",
+        "heroBackground": true,
+        "sectionLayouts": [
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "right"
+          },
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "left"
+          },
+          {
+            "layout": "card-grid",
+            "columns": 5,
+            "imagePlacement": null
+          },
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "right"
+          },
+          {
+            "layout": "accordion",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "full-width-image",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          }
+        ],
+        "ctaCount": null,
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ES modules"
+        ],
+        "components": {
+          "carousel": null,
+          "accordion": true,
+          "sticky header": true,
+          "cta": null,
+          "burger menu": true
+        },
+        "structure": {
+          "entries": [
+            "src/index.html"
+          ],
+          "partials": 12
         }
       }
     },
@@ -174,6 +319,75 @@
           "status": "success",
           "path": "screenshots/YevhenKharchenko/amberbridge/mobile-menu.webp"
         }
+      },
+      "analysis": {
+        "version": 2,
+        "revision": "11d3507368b10c2fd1b715526db39712a6ba83dd",
+        "url": "https://yevhenkharchenko.github.io/amberbridge/",
+        "sections": [
+          "hero",
+          "about",
+          "unknown",
+          "features",
+          "faq",
+          "footer"
+        ],
+        "sectionCount": 5,
+        "heroLayout": "full-width",
+        "heroVisualLayout": "unknown",
+        "heroBackground": true,
+        "sectionLayouts": [
+          {
+            "layout": "full-width-image",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "alternating"
+          },
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "alternating"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "accordion",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "centered-text",
+            "columns": 1,
+            "imagePlacement": null
+          }
+        ],
+        "ctaCount": null,
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ES modules"
+        ],
+        "components": {
+          "carousel": null,
+          "accordion": true,
+          "sticky header": true,
+          "cta": null,
+          "burger menu": true
+        },
+        "structure": {
+          "entries": [
+            "src/index.html"
+          ],
+          "partials": 10
+        }
       }
     },
     {
@@ -208,6 +422,81 @@
           "url": "https://yevhenkharchenko.github.io/fieldvista/",
           "status": "success",
           "path": "screenshots/YevhenKharchenko/fieldvista/mobile-menu.webp"
+        }
+      },
+      "analysis": {
+        "version": 2,
+        "revision": "9b76e5d8d1ab15ff6c000c53bf6170f5fb407a69",
+        "url": "https://yevhenkharchenko.github.io/fieldvista/",
+        "sections": [
+          "hero",
+          "features",
+          "unknown",
+          "testimonials",
+          "faq",
+          "unknown",
+          "footer"
+        ],
+        "sectionCount": 6,
+        "heroLayout": "split",
+        "heroVisualLayout": "split",
+        "heroBackground": false,
+        "sectionLayouts": [
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "right"
+          },
+          {
+            "layout": "card-grid",
+            "columns": 4,
+            "imagePlacement": null
+          },
+          {
+            "layout": "card-grid",
+            "columns": 3,
+            "imagePlacement": null
+          },
+          {
+            "layout": "card-grid",
+            "columns": 3,
+            "imagePlacement": null
+          },
+          {
+            "layout": "accordion",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          }
+        ],
+        "ctaCount": 3,
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ES modules"
+        ],
+        "components": {
+          "carousel": null,
+          "accordion": true,
+          "sticky header": true,
+          "cta": true,
+          "burger menu": true
+        },
+        "structure": {
+          "entries": [
+            "src/index.html"
+          ],
+          "partials": 11
         }
       }
     },
@@ -2659,6 +2948,100 @@
           "status": "success",
           "path": "screenshots/YevhenKharchenko/openmeadow/mobile-menu.webp"
         }
+      },
+      "analysis": {
+        "version": 2,
+        "revision": "06894771a003ddd3ba8e942d2e9ce7ea4fd3cd9c",
+        "url": "https://yevhenkharchenko.github.io/openmeadow/",
+        "sections": [
+          "hero",
+          "about",
+          "unknown",
+          "features",
+          "unknown",
+          "gallery",
+          "unknown",
+          "faq",
+          "contact",
+          "footer"
+        ],
+        "sectionCount": 9,
+        "heroLayout": "centered",
+        "heroVisualLayout": "unknown",
+        "heroBackground": true,
+        "sectionLayouts": [
+          {
+            "layout": "centered-text",
+            "columns": 1,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "carousel",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "full-width-image",
+            "columns": null,
+            "imagePlacement": "full-width"
+          },
+          {
+            "layout": "carousel",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "accordion",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "full-width-image",
+            "columns": null,
+            "imagePlacement": "full-width"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          }
+        ],
+        "ctaCount": null,
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ES modules",
+          "Swiper"
+        ],
+        "components": {
+          "carousel": true,
+          "accordion": true,
+          "sticky header": true,
+          "cta": null,
+          "burger menu": true
+        },
+        "structure": {
+          "entries": [
+            "src/index.html"
+          ],
+          "partials": 15
+        }
       }
     },
     {
@@ -4408,6 +4791,82 @@
           "url": "https://yevhenkharchenko.github.io/ironmeadow/",
           "status": "success",
           "path": "screenshots/YevhenKharchenko/ironmeadow/mobile-menu.webp"
+        }
+      },
+      "analysis": {
+        "version": 2,
+        "revision": "710327beb5ec65942a483949fa5ee0c4aad91a47",
+        "url": "https://yevhenkharchenko.github.io/ironmeadow/",
+        "sections": [
+          "hero",
+          "about",
+          "unknown",
+          "features",
+          "unknown",
+          "testimonials",
+          "footer"
+        ],
+        "sectionCount": 6,
+        "heroLayout": "full-width",
+        "heroVisualLayout": "unknown",
+        "heroBackground": true,
+        "sectionLayouts": [
+          {
+            "layout": "full-width-image",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "carousel",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          }
+        ],
+        "ctaCount": null,
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ES modules",
+          "Swiper"
+        ],
+        "components": {
+          "carousel": true,
+          "accordion": null,
+          "sticky header": true,
+          "cta": null,
+          "burger menu": true
+        },
+        "structure": {
+          "entries": [
+            "src/index.html"
+          ],
+          "partials": 13
         }
       }
     },
@@ -8889,6 +9348,123 @@
           "status": "success",
           "path": "screenshots/YevhenKharchenko/consultana/mobile-menu.webp"
         }
+      },
+      "analysis": {
+        "version": 2,
+        "revision": "e8adf8d11cd4a3964d92e301df43409249ecb52f",
+        "url": "https://yevhenkharchenko.github.io/consultana/",
+        "sections": [
+          "hero",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "testimonials",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "about",
+          "unknown",
+          "contact",
+          "footer"
+        ],
+        "sectionCount": 13,
+        "heroLayout": "centered",
+        "heroVisualLayout": "unknown",
+        "heroBackground": true,
+        "sectionLayouts": [
+          {
+            "layout": "centered-text",
+            "columns": 1,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "card-grid",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "centered-text",
+            "columns": 1,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "card-grid",
+            "columns": 3,
+            "imagePlacement": null
+          },
+          {
+            "layout": "card-grid",
+            "columns": 3,
+            "imagePlacement": null
+          },
+          {
+            "layout": "centered-text",
+            "columns": 1,
+            "imagePlacement": null
+          },
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "right"
+          },
+          {
+            "layout": "centered-text",
+            "columns": 1,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "centered-text",
+            "columns": 1,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          }
+        ],
+        "ctaCount": 8,
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ES modules"
+        ],
+        "components": {
+          "carousel": null,
+          "accordion": null,
+          "sticky header": true,
+          "cta": true,
+          "burger menu": true
+        },
+        "structure": {
+          "entries": [
+            "src/index.html"
+          ],
+          "partials": 17
+        }
       }
     },
     {
@@ -9203,6 +9779,105 @@
           "url": "https://yevhenkharchenko.github.io/honey-adventure/",
           "status": "success",
           "path": "screenshots/YevhenKharchenko/honey-adventure/mobile-menu.webp"
+        }
+      },
+      "analysis": {
+        "version": 2,
+        "revision": "f0bc0685f5a1da146649bfe9733294d3ab78d793",
+        "url": "https://yevhenkharchenko.github.io/honey-adventure/",
+        "sections": [
+          "hero",
+          "about",
+          "unknown",
+          "unknown",
+          "unknown",
+          "testimonials",
+          "unknown",
+          "faq",
+          "unknown",
+          "unknown",
+          "footer"
+        ],
+        "sectionCount": 10,
+        "heroLayout": "centered",
+        "heroVisualLayout": "unknown",
+        "heroBackground": true,
+        "sectionLayouts": [
+          {
+            "layout": "centered-text",
+            "columns": 1,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "card-grid",
+            "columns": 4,
+            "imagePlacement": null
+          },
+          {
+            "layout": "card-grid",
+            "columns": 5,
+            "imagePlacement": null
+          },
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "left"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "card-grid",
+            "columns": 6,
+            "imagePlacement": null
+          },
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "left"
+          },
+          {
+            "layout": "accordion",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "left"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          }
+        ],
+        "ctaCount": null,
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ES modules"
+        ],
+        "components": {
+          "carousel": null,
+          "accordion": true,
+          "sticky header": true,
+          "cta": null,
+          "burger menu": true
+        },
+        "structure": {
+          "entries": [
+            "src/index.html"
+          ],
+          "partials": 18
         }
       }
     },
@@ -9659,6 +10334,82 @@
           "status": "success",
           "path": "screenshots/YevhenKharchenko/bounce-mania/mobile-menu.webp"
         }
+      },
+      "analysis": {
+        "version": 2,
+        "revision": "c02484665d2cf390d370f531c43358e7fa40f56c",
+        "url": "https://yevhenkharchenko.github.io/bounce-mania/",
+        "sections": [
+          "hero",
+          "about",
+          "features",
+          "unknown",
+          "gallery",
+          "testimonials",
+          "footer"
+        ],
+        "sectionCount": 6,
+        "heroLayout": "full-width",
+        "heroVisualLayout": "unknown",
+        "heroBackground": true,
+        "sectionLayouts": [
+          {
+            "layout": "full-width-image",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "split-text-image",
+            "columns": 2,
+            "imagePlacement": "right"
+          },
+          {
+            "layout": "unknown",
+            "columns": 3,
+            "imagePlacement": "both-sides"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "carousel",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "carousel",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          }
+        ],
+        "ctaCount": null,
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ES modules",
+          "Swiper"
+        ],
+        "components": {
+          "carousel": true,
+          "accordion": null,
+          "sticky header": true,
+          "cta": null,
+          "burger menu": true
+        },
+        "structure": {
+          "entries": [
+            "src/index.html"
+          ],
+          "partials": 10
+        }
       }
     },
     {
@@ -10008,6 +10759,93 @@
           "url": "https://yevhenkharchenko.github.io/master-arc-force/",
           "status": "success",
           "path": "screenshots/YevhenKharchenko/master-arc-force/mobile-menu.webp"
+        }
+      },
+      "analysis": {
+        "version": 2,
+        "revision": "79b05f6612ad1b856a3bcea29ffcc88b2a36359a",
+        "url": "https://yevhenkharchenko.github.io/master-arc-force/",
+        "sections": [
+          "hero",
+          "about",
+          "unknown",
+          "features",
+          "unknown",
+          "testimonials",
+          "unknown",
+          "faq",
+          "footer"
+        ],
+        "sectionCount": 8,
+        "heroLayout": "full-width",
+        "heroVisualLayout": "unknown",
+        "heroBackground": true,
+        "sectionLayouts": [
+          {
+            "layout": "full-width-image",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": 3,
+            "imagePlacement": "both-sides"
+          },
+          {
+            "layout": "full-width-image",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          },
+          {
+            "layout": "card-grid",
+            "columns": 3,
+            "imagePlacement": null
+          },
+          {
+            "layout": "card-grid",
+            "columns": 5,
+            "imagePlacement": null
+          },
+          {
+            "layout": "full-width-image",
+            "columns": null,
+            "imagePlacement": "full-width"
+          },
+          {
+            "layout": "accordion",
+            "columns": null,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "unknown",
+            "columns": null,
+            "imagePlacement": null
+          }
+        ],
+        "ctaCount": null,
+        "technologies": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "ES modules"
+        ],
+        "components": {
+          "carousel": null,
+          "accordion": true,
+          "sticky header": true,
+          "cta": null,
+          "burger menu": true
+        },
+        "structure": {
+          "entries": [
+            "src/index.html"
+          ],
+          "partials": 16
         }
       }
     },

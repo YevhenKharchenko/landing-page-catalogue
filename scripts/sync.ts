@@ -5,6 +5,7 @@ import { discover, type Repository } from './discovery.ts'
 import { readOptional, save, saveCatalogue, settings } from './files.ts'
 import { github, inspect } from './inspect.ts'
 import { screenshots } from './screenshots.ts'
+import { analyse } from './analyse.ts'
 
 interface Check {
   pushedAt: string | null
@@ -94,6 +95,8 @@ async function main() {
     const entry = project(repo, revision)
     entry.legalFormat = legalFormat(item)
     if (old?.fullName === repo.fullName && old.screenshots) entry.screenshots = old.screenshots
+    if (old?.analysis) entry.analysis = old.analysis
+    if (!old?.analysis || old.analysisPending) entry.analysisPending = true
     projects.set(key, entry)
     ready.add(key)
   }
@@ -101,10 +104,12 @@ async function main() {
   catalogue.projects = [...projects.values()]
   await saveCatalogue(catalogue)
   await save(statePath, { schemaVersion: 1, sourceAccount: account, checks })
-  const captureFailures = await screenshots(catalogue, catalogue.projects.filter(p => ready.has(p.fullName.toLowerCase())))
+  const eligible = catalogue.projects.filter(p => ready.has(p.fullName.toLowerCase()))
+  const captureFailures = await screenshots(catalogue, eligible)
+  const analysisFailures = await analyse(catalogue, eligible.filter(p => p.analysis || p.analysisPending))
   console.log(JSON.stringify({ ...report.summary, inspected: changed.length, skipped, failed,
-    captureFailures, published: projects.size }))
-  if (partial || failed || captureFailures) process.exitCode = 2
+    captureFailures, analysisFailures, published: projects.size }))
+  if (partial || failed || captureFailures || analysisFailures) process.exitCode = 2
 }
 
 main().catch(error => {

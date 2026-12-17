@@ -1,5 +1,6 @@
 import type { Project } from '../core/catalogue.ts'
 import { formatOf } from '../core/browse.ts'
+import { currentAnalysis, describe } from '../core/analysis.ts'
 
 const dialog = document.querySelector('dialog')!
 const columns = document.querySelector('#columns')!
@@ -36,6 +37,8 @@ function column(project: Project, view: View) {
     project.lastIndexedRevision?.slice(0, 8),
   ].filter(Boolean).join('  /  ')
   details.title = project.lastIndexedRevision ?? ''
+  const analysis = currentAnalysis(project)
+  if (analysis) details.append(document.createElement('br'), describe(analysis))
   const links = projectLinks(project)
   const shot = project.screenshots?.[view]
   const frame = document.createElement('div')

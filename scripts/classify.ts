@@ -26,6 +26,8 @@ async function main() {
       const entry = project(repos[i], result.evidence.tree?.revision ?? old?.lastIndexedRevision ?? null)
       entry.legalFormat = legalFormat(result.evidence)
       if (old?.screenshots && old.fullName === entry.fullName) entry.screenshots = old.screenshots
+      if (old?.analysis) entry.analysis = old.analysis
+      if (old?.analysisPending || !old || old.lastIndexedRevision !== entry.lastIndexedRevision) entry.analysisPending = true
       return [entry]
     }
     if (old && result.decision === 'needs review' && result.evidence.errors.length) return [old]

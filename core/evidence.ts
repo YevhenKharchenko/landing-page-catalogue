@@ -25,6 +25,7 @@ export function inspectHtml(html: string) {
 export function inspectTree(paths: string[], revision: string) {
   return {
     revision,
+    vite: paths.some(path => /^vite\.config\.[cm]?[jt]s$/.test(path)),
     vitePromo: paths.includes('src/partials/vite-promo.html'),
     entries: paths.filter(path => /(^|\/)index\.html?$/i.test(path)),
     legalFiles: paths.filter(path => legalDocument(path)),

@@ -1,3 +1,5 @@
+import { isAnalysis, type Analysis } from './analysis.ts'
+
 export interface CatalogueConfig {
   schemaVersion: 1
   sourceAccount: string | null
@@ -22,6 +24,8 @@ export interface Shot {
 export const legalFormats = ['HTML', 'PDF', 'Mixed', 'Unknown'] as const
 
 export interface Project {
+  analysis?: Analysis
+  analysisPending?: true
   legalFormat?: typeof legalFormats[number]
   fullName: string
   repositoryUrl: string
@@ -82,6 +86,8 @@ function isProject(value: unknown): value is Project {
   return typeof repositoryUrl === 'string'
     && repositoryUrl.toLowerCase() === 'https://github.com/' + value.fullName.toLowerCase()
     && (deployedUrl === null || isWebUrl(deployedUrl))
+    && (value.analysis === undefined || isAnalysis(value.analysis))
+    && (value.analysisPending === undefined || value.analysisPending === true)
     && (value.legalFormat === undefined || legalFormats.some(format => format === value.legalFormat))
     && (value.screenshots === undefined || validScreenshots(value.screenshots, value.fullName))
     && (createdAt === null || (typeof createdAt === 'string'

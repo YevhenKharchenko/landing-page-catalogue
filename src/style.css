@@ -37,7 +37,7 @@ h2, h3 { letter-spacing: -.025em; overflow-wrap: anywhere; }
 [hidden], :is(#count, nav, ul):empty { display: none; }
 .toolbar {
   display: grid;
-  grid-template-columns: 1fr repeat(4, auto);
+  grid-template-columns: 1fr repeat(6, auto);
   gap: 10px;
   min-width: 0;
   border: none;
@@ -137,6 +137,10 @@ article a:last-child { margin-left: auto; }
 .shot { background: #f6f6f4; text-align: center; margin-top: 6px; }
 .shot img { width: 100%; }
 #columns:not(.desktop) img { max-width: 390px; }
+@media (max-width: 1170px) {
+  .toolbar { grid-template-columns: repeat(3, 1fr); }
+  .toolbar label { grid-column: 1 / -1; }
+}
 @media (max-width: 850px) {
   .toolbar { grid-template-columns: 1fr 1fr; }
   .toolbar label { grid-column: span 2; }

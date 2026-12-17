@@ -1,12 +1,15 @@
 import { isCatalogue, legalFormats, type Project } from '../core/catalogue.ts'
 import { browse, formatOf, nameOf, yearOf } from '../core/browse.ts'
 import { openPreview, projectLinks } from './preview.ts'
+import { components, currentAnalysis, layouts } from '../core/analysis.ts'
 
 const form = document.querySelector('form')!
 const search = document.querySelector('input')!
 const legal = document.querySelector<HTMLSelectElement>('#legal')!
 const year = document.querySelector<HTMLSelectElement>('#year')!
 const sort = document.querySelector<HTMLSelectElement>('#sort')!
+const layout = document.querySelector<HTMLSelectElement>('#layout')!
+const component = document.querySelector<HTMLSelectElement>('#component')!
 const grid = document.querySelector('ul')!
 const message = document.querySelector('section')!
 const pagination = document.querySelector('nav')!
@@ -67,7 +70,9 @@ function projectCard(project: Project) {
   title.textContent = nameOf(project)
   title.title = project.fullName
   const details = document.createElement('p')
+  const analysis = currentAnalysis(project)
   details.textContent = (project.createdAt?.slice(0, 10) ?? 'Date unknown') + ' · Legal ' + formatOf(project)
+  if (analysis) details.append(' · ' + analysis.heroLayout + ' hero')
   const label = document.createElement('label')
   const box = document.createElement('input')
   box.type = 'checkbox'
@@ -91,6 +96,12 @@ async function loadCatalogue() {
   const data: unknown = await response.json()
   if (!isCatalogue(data)) throw new Error('Invalid catalogue format')
   const { projects } = data
+  for (const key of [...layouts, 'unanalysed']) {
+    layout.add(new Option(key[0].toUpperCase() + key.slice(1), key))
+  }
+  for (const key of components) {
+    component.add(new Option(key === 'cta' ? 'CTA buttons' : key[0].toUpperCase() + key.slice(1), key))
+  }
   for (const format of legalFormats) {
     if (projects.some(p => formatOf(p) === format)) legal.add(new Option(format))
   }
@@ -99,6 +110,7 @@ async function loadCatalogue() {
   function render(page = 1) {
     const { items, total, pages, current } = browse(projects, {
       query: search.value, legal: legal.value, year: year.value, sort: sort.value, page,
+      layout: layout.value, component: component.value,
     })
     document.querySelector('#count')!.textContent = String(total)
     grid.replaceChildren(...items.map(projectCard))
