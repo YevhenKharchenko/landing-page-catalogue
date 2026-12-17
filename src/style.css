@@ -1,0 +1,90 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #faf9f6;
+  color: #232420;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+.wrap { width: min(1120px, 90%); margin: auto; }
+header { background: white; border-bottom: 1px solid #e6e4df; }
+.bar, .toolbar, strong, h1, a, label { display: flex; align-items: center; }
+.bar, .toolbar { justify-content: space-between; }
+.bar { height: 76px; }
+strong { font-size: 21px; letter-spacing: -.8px; gap: 10px; }
+
+a {
+  display: inline-flex;
+  gap: 8px;
+  color: #54554f;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+a:hover { color: #b3370d; text-decoration: underline; }
+a svg, label svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toolbar { margin: 64px 0 28px; gap: 20px; }
+h1, h2, p, ul { margin: 0; }
+h1 { gap: 14px; font-size: clamp(30px, 4vw, 42px); letter-spacing: -.05em; line-height: 1.2; }
+#count {
+  padding: 5px 10px;
+  font-size: 15px;
+  letter-spacing: 0;
+  background: #ffe6d9;
+  color: #a73a12;
+  border-radius: 20px;
+}
+#count:empty, ul:empty { display: none; }
+
+label { position: relative; width: min(36%, 340px); color: #797a73; }
+label svg { position: absolute; left: 16px; }
+input {
+  width: 100%;
+  padding: 11px 14px 11px 46px;
+  font: inherit;
+  color: #232420;
+  background: white;
+  border: 1px solid #d9d8d2;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px #27221006;
+}
+input:focus-visible, a:focus-visible { outline: 2px solid #d74615; outline-offset: 3px; }
+
+section, li {
+  border: 1px solid #e3e1db;
+  background: white;
+  border-radius: 18px;
+}
+section {
+  text-align: center;
+  padding: clamp(56px, 11vh, 120px) 20px;
+}
+img { display: block; max-width: 100%; height: auto; margin: 0 auto 20px; }
+h2 { font-size: 24px; letter-spacing: -.035em; }
+p { color: #6a6b65; margin: 6px auto 0; text-wrap: balance; }
+
+ul {
+  list-style: none;
+  padding: 0 0 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+li { padding: 24px; overflow-wrap: anywhere; }
+li h2 { font-size: 20px; margin-bottom: 24px; }
+li a + a { margin-left: 20px; }
+
+@media (max-width: 680px) {
+  .bar { height: 64px; }
+  .toolbar { margin: 36px 0 20px; flex-direction: column; align-items: start; }
+  label { width: 100%; }
+  strong { font-size: 18px; gap: 6px; }
+}
