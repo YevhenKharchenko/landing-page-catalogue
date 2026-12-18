@@ -6,6 +6,7 @@ import { parseProfile } from '../core/profile.ts'
 import { rankProjects } from '../core/match.ts'
 import { searchMetadata } from '../core/search.ts'
 import { filterProjects } from '../core/browse.ts'
+import { headerVersion, type HeaderView } from '../core/header.ts'
 
 const grid: SectionLayout = { layout: 'card-grid', columns: 3, imagePlacement: 'above' }
 const split: SectionLayout = { layout: 'split-text-image', columns: 2, imagePlacement: 'right' }
@@ -25,6 +26,36 @@ function candidate(name: string, ...rows: SectionLayout[]): Project {
     },
   }
 }
+
+test('header criteria require current facts, preserve false and share four matching points', () => {
+  const project = candidate('current')
+  const view: HeaderView = {
+    composition: 'single-row', logoPosition: 'left', navigation: 'collapsed', navigationAlignment: null,
+    ctaPosition: 'none', background: 'solid', backdropBlur: false, floating: false,
+    positioning: 'fixed', backgroundChanged: null, scrolledBackground: null,
+  }
+  project.headerAnalysis = { version: headerVersion, url: project.deployedUrl!, revision: 'a', desktop: view, mobile: view }
+  const stale = { ...project, fullName: 'fixture/stale', lastIndexedRevision: 'old' }
+  const missing = candidate('missing')
+  const projects = [project, stale, missing]
+  const profile = parseProfile({ schemaVersion: 1, legalFormat: 'HTML',
+    desktopHeader: { logoPosition: 'left', cta: false, backdropBlur: false },
+    mobileHeader: { navigation: 'collapsed' } })
+  const { desktopHeader, mobileHeader } = profile
+  assert.deepEqual(filterProjects(projects, { desktopHeader, mobileHeader }), [project])
+  assert.deepEqual(filterProjects(projects, { mobileHeader: { backgroundChanged: false } }), [])
+  assert.deepEqual(filterProjects(projects, { mobileHeader: { cta: false } }), [project])
+  const [first, ...others] = rankProjects(projects, profile)
+  assert.equal(first.score, 100)
+  assert.equal(first.matches.filter(m => m.field.includes('Header.')).reduce((n, m) => n + m.weight, 0), 4)
+  for (const row of others) {
+    assert.equal(row.unknown.length, 4)
+    assert.equal(row.coverage, 33.3)
+    assert.equal(row.score, 56.7)
+  }
+  assert.throws(() => parseProfile({ schemaVersion: 1, desktopHeader: { positioning: 'fixed' } }))
+  assert.throws(() => parseProfile({ schemaVersion: 1, desktopHeader: { navigation: 'unknown' } }))
+})
 
 test('Privacy scoring counts equivalent formats once and preserves unknown coverage', () => {
   const site = candidate('site')

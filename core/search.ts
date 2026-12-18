@@ -1,5 +1,6 @@
 import { backdropStatus, currentAnalysis, describe, detected, layouts, placements, sectionKinds, sections } from './analysis.ts'
 import { legalFacts, type Project } from './catalogue.ts'
+import { currentHeaderAnalysis } from './header.ts'
 
 export function resolveProject(projects: Project[], name: string) {
   const matches = projects.filter(p => [p.fullName, p.fullName.split('/')[1]]
@@ -53,10 +54,17 @@ export function searchMetadata(projects: Project[], query: string) {
 }
 
 export function summary(p: Project) {
+  const headers = currentHeaderAnalysis(p)
   const a = currentAnalysis(p)
   const legal = legalFacts(p)
   return {
     Project: p.fullName,
+    Headers: headers ? (['desktop', 'mobile'] as const).map(width => {
+      const h = headers[width]
+      return [width, h.composition, 'logo ' + h.logoPosition, h.navigation, h.navigationAlignment,
+        'CTA ' + h.ctaPosition, h.background, 'blur ' + (h.backdropBlur ?? 'unknown'),
+        'floating ' + (h.floating ?? 'unknown'), 'changes ' + (h.backgroundChanged ?? 'unknown')].filter(Boolean).join(', ')
+    }).join(' / ') : 'Unknown',
     Layout: a ? describe(a) : 'Unknown',
     Menu: a?.mobileMenu ? [a.mobileMenu.type, a.mobileMenu.direction && 'from ' + a.mobileMenu.direction,
       'backdrop ' + backdropStatus(a.mobileMenu),

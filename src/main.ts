@@ -127,6 +127,7 @@ async function loadCatalogue() {
     const required = components.filter(key => checked.some(input => input.value === key))
     const { items, total, pages, current } = browse(projects, {
       ...filters.structure(),
+      ...filters.headers(),
       query: search.value, legal: legal.value, year: year.value, sort: sort.value, page,
       privacyFormat: privacyFormats.find(value => value === privacyFormat.value),
       privacyNavigation: privacyNavigations.find(value => value === privacyNavigation.value),

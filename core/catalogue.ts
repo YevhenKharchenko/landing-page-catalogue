@@ -1,4 +1,5 @@
 import { isAnalysis, type Analysis } from './analysis.ts'
+import { isHeaderView, type HeaderAnalysis } from './header.ts'
 
 export interface CatalogueConfig {
   schemaVersion: 1
@@ -43,6 +44,8 @@ export interface LegalAnalysis {
 }
 
 export interface Project {
+  headerAnalysis?: HeaderAnalysis
+  headerAnalysisPending?: true
   legalAnalysis?: LegalAnalysis
   legalAnalysisPending?: true
   analysis?: Analysis
@@ -157,6 +160,11 @@ function validScreenshots(value: unknown, name: string, privacy = false) {
 
 function isProject(value: unknown): value is Project {
   if (!isRecord(value) || !isFullName(value.fullName)) return false
+  const h = value.headerAnalysis
+  if (h !== undefined && (!isRecord(h) || typeof h.version !== 'number' || !Number.isSafeInteger(h.version)
+    || h.version < 1 || !isWebUrl(h.url) || typeof h.revision !== 'string' || !h.revision.trim()
+    || !isHeaderView(h.desktop) || !isHeaderView(h.mobile))) return false
+  if (value.headerAnalysisPending !== undefined && value.headerAnalysisPending !== true) return false
   const { repositoryUrl, deployedUrl, createdAt, lastIndexedRevision, indexingStatus } = value
   return typeof repositoryUrl === 'string'
     && repositoryUrl.toLowerCase() === 'https://github.com/' + value.fullName.toLowerCase()

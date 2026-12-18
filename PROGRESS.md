@@ -59,7 +59,42 @@
 
 19.5. **Privacy previews and screenshot metadata.** Added an on-demand Privacy Policy view to project preview and comparison. Each column shows the current desktop image or a placeholder and retains the document link when known. All five MCP tools expose current captures as `screenshots.privacy`. CLI JSON omits stale Privacy captures.
 
+20.1. **Landing header investigation.** Reviewed desktop and mobile header strips and rendered examples. Selected separate fields for overall composition and navigation arrangement. Computed CSS and scroll observations resolve visual ambiguity in still images.
+
+20.2. **Header analysis pilot.** Added optional independently versioned desktop and mobile measurements with named-only `npm run headers`. Saved 18 projects. Version, revision, deployment URL and pending failures control reuse. No sync integration, filters, recapture or full backfill.
+
+20.3. **Header validation and incremental sync.** Added header analysis after Privacy capture for eligible projects. Sync and classification retain prior measurements and pending retries. The header CLI supports incremental `--all`, read-only `--dry-run`, numbered progress and named failures. README includes the PowerShell backfill command.
+
+20.4. **Full header coverage verified.** All 296 projects have current v2 measurements for both widths. Two dry runs queued zero. No retries were needed. Catalogue SHA-256 stayed unchanged, unrelated metadata matched HEAD and the combined content and timestamp hash for all 1,456 WebPs matched Stage 20.3.
+
+20.5. **Header extractor v3.** Wide brand links use the mark's position, app-store badges count as actions, and primary link wrappers contribute blur separately from banner paint. Refreshed four affected projects and eight controls. Older records lack the DOM evidence needed for selective reuse. The README PowerShell command is ready for incremental remeasurement.
+
+20.6. **Header v3 backfill verified.** All 296 records match v3, indexed revision and deployment URL. Both dry runs queued zero. No unknown classifications, pending records or retries. Catalogue SHA-256 stayed unchanged during review. All 1,456 WebP contents and timestamps matched the previous baseline.
+
+20.7. **Header search and matching.** Added viewport-specific Header filters with removable chips, shared desktopHeader and mobileHeader criteria for CLI and MCP, and current inspection and comparison data. Open-menu controls remain independent. Positioning stays inspection-only. Design preferences share at most four points across both widths, with at most two per field.
+
 ## Verification and limitations
+
+- Stage 20.7 passed 82 tests, type checking and the production subpath build. Core, web, CLI and MCP returned identical ordered project names for stacked desktop (6), floating mobile (22), mobile blur plus fullscreen menu (14), combined navigation, CTA and logo (23), and scroll, blur, CTA and Privacy criteria (9). CLI and MCP ranking agreed with core on a two-viewport profile. Tested stale, missing and false evidence.
+- Chromium checked chips, reset, selections across resizing and panel bounds at widths from 320 to 1440 px. Physical devices remain untested. Catalogue SHA-256 and the combined hash of all 1,456 WebP contents and timestamps stayed unchanged.
+
+- Stage 20.6 found 14 field changes across 13 projects. Reversing those changes and version updates in memory reproduced the exact Stage 20.4 catalogue SHA-256. Desktop right CTAs rose from 21 to 31 (absent 275 to 265), blur from 33 to 35 (fastspotway and prismexa), and absent logos from 73 to 74 (oink-games removed the only right logo). Mobile left logos rose from 215 to 216, resolving the only unknown on matching-mystery-dragonland. All other distributions and measurements were unchanged.
+- Alongside oink-games, nine additional right CTAs appeared. Existing desktop screenshots confirmed download or Get the Game controls on meshvector, vectorgrid, clearprotocol, calmprotocol, brightstack, brightcanvas, plaintrail, windtrail and quietstone.
+
+- Stage 20.5 passed 81 tests, type checking and the production subpath build. New Chromium fixtures cover wide brand links, local store badges, inner blur, zero blur and preservation of outer scroll changes.
+
+- Stage 20.5 verified matching-mystery-dragonland's left mobile logo, oink-games' right desktop download action and absent desktop logo, and desktop blur on fastspotway and prismexa. All other measurements in the 12-project sample matched v2, including prismexa's transparent-to-solid transition. Reverting only those five fields and the version changes in memory reproduced the prior catalogue hash. All 1,456 WebP contents and timestamps matched. The named repeat queued zero. The dry run queued 284 older records. Bulk remeasurement remains pending.
+
+- Stage 20.4 counts in desktop/mobile order. Single-row 290/296, stacked 6/0. Horizontal 288/0, multi-row 4/0, collapsed 4/296. Alignment left 6/0, center 94/0, right 147/0, distributed 45/0, inapplicable 4/296. Logos left 216/215, center 6/1, right 1/0, absent 73/79, unknown 0/1. Right CTA 21/0, absent 275/296.
+- Solid 194/191, gradient 10/10, translucent 33/34, image 45/42, transparent 14/19. Blur 33/32, floating 28/22. The same 11 projects changed from transparent to solid at both widths. Fixed 295/295, sticky 1/1. Independently confirmed line-puzzle uses sticky CSS and stayed at y=0 at scroll offsets 0, 120, 650 and 250 at both widths.
+- Screenshot and DOM spot checks found the only unknown on matching-mystery-dragonland mobile (wide logo link). On desktop, oink-games counts a Google Play badge as a right logo. Fastspotway and prismexa omit blur on inner navigation surfaces. Recorded v2 labels remain unchanged.
+
+- Stage 20.3 checked 12 new projects across 24 desktop/mobile views against stored screenshots, rendered geometry and CSS at the top and three scroll offsets. Version 2 fixed two desktop cases. Calmharbor paints its stacked rows separately, and STP-8293-fusionpowerway.com uses a small decorative SVG in Home. All 11 fields matched review after refinement. All 24 views were fixed with unchanged backgrounds and no blur. Non-fixed positioning remains unverified on live deployments.
+- Remeasured the 18 pilot projects for v2. Only the version changed. Both named repeats queued zero, the catalogue dry run queued 266, and unrelated metadata and all 1,456 WebP contents and timestamps were unchanged. Seven focused tests, type checking and the production subpath build passed. Offline sync fixtures covered clean runners, invalidation, failed mobile refresh, retry and no-op repeats. Full backfill and hosted sync remain unverified.
+
+- Stage 20.2 passed 77 tests, type checking and the production subpath build. A repeat queued zero. All other catalogue fields matched HEAD and all 1,456 WebP hashes and timestamps were unchanged.
+- Compared 36 views against existing images and rendered DOM. Composition, logo position and navigation arrangement agreed in 36/36. Desktop had 17 horizontal menus and one collapsed (altaro). Silentshore stacked its logo above horizontal links. All mobile menus collapsed. Three desktop headers had right-side actions. Wideframe and claruno highlighted Contact after footer scrolling. The highlight followed other sections during inspection, resolving both apparent CTA discrepancies.
+- All pilot headers were fixed. Three desktop and two mobile surfaces floated. Groweno used translucent blur. Bounce-mania changed from transparent to solid in both views. Same-category color changes and vertical and wrapped links were verified in fixtures. These are calibration results. Other positioning modes and less common CTA styles still need live validation.
 
 - Stage 19.5 passed 74 tests, type checking and the production subpath build. Chromium verified switching, lazy loading, failed image handling and mixed HTML/PDF comparison. Checked widths from 320 to 1440 px with green-anchor, honey-adventure and digitalplainpro. Verified MCP local file URLs and remote subpaths with an HTTP fixture. MCP relies on metadata and does not fetch images.
 - Catalogue and all 1,456 screenshot contents and timestamps remained unchanged.
@@ -161,6 +196,8 @@
 - Review found no evidence for adding two more projects to reach the expected 298. The catalogue remains at 296.
 
 ## Proposed next stage
+
+Evaluate header preferences with independent design profiles and check the Header group on physical touch devices.
 
 Check Privacy preview controls on physical touch devices and in additional browsers.
 

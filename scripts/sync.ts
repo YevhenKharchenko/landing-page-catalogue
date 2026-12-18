@@ -8,6 +8,7 @@ import { screenshots } from './screenshots.ts'
 import { analyse } from './analyse.ts'
 import { menus } from './menus.ts'
 import { analyseLegal } from './legal.ts'
+import { analyseHeaders } from './headers.ts'
 
 interface Check {
   pushedAt: string | null
@@ -101,6 +102,8 @@ async function main() {
     if (old?.analysis) entry.analysis = old.analysis
     if (old?.legalAnalysis) entry.legalAnalysis = old.legalAnalysis
     if (old?.legalAnalysisPending) entry.legalAnalysisPending = true
+    if (old?.headerAnalysis) entry.headerAnalysis = old.headerAnalysis
+    if (old?.headerAnalysisPending) entry.headerAnalysisPending = true
     if (!old?.analysis || old.analysisPending) entry.analysisPending = true
     projects.set(key, entry)
     ready.add(key)
@@ -115,9 +118,10 @@ async function main() {
   const menuFailures = await menus(catalogue, eligible)
   const legalFailures = await analyseLegal(catalogue, eligible)
   const privacyCaptureFailures = await screenshots(catalogue, eligible, false, 'privacyScreenshots')
+  const headerFailures = await analyseHeaders(catalogue, eligible)
   console.log(JSON.stringify({ ...report.summary, inspected: changed.length, skipped, failed,
-    captureFailures, analysisFailures, menuFailures, legalFailures, privacyCaptureFailures, published: projects.size }))
-  if (partial || failed || captureFailures || analysisFailures || menuFailures || legalFailures || privacyCaptureFailures) {
+    captureFailures, analysisFailures, menuFailures, legalFailures, privacyCaptureFailures, headerFailures, published: projects.size }))
+  if (partial || failed || captureFailures || analysisFailures || menuFailures || legalFailures || privacyCaptureFailures || headerFailures) {
     process.exitCode = 2
   }
 }

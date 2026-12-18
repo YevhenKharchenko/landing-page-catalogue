@@ -30,6 +30,8 @@ async function main() {
       if (old?.analysis) entry.analysis = old.analysis
       if (old?.legalAnalysis) entry.legalAnalysis = old.legalAnalysis
       if (old?.legalAnalysisPending) entry.legalAnalysisPending = true
+      if (old?.headerAnalysis) entry.headerAnalysis = old.headerAnalysis
+      if (old?.headerAnalysisPending) entry.headerAnalysisPending = true
       if (old?.analysisPending || !old || old.lastIndexedRevision !== entry.lastIndexedRevision) entry.analysisPending = true
       return [entry]
     }

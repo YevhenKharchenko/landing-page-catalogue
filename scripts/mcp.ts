@@ -1,4 +1,6 @@
 import { readFile } from 'node:fs/promises'
+import { currentHeaderAnalysis } from '../core/header.ts'
+import { headerFields } from '../core/search-input.ts'
 import { McpServer } from '@modelcontextprotocol/server'
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio'
 import { z } from 'zod'
@@ -32,6 +34,7 @@ const name = z.string().trim().min(1).max(150).regex(/^(?:[\w-]+\/)?[\w.-]+$/)
 const limit = z.int().min(1).max(10).default(10)
 const backdrop = z.union([z.boolean(), z.enum(backdropStatuses)])
 const profile = z.strictObject({
+  ...headerFields,
   schemaVersion: z.literal(1),
   sourceProject: name.optional().describe('Full owner/name to exclude'),
   mobileMenuType: z.enum(mobileMenuTypes).nullish(),
@@ -76,6 +79,7 @@ async function main() {
     inputSchema: z.strictObject({
       query: z.string().trim().min(1).max(300).optional(),
       ...legalFields,
+      ...headerFields,
       year: z.string().regex(/^(\d{4}|Unknown)$/).optional(),
       heroLayout: z.enum([...layouts, 'unanalysed']).optional(),
       mobileMenuType: z.enum(mobileMenuTypes).optional(),
@@ -95,6 +99,7 @@ async function main() {
     return result({ total: matches.length, offset, projects: matches.slice(offset, offset + limit).map(p => {
       const a = currentAnalysis(p)
       return { ...links(p), createdAt: p.createdAt, legalFormat: p.legalFormat ?? null, ...legalFacts(p),
+        headerAnalysis: currentHeaderAnalysis(p) ?? null,
         ...menuFacts(a?.mobileMenu), mobileMenu: a?.mobileMenu ?? null,
         heroLayout: a?.heroLayout ?? null, components: a ? detected(a) : null }
     }) })
@@ -106,6 +111,7 @@ async function main() {
   }, ({ name }) => {
     const p = resolveProject(projects, name)
     return result({ ...p, ...links(p), ...legalFacts(p), analysis: currentAnalysis(p) ?? null,
+      headerAnalysis: currentHeaderAnalysis(p) ?? null,
       privacyScreenshots: currentPrivacyShot(p) ? p.privacyScreenshots : undefined })
   })
 
@@ -118,7 +124,7 @@ async function main() {
     return result({ projects: selected.map(p => {
       const { Layout, Menu, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal } = summary(p)
       return { ...links(p), ...menuFacts(currentAnalysis(p)?.mobileMenu), ...legalFacts(p), legalFormat: p.legalFormat ?? null,
-        Layout, Menu, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal }
+        headerAnalysis: currentHeaderAnalysis(p) ?? null, Layout, Menu, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal }
     }) })
   })
 

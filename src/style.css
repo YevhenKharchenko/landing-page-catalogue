@@ -46,6 +46,7 @@ form { margin-bottom: 22px; }
   margin: 0;
 }
 .toolbar > * { flex: 1 0 155px; min-width: 0; }
+.toolbar #header-group, .toolbar #structure-group { flex-basis: 125px; }
 .toolbar .search { flex: 3 0 215px; }
 #filters, .toolbar #hero-group .toggle { display: none; }
 .toolbar .filter-group { position: relative; }
@@ -281,9 +282,10 @@ article a:last-child { margin-left: auto; }
 @media (max-width: 480px) {
   #views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 1320px) {
+@media (max-width: 1410px) {
   .toolbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .toolbar .search { grid-column: span 2; }
+  .toolbar .search { grid-column: span 1; }
+  .toolbar #header-options { left: 50%; transform: translateX(-50%); }
   .toolbar #menu-options { left: 0; right: auto; }
   .toolbar #more-options { left: 50%; transform: translateX(-50%); }
 }

@@ -1,5 +1,7 @@
 import { backdropStatuses, type BackdropStatus, components, directions, layouts, mobileMenuTypes, placements, sectionKinds, sections, type SectionLayout } from './analysis.ts'
 import { legalFormats, privacyFormats, privacyNavigations } from './catalogue.ts'
+import { headerEvidence, type HeaderFilters } from './header.ts'
+import { headerCriteria } from './search-input.ts'
 
 export interface DesignSection {
   purpose?: typeof sections[number] | null
@@ -8,7 +10,7 @@ export interface DesignSection {
   imagePlacement?: SectionLayout['imagePlacement']
 }
 
-export interface DesignProfile {
+export interface DesignProfile extends HeaderFilters {
   schemaVersion: 1
   sourceProject?: string
   mobileMenuType?: typeof mobileMenuTypes[number] | null
@@ -39,8 +41,11 @@ function fields(value: unknown, keys: string[], path: string) {
 export function parseProfile(value: unknown): DesignProfile {
   fields(value, ['schemaVersion', 'sourceProject', 'heroLayout', 'mobileMenuType',
     'mobileMenuDirection', 'mobileMenuBackdrop', 'mobileMenuHeaderVisible', 'sections', 'components', 'legalFormat',
-    'privacyFormat', 'privacyNavigation'], 'profile')
+    'privacyFormat', 'privacyNavigation', 'desktopHeader', 'mobileHeader'], 'profile')
   const p = value as DesignProfile
+  for (const field of ['desktopHeader', 'mobileHeader'] as const) {
+    check(p[field] === undefined || headerCriteria.safeParse(p[field]).success, field)
+  }
   check(p.schemaVersion === 1, 'schemaVersion')
   check(p.sourceProject === undefined || (typeof p.sourceProject === 'string'
     && /^[^/\s]+\/[^/\s]+$/.test(p.sourceProject)), 'sourceProject')
@@ -67,6 +72,7 @@ export function parseProfile(value: unknown): DesignProfile {
   check(known(p.mobileMenuDirection) || known(p.mobileMenuBackdrop) || known(p.mobileMenuHeaderVisible)
     || known(p.mobileMenuType) || known(p.heroLayout) || known(p.legalFormat) || p.components?.length
     || known(p.privacyFormat) || known(p.privacyNavigation)
+    || headerEvidence(p).some(h => known(h.expected))
     || p.sections?.some(row => Object.values(row).some(known)), 'provide at least one known characteristic')
   return p
 }

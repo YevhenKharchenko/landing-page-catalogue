@@ -1,3 +1,4 @@
+import { headerEvidence, type HeaderFilters } from './header.ts'
 import { currentLegalAnalysis, privacyFormats, privacyNavigations, searchProjects, type Project } from './catalogue.ts'
 import { backdropStatus, type BackdropStatus, currentAnalysis, menuFacts, type Analysis, type SectionLayout } from './analysis.ts'
 
@@ -22,7 +23,7 @@ export interface StructuralFilters {
   maxSectionCount?: number
 }
 
-interface Options extends StructuralFilters {
+interface Options extends StructuralFilters, HeaderFilters {
   query?: string
   legal?: string
   privacyFormat?: typeof privacyFormats[number]
@@ -71,8 +72,9 @@ function matchesSections(a: Analysis, constraints: readonly SectionConstraint[])
 
 export function filterProjects(projects: readonly Project[], {
   query = '', legal, privacyFormat, privacyNavigation, year, layout, mobileMenuType, mobileMenuDirection, mobileMenuBackdrop, mobileMenuHeaderVisible,
-  component = [], sort = 'newest', sectionConstraints = [], minSectionCount, maxSectionCount,
+  component = [], sort = 'newest', sectionConstraints = [], minSectionCount, maxSectionCount, desktopHeader, mobileHeader,
 }: Options = {}) {
+  const headers = headerEvidence({ desktopHeader, mobileHeader })
   const required = typeof component === 'string' ? [component] : component
   const constraints = sectionConstraints.filter(c =>
     c.layouts?.length || c.gridColumns?.length || c.imagePlacements?.length || c.purposes?.length)
@@ -85,6 +87,7 @@ export function filterProjects(projects: readonly Project[], {
     return (!legal || formatOf(project) === legal) && (!year || yearOf(project) === year)
       && (!privacyFormat || (documents?.privacy?.format ?? 'Unknown') === privacyFormat)
       && (!privacyNavigation || (documents?.privacyNavigation ?? 'unknown') === privacyNavigation)
+      && headers.every(h => h.actual(project) === h.expected)
       && (!layout || (a?.heroLayout ?? 'unanalysed') === layout)
       && (!mobileMenuType || (menu.mobileMenuType ?? 'unknown') === mobileMenuType)
       && (!mobileMenuDirection || menu.mobileMenuDirection === mobileMenuDirection)

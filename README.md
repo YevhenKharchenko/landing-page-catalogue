@@ -261,6 +261,7 @@ Use a JSON object with the following exact keys and case-sensitive values. Only 
 | `mobileMenuDirection` | Opening origin, one of `left`, `right`, `top`, `bottom` |
 | `mobileMenuBackdrop` | `present`, `absent`, `not-applicable` or `unknown`. Booleans remain aliases for present and absent. |
 | `mobileMenuHeaderVisible` | Boolean for the original header remaining visible |
+| `desktopHeader`, `mobileHeader` | Optional [header criteria](#header-filters-and-design-preferences) for each viewport |
 | `heroLayout` | `centered`, `split`, `full-width`, `other`, `unknown` |
 | `sections` | Array of objects in desktop reading order, including repeated blocks |
 | `sections[].purpose` | `hero`, `about`, `features`, `gallery`, `faq`, `testimonials`, `contact`, `footer`, `unknown` |
@@ -305,6 +306,76 @@ Section counts agreed on 10/10 sites. The detector labelled 43 of 74 content blo
 
 Desktop review found 11 CTA placements. The original rules matched five. The revised rules matched three on Fieldvista and eight on Consultana, including the header store link, three plan buttons, a case-study link and a library link missed previously. The same two sites had CTAs in both runs. This small sample informed the rules and cannot establish catalogue-wide accuracy. Translated labels, late-rendered content, custom controls and artwork inside backgrounds remain limitations.
 
+## Header filters and design preferences
+
+Open **Header** to filter the landing page at desktop and mobile widths. Each selection has a removable chip labeled with its viewport. The **Mobile menu** group describes the opened menu. Combine both groups to select a closed header layout and a menu interaction independently.
+
+CLI search accepts one quoted list per viewport. Every supplied criterion must match.
+
+```powershell
+npm.cmd run --silent catalogue -- search --desktop-header "composition=stacked" --json
+npm.cmd run --silent catalogue -- search --desktop-header "navigation=horizontal navigationAlignment=center cta=true" --mobile-header "logoPosition=left navigation=collapsed" --json
+npm.cmd run --silent catalogue -- search --mobile-header "backdropBlur=true" --mobile-menu-type fullscreen --json
+```
+
+MCP `search_projects` accepts the same fields as objects. CLI JSON and MCP search, inspection and comparison include current `headerAnalysis` when available. Restart existing MCP sessions to load the new schema.
+
+```json
+{
+  "desktopHeader": { "background": "transparent", "backgroundChanged": true, "backdropBlur": false },
+  "mobileHeader": { "cta": false },
+  "privacyFormat": "HTML"
+}
+```
+
+| Criterion | Values |
+|---|---|
+| `composition` | `single-row`, `stacked` |
+| `logoPosition` | `left`, `center`, `right`, `none` |
+| `navigation` | `horizontal`, `vertical`, `multi-row`, `collapsed`, `none` |
+| `navigationAlignment` | `left`, `center`, `right`, `distributed` |
+| `background` | `solid`, `transparent`, `translucent`, `image`, `gradient` |
+| `cta`, `backdropBlur`, `floating`, `backgroundChanged` | `true` or `false` for a visible action, backdrop blur, inset surface or scroll change |
+
+Categorical fields also accept `unknown` for explicitly unresolved measurements. Missing or stale records satisfy no explicit header filter. A null measurement never satisfies `false`. Collapsed or absent navigation has no applicable alignment. Positioning remains inspection metadata.
+
+For CLI design profiles and MCP `match_design`, add either or both header objects to the v1 profile. Omit unspecified preferences. Each known header preference weighs up to 2 points, with a combined maximum of 4 split equally across both viewports' requested fields. Unknown preferences contribute no weight. Missing evidence uses the standard 35% credit and reduces coverage. Existing profiles keep their scores.
+
+## Landing header analysis
+
+With Playwright Chromium installed, run a named sample of 1–20 projects.
+
+```sh
+npm run headers -- silentshore altaro groweno bounce-mania
+```
+
+The command visits the landing page at 1440 × 900 and 390 × 844 with the mobile menu closed. It writes optional `headerAnalysis` metadata. The CLI and sync skip records matching the independent extractor version, indexed revision and deployment URL unless pending. Named runs also accept `--force`. A failed visit retains prior evidence and sets `headerAnalysisPending` for retry. Both views must complete before replacement. Version 2 accounts for separately painted stacked rows and small decorative icons inside text links.
+
+Version 3 uses the visible mark to position wide image-and-text brand links. It treats image controls with store labels or store destinations as actions, including badges linking to a local section. A visible wrapper around all primary links can supply backdrop blur even when the logo sits outside it. The banner retains its own background and scroll measurements.
+
+Version 2 records lack the underlying geometry, badge labels and inner CSS needed to determine which results would change. The next sync or incremental header run therefore remeasures all remaining older records. Current v3 records are reused.
+
+For an incremental header-only backfill from the repository root, use PowerShell with Node and Playwright Chromium installed. Run one catalogue writer at a time.
+
+```powershell
+npm.cmd run headers -- --all --dry-run
+if ($LASTEXITCODE -ne 0) { throw "Header queue check failed" }
+npm.cmd run headers -- --all
+if ($LASTEXITCODE -ne 0) { throw "Check the failed projects above and rerun the same command" }
+npm.cmd run headers -- --all --dry-run
+```
+
+`--all` selects indexed projects needing analysis. It prints numbered progress and names failures, saves results at the end of the run and exits with code 2 for partial failures. A successful repeat should queue zero projects. The dry run only counts jobs. These commands do not run discovery, capture images or require inspection caches.
+
+Each of `desktop` and `mobile` records the following observations.
+
+- `composition` describes the whole header (single-row or stacked). `navigation` describes just the links (horizontal, vertical, multi-row, collapsed or none). A logo above a row of links gives stacked composition and horizontal navigation.
+- `logoPosition` and `ctaPosition` use left, center, right or none. CTA detection looks for visually emphasized actions and excludes active section links. `navigationAlignment` uses the link group's midpoint (center within 40–60% of the viewport) or distributed for spans over 80%. It is null for collapsed or absent navigation.
+- `positioning` records CSS positioning. `background` estimates the visible surface from the banner, wrappers and large pseudo-elements (transparent, translucent, solid, gradient or image). `backdropBlur` and `floating` separately describe blur and an inset painted surface.
+- `backgroundChanged` compares computed color, image, opacity and backdrop filter at the top and after scrolling to 120, 650 and 250 CSS pixels. A color change can keep the same category. `scrolledBackground` records the last changed category or the first comparable category when unchanged. Both are null without a comparable view of the same header.
+
+`none` indicates observed absence. Unresolved categories use `unknown` and unavailable boolean observations use null. A missing or ambiguous banner can yield an unknown view. Geometry, action wording and CSS layers are heuristics. Canvas artwork, animated effects, unusual controls and changes outside the sampled offsets can escape detection.
+
 ## Configuration
 
 `catalogue.config.json` is user-maintained and stays outside the public site. Version 1 requires `schemaVersion: 1`, a `sourceAccount` (GitHub account name or `null` while unset), and two arrays, `include` and `exclude`. Use full `owner/name` strings. A name may appear only once across both lists, ignoring case.
@@ -317,7 +388,7 @@ After local setup, set `sourceAccount`, supply a read-only `GITHUB_TOKEN` or sig
 
 Every run lists all pages of public repositories. The tracked `sync-state.json` keeps successful checks outside the public site so clean CI runners can skip unchanged candidates, including rejected ones. Keep it with the generated catalogue. A missing state file rebuilds decisions from available inspection evidence. The sync checks push time, default branch, deployment URL, manual inclusion, indexed revision and status. A push can cause reinspection even when the default tree is identical. Only missing, failed or outdated views need capture. If a deployment changes independently of its URL and source revision, use `npm run screenshots -- --force repo-name`.
 
-Local and scheduled/manual Actions sync run landing screenshots, desktop analysis, mobile menu measurement, legal analysis and finally Privacy desktop capture for eligible accepted projects. Each stage checks its own cache, including on unchanged repositories. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. A source revision or deployment URL change invalidates legal analysis. Privacy capture then checks the current document URL and source revision. A failed legal refresh defers capture and preserves existing files. For deployment-only changes, force the affected views and desktop analysis, then explicitly remeasure the menu if needed.
+Local and scheduled/manual Actions sync run landing screenshots, desktop analysis, mobile menu measurement, legal analysis, Privacy desktop capture and landing header analysis for eligible accepted projects. Each stage checks its own cache, including on unchanged repositories. Header failures are reported separately as `headerFailures`. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. A source revision or deployment URL change invalidates legal analysis. Privacy capture then checks the current document URL and source revision. A failed legal refresh defers capture and preserves existing files. For deployment-only changes, force the affected views and desktop analysis, then explicitly remeasure the menu and headers if needed.
 
 Explicit exclusions apply even during discovery outages. Successful rejections remove entries. Missing repositories, unavailable deployments, incomplete inspections and uncertain decisions retain existing entries for review. Use an exclusion to retire a stale entry. Existing image files remain on disk and may still be accessible by URL. New manual inclusions need an accessible Pages deployment and successful inspection. The homepage inspector currently accepts only the owner's HTTPS GitHub Pages host.
 

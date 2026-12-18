@@ -12,6 +12,7 @@
     "menus": "node scripts/menus.ts",
     "analyse": "node scripts/analyse.ts",
     "legal": "node scripts/legal.ts",
+    "headers": "node scripts/headers.ts",
     "classify": "node scripts/classify.ts",
     "catalogue": "node scripts/catalogue.ts",
     "mcp": "node scripts/mcp.ts",

@@ -1,7 +1,21 @@
 import { z } from 'zod'
+import { headerChoices as choicesByKey } from './header.ts'
 import { components, placements, sectionKinds, sections } from './analysis.ts'
 import type { StructuralFilters } from './browse.ts'
 import { legalFormats, privacyFormats, privacyNavigations } from './catalogue.ts'
+
+export const headerCriteria = z.strictObject({
+  composition: z.enum(choicesByKey.composition).optional(),
+  logoPosition: z.enum(choicesByKey.logoPosition).optional(),
+  navigation: z.enum(choicesByKey.navigation).optional(),
+  navigationAlignment: z.enum(choicesByKey.navigationAlignment).optional(),
+  cta: z.boolean().optional(),
+  background: z.enum(choicesByKey.background).optional(),
+  backdropBlur: z.boolean().optional(),
+  floating: z.boolean().optional(),
+  backgroundChanged: z.boolean().optional(),
+})
+export const headerFields = { desktopHeader: headerCriteria.optional(), mobileHeader: headerCriteria.optional() }
 
 export const legalFields = {
   legalFormat: z.enum(legalFormats).optional(),

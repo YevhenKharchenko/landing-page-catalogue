@@ -1,5 +1,37 @@
 import type { Project } from '../core/catalogue.ts'
 import { setupStructure } from './structure.ts'
+import { headerChoices, headerKeys, type HeaderKey, type HeaderCriteria } from '../core/header.ts'
+
+const labels: Record<HeaderKey, string> = {
+  composition: 'Composition', logoPosition: 'Logo position', navigation: 'Navigation arrangement',
+  navigationAlignment: 'Navigation alignment', cta: 'Header CTA', background: 'Background',
+  backdropBlur: 'Backdrop blur', floating: 'Floating surface', backgroundChanged: 'Background changes on scroll',
+}
+
+function headerControls(form: HTMLFormElement, width: 'Desktop' | 'Mobile') {
+  const group = document.createElement('fieldset')
+  group.className = 'legal-fields'
+  const legend = document.createElement('legend')
+  legend.textContent = width + ' header'
+  group.append(legend)
+  const controls = headerKeys.map(key => {
+    const label = document.createElement('label')
+    const select = document.createElement('select')
+    select.id = width.toLowerCase() + '-header-' + key
+    select.dataset.chip = width + ' ' + labels[key].toLowerCase()
+    select.add(new Option('Any', ''))
+    for (const value of headerChoices[key]) {
+      const text = typeof value === 'boolean' ? (value ? 'Yes' : 'No') : value[0].toUpperCase() + value.slice(1)
+      select.add(new Option(text, String(value)))
+    }
+    label.append(labels[key], select)
+    group.append(label)
+    return { key, select }
+  })
+  form.querySelector('#header-options')!.append(group)
+  return (): HeaderCriteria => Object.fromEntries(controls.filter(c => c.select.value).map(({ key, select }) =>
+    [key, headerChoices[key][select.selectedIndex - 1]]))
+}
 
 export function setupFilters(form: HTMLFormElement, projects: Project[], refresh: () => void) {
   const mobile = matchMedia('(max-width: 700px)')
@@ -11,6 +43,8 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
   const search = form.querySelector<HTMLInputElement>('[type=search]')!
   const chips = form.querySelector<HTMLElement>('#chips')!
   const structure = setupStructure(form, projects, refresh)
+  const desktop = headerControls(form, 'Desktop')
+  const phone = headerControls(form, 'Mobile')
   const groups = [...form.querySelectorAll<HTMLElement>('.filter-group')].map(group => {
     const toggle = group.querySelector('button')!
     const panel = document.getElementById(toggle.getAttribute('aria-controls')!)!
@@ -127,5 +161,5 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
     updateLabels()
     show.textContent = 'Show ' + total + (total === 1 ? ' project' : ' projects')
   }
-  return { structure: structure.read, update }
+  return { structure: structure.read, headers: () => ({ desktopHeader: desktop(), mobileHeader: phone() }), update }
 }

@@ -12,6 +12,8 @@ import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { currentPrivacyShot, isCatalogue, type Project } from '../core/catalogue.ts'
 import { filterProjects, type StructuralFilters } from '../core/browse.ts'
 import { searchMetadata } from '../core/search.ts'
+import { rankProjects } from '../core/match.ts'
+import { parseProfile } from '../core/profile.ts'
 import { chromium } from 'playwright'
 import { createServer as createViteServer } from 'vite'
 
@@ -68,10 +70,18 @@ function cli(...args: string[]) {
     { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
 }
 
-test('legal filters agree by full name across all web, CLI and MCP pages', async t => {
+test('header and legal filters agree by full name across all web, CLI and MCP pages', async t => {
   const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
   assert.ok(isCatalogue(data))
   const client = await connect(t)
+  const profile = parseProfile({ schemaVersion: 1, desktopHeader: { composition: 'stacked', cta: false },
+    mobileHeader: { floating: false, navigation: 'collapsed' } })
+  const ranked = await client.callTool({ name: 'match_design', arguments: { profile } })
+  assertObject(ranked.structuredContent)
+  const rows = ranked.structuredContent.projects
+  assert.ok(Array.isArray(rows))
+  assert.deepEqual(rows.map(p => [p.fullName, p.score, p.coverage]),
+    rankProjects(data.projects, profile).map(p => [p.fullName, p.score, p.coverage]))
   const server = await createViteServer({ base: '/legal-test/', server: { host: '127.0.0.1', port: 0 } })
   t.after(() => server.close())
   await server.listen()
@@ -80,6 +90,13 @@ test('legal filters agree by full name across all web, CLI and MCP pages', async
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   await page.goto(server.resolvedUrls!.local[0])
   for (const filters of [
+    { desktopHeader: { composition: 'stacked' } },
+    { mobileHeader: { floating: true } },
+    { mobileHeader: { backdropBlur: true }, mobileMenuType: 'fullscreen' },
+    { desktopHeader: { navigation: 'horizontal', navigationAlignment: 'center', cta: true },
+      mobileHeader: { logoPosition: 'left', navigation: 'collapsed' } },
+    { desktopHeader: { background: 'transparent', backgroundChanged: true, backdropBlur: false },
+      mobileHeader: { cta: false }, privacyFormat: 'HTML' },
     { privacyNavigation: 'full' }, { privacyNavigation: 'return-only' }, { privacyNavigation: 'not-applicable' },
     { privacyFormat: 'PDF', legalFormat: 'Mixed' }, { privacyFormat: 'PDF', legalFormat: 'PDF' },
     { privacyFormat: 'HTML', privacyNavigation: 'return-only', mobileMenuType: 'fullscreen' },
@@ -89,7 +106,8 @@ test('legal filters agree by full name across all web, CLI and MCP pages', async
       legalFormat: '', privacyFormat: '', privacyNavigation: '', mobileMenuType: '', ...filters,
     }
     const expected: string[] = filterProjects(data.projects, { ...filters, legal: legalFormat }).map(p => p.fullName)
-    const args = Object.entries(filters).flatMap(([k, v]) => ['--' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), v])
+    const args = Object.entries(filters).flatMap(([k, v]) => ['--' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase()),
+      typeof v === 'object' ? Object.entries(v).map(([key, value]) => key + '=' + value).join(' ') : String(v)])
     const output = cli(...args)
     assert.equal(output.status, 0, output.stderr)
     assert.deepEqual(JSON.parse(output.stdout).map((p: Project) => p.fullName), expected)
@@ -104,6 +122,16 @@ test('legal filters agree by full name across all web, CLI and MCP pages', async
       found.push(...result.projects.map(p => p.fullName))
     } while (found.length < expected.length)
     assert.deepEqual(found, expected)
+    await page.click('#header-toggle')
+    await page.locator('#header-options select').evaluateAll(nodes => {
+      for (const el of nodes as HTMLSelectElement[]) el.value = ''
+    })
+    for (const [name, row] of Object.entries(filters)) {
+      if (typeof row !== 'object') continue
+      for (const [key, value] of Object.entries(row)) {
+        await page.selectOption('#' + name.replace('Header', '-header-') + key, String(value))
+      }
+    }
     await page.click('#menu-toggle')
     await page.selectOption('#mobile-menu-type', mobileMenuType)
     await page.click('#more-toggle')
@@ -136,6 +164,27 @@ test('legal filters agree by full name across all web, CLI and MCP pages', async
   await page.click('#clear-filters')
   await page.waitForSelector('#chips button', { state: 'detached' })
   assert.equal(await page.inputValue('#privacy-format'), '')
+  await page.click('#filters')
+  await page.click('#header-toggle')
+  await page.selectOption('#desktop-header-composition', 'stacked')
+  await page.selectOption('#mobile-header-backgroundChanged', 'false')
+  await page.click('#show-results')
+  await page.getByRole('button', { name: /Remove Mobile background changes/ }).click()
+  assert.equal(await page.innerText('#filters'), 'Filters (1)')
+  for (const width of [320, 700, 701, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 680 })
+    assert.equal(await page.inputValue('#desktop-header-composition'), 'stacked')
+    if (width > 700) {
+      await page.click('#header-toggle')
+      const panel = await page.locator('#header-options').boundingBox()
+      assert.ok(panel && panel.x >= 0 && panel.x + panel.width <= width)
+      await page.click('h1')
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+  await page.click('#clear-filters')
+  await page.waitForSelector('#chips button', { state: 'detached' })
+  assert.equal(await page.inputValue('#desktop-header-composition'), '')
 })
 
 test('shared filters, CLI and all MCP pages return the same projects', async t => {

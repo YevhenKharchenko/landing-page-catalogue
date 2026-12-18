@@ -2,6 +2,8 @@ import { project, setOverride } from '../core/classification.ts'
 import { cataloguePath, configPath, inputs, save, saveCatalogue } from './files.ts'
 import { readFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
+import { currentHeaderAnalysis } from '../core/header.ts'
+import { headerFields } from '../core/search-input.ts'
 import { z } from 'zod'
 import { checkSectionRange, legalFields, structuralFields } from '../core/search-input.ts'
 import { currentPrivacyShot, isCatalogue, legalFacts } from '../core/catalogue.ts'
@@ -28,11 +30,23 @@ function section(value: string) {
   return row
 }
 
+function header(value?: string) {
+  if (value === undefined) return
+  const fields: Record<string, string | boolean> = Object.create(null)
+  for (const part of value.trim().split(/\s+/)) {
+    const [key, raw, ...extra] = part.split('=')
+    if (!key || !raw || extra.length || key in fields) throw new Error('Invalid or repeated header criterion: ' + part)
+    fields[key] = raw === 'true' || raw === 'false' ? raw === 'true' : raw
+  }
+  return fields
+}
+
 function searchArgs(args: string[]) {
   const string = { type: 'string' } as const
   const { values, positionals, tokens } = parseArgs({ args, allowPositionals: true, tokens: true, options: {
     section: { ...string, multiple: true }, 'min-sections': string, 'max-sections': string,
     'legal-format': string, 'privacy-format': string, 'privacy-navigation': string,
+    'desktop-header': string, 'mobile-header': string,
     'mobile-menu-type': string, 'mobile-menu-direction': string,
     'mobile-menu-backdrop': string, 'mobile-menu-header-visible': string,
   } })
@@ -45,12 +59,14 @@ function searchArgs(args: string[]) {
   const result = z.strictObject({
     ...structuralFields,
     ...legalFields,
+    ...headerFields,
     mobileMenuType: z.enum(mobileMenuTypes).optional(),
     mobileMenuDirection: z.enum(directions).optional(),
     mobileMenuBackdrop: z.enum([...backdropStatuses, 'true', 'false']).optional(),
     mobileMenuHeaderVisible: z.enum(['true', 'false']).optional(),
   }).safeParse({
     sectionConstraints: values.section?.map(section),
+    desktopHeader: header(values['desktop-header']), mobileHeader: header(values['mobile-header']),
     legalFormat: values['legal-format'], privacyFormat: values['privacy-format'], privacyNavigation: values['privacy-navigation'],
     minSectionCount: values['min-sections'] === undefined ? undefined : integer(values['min-sections'], '--min-sections'),
     maxSectionCount: values['max-sections'] === undefined ? undefined : integer(values['max-sections'], '--max-sections'),
@@ -97,6 +113,7 @@ async function query(action: string, args: string[]) {
   if (json) {
     const records = projects.map(p => ({
       ...p, analysis: currentAnalysis(p) ?? null, ...(p.legalAnalysis ? legalFacts(p) : {}),
+      headerAnalysis: currentHeaderAnalysis(p),
       privacyScreenshots: currentPrivacyShot(p) ? p.privacyScreenshots : undefined,
     }))
     console.log(JSON.stringify(action === 'inspect' ? records[0] : records, null, 2))
@@ -104,7 +121,7 @@ async function query(action: string, args: string[]) {
     for (const p of projects) {
       const row = summary(p)
       console.log(p.fullName, '—', row.Layout, '· Menu', row.Menu,
-        '· Legal', row.Legal, '· Privacy', row.Privacy, '· Terms', row.Terms)
+        '· Legal', row.Legal, '· Privacy', row.Privacy, '· Terms', row.Terms, '· Headers', row.Headers)
     }
     console.log(projects.length, 'matches')
   } else {

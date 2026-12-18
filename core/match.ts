@@ -1,5 +1,6 @@
 import { backdropStatus, currentAnalysis, menuFacts, type Analysis } from './analysis.ts'
 import { legalFacts, type Project } from './catalogue.ts'
+import { headerEvidence } from './header.ts'
 import { known, type DesignProfile, type DesignSection } from './profile.ts'
 
 type Evidence = {
@@ -55,6 +56,10 @@ function align(request: DesignSection[], analysis?: Analysis): Evidence[] {
 function evaluate(p: Project, profile: DesignProfile) {
   const a = currentAnalysis(p)
   const evidence = align(profile.sections ?? [], a)
+  const headers = headerEvidence(profile).filter(h => known(h.expected))
+  for (const h of headers) {
+    evidence.push({ field: h.field, expected: h.expected, actual: h.actual(p), weight: Math.min(2, 4 / headers.length) })
+  }
   const menu = menuFacts(a?.mobileMenu)
   for (const field of Object.keys(menu) as (keyof typeof menu)[]) {
     if (!known(profile[field])) continue
