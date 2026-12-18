@@ -123,7 +123,7 @@ The optional `analysis` object is cached in the catalogue by extractor version, 
 - `sections` records visible top-level sections, section-like blocks and the site footer in order. IDs, class names, accessible labels and headings provide evidence. Unknown blocks retain their position. `sectionCount` excludes the footer, nested sections, dialogs and cookie banners. It is null when no blocks are recognised.
 - Extractor v2 aligns `sectionLayouts` one-to-one with `sections`, including the footer. Each entry has a primary `layout` (carousel, accordion, card-grid, split-text-image, centered-text, full-width-image or unknown), `imagePlacement` and `columns`. Layout detection uses desktop geometry and controls independently of section names. Mixed sections favour interactive components, then grids, splits, centered text and full-width imagery. Variable-width grids can have null columns. Null placement means the main image position is uncertain or unavailable.
 - `heroLayout` describes the desktop DOM at 1440 × 900 and drives the web filter. `heroBackground` flags a large image-bearing CSS backdrop. `heroVisualLayout` records only layouts supported by geometry, such as a narrow background painted beside text. The composition inside full-width artwork stays unknown. CLI search includes block layouts, placement and columns. A query like `split hero` requires a DOM split in the hero.
-- `analysis.mobileMenu` is optional on existing records. See the [mobile menu pilot](#mobile-menu-pilot) for detection and query examples.
+- `analysis.mobileMenu` is optional on existing records. See the [mobile menu classification](#mobile-menu-classification) for detection and query examples.
 - `components` uses true for detected features and null for unconfirmed ones. Signals include slider initialization, accordion markup, fixed or sticky navigation and successful revision-matched mobile-menu captures. `ctaCount` counts visible desktop controls, including repeated placements. Detection combines English action wording with button, styling or app-store evidence. Null means none confirmed. The detector does not test conversion flows.
 - `structure` contains index paths and the HTML partial count from revision-matched local inspection evidence, or null. `technologies` lists observed HTML, CSS, script, ES module and Swiper evidence. Fresh tree inspections also check for Vite configuration. Older caches may omit build tools. The separate `legalFormat` field remains authoritative.
 
@@ -299,7 +299,7 @@ Build checks out main after sync, type-checks and uploads `dist/`. Deployment ru
 
 Before enabling publication, select **GitHub Actions** as the [Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). Repository rules must permit the workflow to push generated changes to main and the `github-pages` environment to deploy from main. Only the sync job requests contents write access. Only deployment requests Pages write and OIDC permissions. No personal token is required in CI. Pages metadata for other repositories can be unavailable to the built-in token.
 
-## Mobile menu pilot
+## Mobile menu classification
 
 Filter the grid by mobile menu type, opening edge, backdrop and original header visibility. Combine the same filters with CLI metadata queries or use them alone.
 
@@ -326,7 +326,7 @@ Exact filters require evidence, including when requesting false. The type filter
 
 Catalogue and profile versions remain 1. Current v2 analysis accepts an optional `mobileMenu`, for example `{"type":"modal","direction":null,"overlay":true,"backdrop":true,"headerVisible":false}`. The last two fields are optional for legacy data. New measurements mirror backdrop into the original overlay field. Older overlay values remain searchable. Null means inconclusive. Sync does not backfill menus. A desktop refresh retains them only for the same revision and URL.
 
-Run `npm run menus -- windledger marketingze line-puzzle` with 1 to 30 explicit names. The pilot command uses three Chromium workers and requires current analysis and matching successful menu capture metadata. It reuses screenshot preparation, the 390 x 844 viewport and burger verification. It updates only catalogue metadata, preserves prior results on failure and takes no screenshots.
+Run `npm run menus -- windledger marketingze line-puzzle` with 1 to 30 explicit names. The command remeasures every named project, including successful records. Select only missing or failed projects for retries. It uses three Chromium workers and requires current analysis and matching successful menu capture metadata. It reuses screenshot preparation, the 390 x 844 viewport and burger verification. It updates only catalogue metadata, preserves prior results on failure and takes no screenshots.
 
 The classifier locates a positioned ancestor shared by newly revealed navigation links. It compares the closed and settled boxes. Direction describes the origin relative to the final position, including upward motion from below. A displacement must exceed 40 px and twice the perpendicular displacement. Hidden or stationary origins remain unknown.
 
@@ -356,4 +356,16 @@ Reviewed the saved 296-project menu contact sheet. Rechecked the original ten an
 | Popover | marketingze, eventtoxi |
 | Modal | line-puzzle |
 
-Manual review of saved views agreed with 20/20 additional and 30/30 combined type labels. These examples informed the rules, so this measures agreement on the pilot. It cannot estimate accuracy across the other 266 projects. Direction was measurable for 13 (11 right, 2 from below). Backdrop was confirmed for one, undetected for 23 and unknown for six. Paired closed/open review gave 24 visible headers, two hidden and four unresolved. Static screenshots cannot independently establish motion or layer structure. Left and top origins have fixture coverage only. Full processing awaits approval.
+Manual review of saved views agreed with 20/20 additional and 30/30 combined type labels. These examples informed the rules, so this measures agreement on the pilot. It cannot estimate accuracy across the other 266 projects. Direction was measurable for 13 (11 right, 2 from below). Backdrop was confirmed for one, undetected for 23 and unknown for six. Paired closed/open review gave 24 visible headers, two hidden and four unresolved. Static screenshots cannot independently establish motion or layer structure. The pilot included no observed left or top origins.
+
+### Full catalogue verification
+
+All 296 current records have a known menu type. The snapshot contains 158 fullscreen menus, 121 dropdowns, 7 partial drawers, 5 drawers, 4 popovers and 1 modal. No classification required a retry.
+
+| Measurement | Recorded values | Unknown |
+| --- | --- | ---: |
+| Opening origin | 59 right, 4 bottom, 1 top, 0 left | 232 |
+| Separate backdrop | 1 detected, 137 undetected | 158 |
+| Original header | 224 visible, 67 hidden | 5 |
+
+All unresolved backdrop values occur on fullscreen menus. The only confirmed separate backdrop belongs to `line-puzzle`. A null attribute on a classified menu is valid and does not trigger a retry. Coverage counts describe the stored evidence. Static screenshots cannot establish the opening path or prove that a visual effect uses a separate DOM layer.

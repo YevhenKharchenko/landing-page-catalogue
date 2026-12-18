@@ -21,7 +21,13 @@
 
 11. **Expanded mobile menu pilot.** Reviewed the existing 296-project contact sheet and measured 20 additional deployments plus the original ten. Added partial drawers and popovers, retained overlay compatibility and added backdrop and original header visibility. All four menu fields support web, CLI, MCP and profile queries. The named pilot command allows up to 30 projects. No automatic backfill.
 
+12. **Full mobile menu verification.** All 296 records have current, known types. Counts are 158 fullscreen, 121 dropdown, 7 partial drawer, 5 drawer, 4 popover and 1 modal. Zero missing, stale, pending or failed classifications required a retry. No live project was reprocessed.
+
 ## Verification and limitations
+
+- Direction was recorded for 64 (59 right, 4 bottom, 1 top, 0 left) and unknown for 232. Backdrop detection found 1 positive, 137 negative and 158 unknown, all fullscreen. Overlay values agreed throughout. Original headers were visible on 224, hidden on 67 and unresolved on 5. Paired saved views for 24 projects covered all six types and all five unresolved headers. This checks appearance only. Motion and DOM layers cannot be independently verified from stills.
+- All 18 filter cases returned identical project sets across the built web app under a subpath, CLI and local MCP. All five MCP tools passed, including inspection of 296 records. Nine profiles gave matching CLI/MCP rankings and independently checked scores and coverage. All 39 tests, type checking and production build passed.
+- The catalogue differed from Git only by 266 new menu objects. The original 30 measurements and unrelated data matched exactly. All 1,184 WebPs matched Git. SHA-256 hashes and modification times of the catalogue and screenshots stayed unchanged during verification.
 
 - Saved views agreed with 30/30 type labels (11 dropdowns, 6 fullscreen, 4 drawers, 6 partial drawers, 2 popovers, 1 modal). This is a calibration sample. Direction was measurable for 13, backdrop for 24 and header visibility for 26. Paired review led to four uncertain header results. Static captures cannot verify motion or DOM layers. All 39 tests, type checking and the production build passed. The other 266 records and all screenshots remain unchanged.
 
@@ -50,4 +56,4 @@
 
 ## Proposed next stage
 
-After expanded pilot approval, validate a separate sample and extend menu coverage to the remaining projects. Verify the documented MCP registrations in both clients and calibrate rankings with independently authored profiles. Hosted workflow execution remains unverified.
+Validate opening motion and backdrop behaviour separately on a small sample of uncertain cases. Verify the documented MCP registrations in both clients and calibrate rankings with independently authored profiles. Hosted workflow execution remains unverified.
