@@ -6,7 +6,7 @@ Page Index is a static catalogue built with Vite and vanilla TypeScript. Search 
 
 The grid shows 24 projects per page, newest first. Sort by creation time or repository name in either direction. Unknown dates sort last. Combine search with creation year and legal format. The count covers all matches. Changing a control returns to page one. Reset filters restores the initial search, filters and sort.
 
-On desktop, use the hero selector and the grouped controls beside search. **Components** requires every checked component (Carousel, Accordion or CTA buttons). Accordion uses the existing `accordion` evidence. A section labelled `faq` alone does not qualify. **Mobile menu** groups type, opening edge, backdrop and header visibility. **More filters** contains legal format and creation year. Use Enter or Space to open a group, Tab to move between controls and Space to toggle a checkbox. Escape returns focus to the group button. Clicking or moving focus outside closes the dropdown.
+On desktop, use the hero selector and the grouped controls beside search. **Components** requires every checked component (Carousel, Accordion or CTA buttons). Accordion uses the existing `accordion` evidence. A section labelled `faq` alone does not qualify. **Mobile menu** groups type, opening edge, backdrop and header visibility. Open **More filters** (General on mobile) for **Legal pages** and creation year. Legal format, Privacy Policy format and Privacy Policy navigation have separate removable chips. Use Enter or Space to open a group, Tab to move between controls and Space to toggle a checkbox. Escape returns focus to the group button. Clicking or moving focus outside closes the dropdown.
 
 At 700px and below, **Filters** opens a full-screen dialog with collapsible General, Hero, Components, Structure and Mobile menu groups. Changes apply immediately. **Show N projects** returns to the grid. Closing with × or Escape also keeps changes. The reset and result buttons stay visible while the groups scroll.
 
@@ -44,9 +44,10 @@ npm run dev
 | `npm run screenshots -- repo-name` | Capture or retry one project, or supply several names separated by spaces |
 | `npm run screenshots -- --force repo-name` | Refresh all four views for one project |
 | `npm run screenshots` | Process all accepted projects incrementally |
-| `npm run sync` | Discover repositories, inspect changes and refresh screenshots, structural analysis and mobile menus incrementally |
+| `npm run sync` | Discover repositories and incrementally refresh screenshots, structural analysis, mobile menus and legal analysis |
 | `npm run menus -- repo-name` | Remeasure menus for 1–30 named projects, including current results |
 | `npm run analyse -- repo-name another-name` | Analyse selected deployments with Chromium, skipping current records |
+| `npm run legal -- --all` | Process missing, outdated or failed legal analyses only. Substitute repository names for `--all` to limit the selection |
 | `npm run catalogue -- search "split hero faq"` | Find projects matching every word |
 | `npm run catalogue -- match design-profile.json --json` | Rank up to ten reusable projects against a design |
 | `npm run catalogue -- inspect repo-name` | Inspect one record |
@@ -123,7 +124,7 @@ Use direct Node invocation for clients. For manual stdio testing from the checko
 
 Each result includes repository, deployed website and screenshot URLs for each returned project. Missing websites are null. Failed and unavailable shots are omitted. Names accept `owner/name` or an unambiguous short name. Search and match default to 10 results and accept limits of 1–10. Search accepts an empty object or any combination of `query` (CLI terms), `year` (four-digit string or `Unknown`), `legalFormat`, `heroLayout`, `mobileMenuType`, `mobileMenuDirection`, `mobileMenuBackdrop`, `mobileMenuHeaderVisible`, `component`, `sort` (`newest`, `oldest`, `az`, `za`) and a zero-based `offset`. Match takes the [v1 design profile](#design-profile-schema-v1) inline with at most 50 blocks. No tool accepts a local path or data source override. The server exposes no modification tools.
 
-For structural search, see [section constraints and count bounds](#structural-search-in-cli-and-mcp). The optional `components` array requires every listed component. If both `component` and `components` are present, all requirements apply.
+Search also accepts [Privacy Policy filters](#legal-page-filters) and [section constraints and count bounds](#structural-search-in-cli-and-mcp). The optional `components` array requires every listed component. If both `component` and `components` are present, all requirements apply.
 
 ## Deterministic metadata and search
 
@@ -149,6 +150,24 @@ When the local inspection cache lacks a matching tree, desktop analysis retains 
 - `structure` contains index paths and the HTML partial count from revision-matched local inspection evidence, or null. `technologies` lists observed HTML, CSS, script, ES module and Swiper evidence. Fresh tree inspections also check for Vite configuration. Older caches may omit build tools. The separate `legalFormat` field remains authoritative.
 
 For a single block, combine a layout phrase, placement, column count and optional section label. For example, `card grid 3 columns` and `three-column card grids` require one three-column grid. `features split text image right` requires the image on the right in the features split. Standalone carousel and accordion terms remain project-wide component searches. Use a profile for constraints across multiple blocks.
+
+### Legal page filters
+
+| CLI search flag | MCP search or design profile key | Values |
+| --- | --- | --- |
+| `--legal-format` | `legalFormat` | `HTML`, `PDF`, `Mixed`, `Unknown` |
+| `--privacy-format` | `privacyFormat` | `HTML`, `PDF`, `Unknown` |
+| `--privacy-navigation` | `privacyNavigation` | `full`, `return-only`, `not-applicable`, `unknown` |
+
+All selected filters must match. The aggregate format combines source and deployment evidence. Privacy filters read only current legal analysis. Missing or stale evidence matches the corresponding unknown filter. PDF Privacy pages use `not-applicable`. For example, `honey-adventure` has aggregate `Mixed` and Privacy `PDF`.
+
+```sh
+npm run --silent catalogue -- search --privacy-format HTML --privacy-navigation return-only --mobile-menu-type fullscreen --json
+npm run --silent catalogue -- search --legal-format Mixed --privacy-format PDF --json
+npm run --silent catalogue -- compare honey-adventure unitnode --json
+```
+
+Pass the camelCase keys directly to MCP `search_projects`. CLI search, inspect and compare and their MCP equivalents expose current `legalAnalysis`, `privacyFormat`, `privacyNavigation`, `privacyUrl`, `termsFormat` and `termsUrl`, including PDF fragments. Stale results return null for these fields. Older CLI records without legal analysis omit them. Terms navigation is never inferred. Restart running MCP servers to load new code and schemas.
 
 ### Structural search in CLI and MCP
 
@@ -244,10 +263,14 @@ Use a JSON object with the following exact keys and case-sensitive values. Only 
 | `sections[].imagePlacement` | `left`, `right`, `above`, `below`, `alternating`, `both-sides`, `background`, `full-width` |
 | `components` | Array of requested features from `carousel`, `accordion`, `burger menu`, `sticky header`, `cta` |
 | `legalFormat` | `HTML`, `PDF`, `Mixed`, `Unknown` |
+| `privacyFormat` | `HTML`, `PDF`, `Unknown` |
+| `privacyNavigation` | `full`, `return-only`, `not-applicable`, `unknown` |
 
 When reading a Figma frame or screenshot, use the desktop view closest to 1440 px wide. Record one block per top-level section, grouping repeated cards together. Mark the hero with `purpose: "hero"` if describing its block details. Use the expected desktop DOM arrangement for `heroLayout`. If artwork alone suggests a split, leave that field out. Include interactions or legal formats only when supported by evidence or requested by the brief. A static image rarely establishes sticky behaviour or document format.
 
 #### Reading results
+
+Each known legal preference weighs 2. When the aggregate and Privacy formats repeat the same preference, only the Privacy format scores. A distinct aggregate preference such as `Mixed` scores separately. Requesting PDF Privacy and `not-applicable` navigation earns one format score. HTML format and full or return-only navigation are separate preferences. Profiles without Privacy preferences retain their original scoring.
 
 The JSON array contains project names, repository and deployment URLs, `score`, `coverage`, `matches`, `differences` and `unknown`. Each observation gives the requested field, expected and actual values, weight and, for aligned blocks, a zero-based `candidateSection` index into the inspected project. Profile indices are also zero-based.
 
@@ -288,11 +311,11 @@ After local setup, set `sourceAccount`, supply a read-only `GITHUB_TOKEN` or sig
 
 Every run lists all pages of public repositories. The tracked `sync-state.json` keeps successful checks outside the public site so clean CI runners can skip unchanged candidates, including rejected ones. Keep it with the generated catalogue. A missing state file rebuilds decisions from available inspection evidence. The sync checks push time, default branch, deployment URL, manual inclusion, indexed revision and status. A push can cause reinspection even when the default tree is identical. Only missing, failed or outdated views need capture. If a deployment changes independently of its URL and source revision, use `npm run screenshots -- --force repo-name`.
 
-Local and scheduled/manual Actions sync run screenshots, desktop analysis and mobile menu measurement in that order for eligible accepted projects. Each stage checks its own cache. A fully current repeat launches no browser. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. Changes to the source revision or deployed URL invalidate all three stages. For changes at the same revision and URL, force the affected screenshots and analysis, then explicitly remeasure the menu.
+Local and scheduled/manual Actions sync run screenshots, desktop analysis, mobile menu measurement and legal analysis in that order for eligible accepted projects. Each stage checks its own cache. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. Changes to the source revision or deployed URL invalidate all four stages. For changes at the same revision and URL, force the affected screenshots and desktop analysis, then explicitly remeasure the menu.
 
 Explicit exclusions apply even during discovery outages. Successful rejections remove entries. Missing repositories, unavailable deployments, incomplete inspections and uncertain decisions retain existing entries for review. Use an exclusion to retire a stale entry. Existing image files remain on disk and may still be accessible by URL. New manual inclusions need an accessible Pages deployment and successful inspection. The homepage inspector currently accepts only the owner's HTTPS GitHub Pages host.
 
-The last changed batch and its reasons are in `discovery/sync-inspections.json`. Identical discovery snapshots keep their original timestamp. Exit code 2 reports partial progress. The summary counts `captureFailures`, `analysisFailures` and `menuFailures` separately. Successful work is saved, failed checks remain eligible for retry and previous images survive. Check the printed failures and retry after any rate limit resets. Exit code 1 indicates a fatal error.
+The last changed batch and its reasons are in `discovery/sync-inspections.json`. Identical discovery snapshots keep their original timestamp. Exit code 2 reports partial progress. The summary counts `captureFailures`, `analysisFailures`, `menuFailures` and `legalFailures` separately. Successful work is saved, failed checks remain eligible for retry and previous images survive. Check the printed failures and retry after any rate limit resets. Exit code 1 indicates a fatal error.
 
 ## Repository discovery
 
@@ -345,8 +368,20 @@ The site reads `public/data/catalogue.json` at runtime. It contains `schemaVersi
 | `analysis` (optional) | Desktop evidence and optional mobile menu measurement, version and retry state |
 | `analysisPending` (optional) | True when desktop analysis needs a retry or initial pass |
 | `legalFormat` (optional) | Detected legal document format |
+| `legalAnalysis` (optional) | Independently versioned deployed legal document metadata and Privacy navigation |
 
 Classification also writes optional `legalFormat` from detected legal links and source files. Values are `HTML`, `PDF`, `Mixed` (both detected) and `Unknown` (also used in the UI for absent fields). This describes observed file extensions. It cannot confirm completeness, document content or availability. Older records and manual additions can lack this field until classification runs.
+
+### Incremental legal analysis
+
+After `npm ci`, run `npm run legal -- --all` or `npm run legal -- repo-name owner/another-name` with an existing configured catalogue. The standalone command uses public owner GitHub Pages deployments and needs no token or browser. It follows the same incremental selection as sync. Failed requests preserve previous evidence, set the optional project flag `legalAnalysisPending: true` and return exit code 2. The next successful inspection clears the flag.
+
+Use `legalAnalysis` only when its `version` is 1 and its `revision` and `url` match the project's `lastIndexedRevision` and `deployedUrl`. Missing analysis means unmeasured.
+
+- `privacy` and `terms` each contain an absolute `url` (including query and fragment) and `format` (HTML or PDF), or null when missing or ambiguous. Analysis reuses deployed paths from URL- and revision-matched inspections. Without that cache or with incomplete pairs it reads landing-page links and labels, including shared PDF section links. Source filenames alone cannot establish deployment. For example, `honey-adventure` retains aggregate `Mixed` while both linked documents are PDF.
+- `privacyNavigation` is `full` for a primary header with multiple site destinations, `return-only` for a dedicated home link (including icon controls), `not-applicable` for PDF, or `unknown` for missing or inconclusive evidence. Only same-origin HTML Privacy pages are fetched for navigation. Terms navigation is never inferred.
+
+For menus containing only bare fragments absent from Privacy, a matching landing header and corresponding section IDs confirm a copied full menu. This measures layout, not successful clicks. Static parsing recognizes HTML and PDF extensions and does not run JavaScript, verify PDF contents or follow redirects. Deployment-only changes at the same revision and URL can leave evidence stale. A successful but inconclusive inspection remains current with `unknown` navigation.
 
 `core/catalogue.ts` defines the types, runtime validators and search function. The frontend in `src/` shows a load error if the catalogue fails validation. Test fixtures stay in `tests/`.
 

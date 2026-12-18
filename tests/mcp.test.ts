@@ -11,6 +11,8 @@ import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { isCatalogue, type Project } from '../core/catalogue.ts'
 import { filterProjects, type StructuralFilters } from '../core/browse.ts'
 import { searchMetadata } from '../core/search.ts'
+import { chromium } from 'playwright'
+import { createServer as createViteServer } from 'vite'
 
 const script = resolve('scripts/mcp.ts')
 
@@ -34,6 +36,12 @@ function fixture(i: number): Project {
     fullName, deployedUrl, repositoryUrl: 'https://github.com/' + fullName,
     createdAt: '2025-01-01T00:00:00Z', lastIndexedRevision: 'a', indexingStatus: 'indexed',
     legalFormat: i ? 'HTML' : 'PDF',
+    legalAnalysis: {
+      version: 1, revision: i === 11 ? 'old' : 'a', url: deployedUrl,
+      privacy: i ? null : { format: 'PDF', url: deployedUrl + '/policies.pdf#page=1' },
+      terms: { format: 'PDF', url: deployedUrl + '/policies.pdf#page=7' },
+      privacyNavigation: i ? 'unknown' : 'not-applicable',
+    },
     screenshots: {
       desktop: { status: 'success', path: 'screenshots/' + fullName + '/desktop.webp', revision: 'a', url: deployedUrl },
       mobile: { status: 'failed', path: null, revision: 'a', url: deployedUrl },
@@ -53,6 +61,76 @@ function cli(...args: string[]) {
   return spawnSync(process.execPath, [resolve('scripts/catalogue.ts'), 'search', ...args, '--json'],
     { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
 }
+
+test('legal filters agree by full name across all web, CLI and MCP pages', async t => {
+  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
+  assert.ok(isCatalogue(data))
+  const client = await connect(t)
+  const server = await createViteServer({ base: '/legal-test/', server: { host: '127.0.0.1', port: 0 } })
+  t.after(() => server.close())
+  await server.listen()
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  await page.goto(server.resolvedUrls!.local[0])
+  for (const filters of [
+    { privacyNavigation: 'full' }, { privacyNavigation: 'return-only' }, { privacyNavigation: 'not-applicable' },
+    { privacyFormat: 'PDF', legalFormat: 'Mixed' }, { privacyFormat: 'PDF', legalFormat: 'PDF' },
+    { privacyFormat: 'HTML', privacyNavigation: 'return-only', mobileMenuType: 'fullscreen' },
+    { privacyFormat: 'PDF', privacyNavigation: 'full' },
+  ] as const) {
+    const { legalFormat, privacyFormat, privacyNavigation, mobileMenuType } = {
+      legalFormat: '', privacyFormat: '', privacyNavigation: '', mobileMenuType: '', ...filters,
+    }
+    const expected: string[] = filterProjects(data.projects, { ...filters, legal: legalFormat }).map(p => p.fullName)
+    const args = Object.entries(filters).flatMap(([k, v]) => ['--' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), v])
+    const output = cli(...args)
+    assert.equal(output.status, 0, output.stderr)
+    assert.deepEqual(JSON.parse(output.stdout).map((p: Project) => p.fullName), expected)
+    const found: string[] = []
+    do {
+      const response = await client.callTool({ name: 'search_projects', arguments: { ...filters, offset: found.length } })
+      const result = response.structuredContent
+      assertObject(result)
+      assert.equal(result.total, expected.length)
+      assert.ok(Array.isArray(result.projects))
+      assert.equal(result.projects.length, Math.min(10, expected.length - found.length))
+      found.push(...result.projects.map(p => p.fullName))
+    } while (found.length < expected.length)
+    assert.deepEqual(found, expected)
+    await page.click('#menu-toggle')
+    await page.selectOption('#mobile-menu-type', mobileMenuType)
+    await page.click('#more-toggle')
+    await page.selectOption('#legal', legalFormat)
+    await page.selectOption('#privacy-format', privacyFormat)
+    await page.selectOption('#privacy-navigation', privacyNavigation)
+    await page.click('h1')
+    assert.equal(await page.innerText('#count'), String(expected.length))
+    const web: string[] = []
+    do {
+      web.push(...await page.locator('li input').evaluateAll(nodes => nodes.map(n => (n as HTMLInputElement).value)))
+      const next = page.getByRole('button', { name: 'Next', exact: true })
+      if (!await next.count() || await next.isDisabled()) break
+      await next.click()
+    } while (true)
+    assert.deepEqual(web, expected)
+  }
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.click('#filters')
+  await page.click('#more-toggle')
+  assert.ok(await page.getByRole('group', { name: 'Legal pages' }).isVisible())
+  await page.selectOption('#privacy-navigation', 'not-applicable')
+  const pdf = filterProjects(data.projects, { privacyFormat: 'PDF' })
+  assert.equal(await page.innerText('#show-results'), 'Show ' + pdf.length + (pdf.length === 1 ? ' project' : ' projects'))
+  await page.click('#show-results')
+  await page.getByRole('button', { name: /Remove Privacy navigation/ }).click()
+  assert.equal(await page.inputValue('#privacy-navigation'), '')
+  assert.equal(await page.inputValue('#privacy-format'), 'PDF')
+  assert.equal(await page.innerText('#filters'), 'Filters (1)')
+  await page.click('#clear-filters')
+  await page.waitForSelector('#chips button', { state: 'detached' })
+  assert.equal(await page.inputValue('#privacy-format'), '')
+})
 
 test('shared filters, CLI and all MCP pages return the same projects', async t => {
   const client = await connect(t)
@@ -166,6 +244,19 @@ test('remote stdio tools reuse one validated snapshot, preserve subpaths and rej
   const first = await call('search_projects', {})
   assert.equal(first.total, 12)
   assert.ok(Array.isArray(first.projects) && first.projects.length === 10)
+  const pdf = await call('search_projects', { privacyFormat: 'PDF', privacyNavigation: 'not-applicable' })
+  assert.ok(Array.isArray(pdf.projects) && pdf.projects.length === 1)
+  assert.equal(pdf.projects[0].termsUrl, 'https://example.org/site0/policies.pdf#page=7')
+  assert.equal((await call('get_project', { name: 'site11' })).legalAnalysis, null)
+  const pair = await call('compare_projects', { names: ['site0', 'site11'] })
+  assert.ok(Array.isArray(pair.projects))
+  assert.equal(pair.projects[0].privacyUrl, 'https://example.org/site0/policies.pdf#page=1')
+  assert.equal(pair.projects[1].termsUrl, null)
+  const legalRank = await call('match_design', { profile: {
+    schemaVersion: 1, legalFormat: 'PDF', privacyFormat: 'PDF', privacyNavigation: 'not-applicable',
+  } })
+  assert.ok(Array.isArray(legalRank.projects))
+  assert.deepEqual(legalRank.projects.map(p => p.matches), [['privacyFormat']])
   const drawers = await call('search_projects', { mobileMenuType: 'drawer' })
   assert.equal(drawers.total, 1)
   assert.ok(Array.isArray(drawers.projects) && drawers.projects[0].mobileMenuType === 'drawer')

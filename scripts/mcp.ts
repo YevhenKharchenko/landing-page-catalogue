@@ -4,8 +4,8 @@ import { StdioServerTransport } from '@modelcontextprotocol/server/stdio'
 import { z } from 'zod'
 import { backdropStatus, backdropStatuses, components, currentAnalysis, detected, directions, layouts, menuFacts, mobileMenuTypes, placements, sectionKinds, sections } from '../core/analysis.ts'
 import { filterProjects } from '../core/browse.ts'
-import { checkSectionRange, requiredComponents, structuralFields } from '../core/search-input.ts'
-import { isCatalogue, legalFormats, shotKinds, type Project } from '../core/catalogue.ts'
+import { checkSectionRange, legalFields, requiredComponents, structuralFields } from '../core/search-input.ts'
+import { isCatalogue, legalFacts, shotKinds, type Project } from '../core/catalogue.ts'
 import { rankProjects } from '../core/match.ts'
 import { parseProfile } from '../core/profile.ts'
 import { resolveProject, searchMetadata, summary } from '../core/search.ts'
@@ -39,7 +39,9 @@ const profile = z.strictObject({
   mobileMenuBackdrop: backdrop.nullish(),
   mobileMenuHeaderVisible: z.boolean().nullish(),
   heroLayout: z.enum(layouts).nullish(),
-  legalFormat: z.enum(legalFormats).nullish(),
+  legalFormat: legalFields.legalFormat.nullable(),
+  privacyFormat: legalFields.privacyFormat.nullable(),
+  privacyNavigation: legalFields.privacyNavigation.nullable(),
   components: z.array(z.enum(components)).max(components.length).optional(),
   sections: z.array(z.strictObject({
     purpose: z.enum(sections).nullish(),
@@ -71,7 +73,7 @@ async function main() {
     annotations,
     inputSchema: z.strictObject({
       query: z.string().trim().min(1).max(300).optional(),
-      legalFormat: z.enum(legalFormats).optional(),
+      ...legalFields,
       year: z.string().regex(/^(\d{4}|Unknown)$/).optional(),
       heroLayout: z.enum([...layouts, 'unanalysed']).optional(),
       mobileMenuType: z.enum(mobileMenuTypes).optional(),
@@ -90,7 +92,7 @@ async function main() {
       { legal: legalFormat, layout: heroLayout, component: component ? [component, ...components] : components, ...filters })
     return result({ total: matches.length, offset, projects: matches.slice(offset, offset + limit).map(p => {
       const a = currentAnalysis(p)
-      return { ...links(p), createdAt: p.createdAt, legalFormat: p.legalFormat ?? null,
+      return { ...links(p), createdAt: p.createdAt, legalFormat: p.legalFormat ?? null, ...legalFacts(p),
         ...menuFacts(a?.mobileMenu), mobileMenu: a?.mobileMenu ?? null,
         heroLayout: a?.heroLayout ?? null, components: a ? detected(a) : null }
     }) })
@@ -101,18 +103,19 @@ async function main() {
     annotations, inputSchema: z.strictObject({ name }),
   }, ({ name }) => {
     const p = resolveProject(projects, name)
-    return result({ ...p, ...links(p), analysis: currentAnalysis(p) ?? null })
+    return result({ ...p, ...links(p), ...legalFacts(p), analysis: currentAnalysis(p) ?? null })
   })
 
   server.registerTool('compare_projects', {
-    description: 'Compare layouts, sections, components and stack for two or three projects in input order.',
+    description: 'Compare layouts, sections, legal documents, components and stack for two or three projects in input order.',
     annotations, inputSchema: z.strictObject({ names: z.array(name).min(2).max(3) }),
   }, ({ names }) => {
     const selected = names.map(n => resolveProject(projects, n))
     if (new Set(selected).size !== selected.length) throw new Error('Select distinct projects')
     return result({ projects: selected.map(p => {
       const { Layout, Menu, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal } = summary(p)
-      return { ...links(p), ...menuFacts(currentAnalysis(p)?.mobileMenu), Layout, Menu, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal }
+      return { ...links(p), ...menuFacts(currentAnalysis(p)?.mobileMenu), ...legalFacts(p), legalFormat: p.legalFormat ?? null,
+        Layout, Menu, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal }
     }) })
   })
 

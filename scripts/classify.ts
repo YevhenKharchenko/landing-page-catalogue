@@ -27,6 +27,8 @@ async function main() {
       entry.legalFormat = legalFormat(result.evidence)
       if (old?.screenshots && old.fullName === entry.fullName) entry.screenshots = old.screenshots
       if (old?.analysis) entry.analysis = old.analysis
+      if (old?.legalAnalysis) entry.legalAnalysis = old.legalAnalysis
+      if (old?.legalAnalysisPending) entry.legalAnalysisPending = true
       if (old?.analysisPending || !old || old.lastIndexedRevision !== entry.lastIndexedRevision) entry.analysisPending = true
       return [entry]
     }

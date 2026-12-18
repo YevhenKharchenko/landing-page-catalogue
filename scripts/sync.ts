@@ -7,6 +7,7 @@ import { github, inspect } from './inspect.ts'
 import { screenshots } from './screenshots.ts'
 import { analyse } from './analyse.ts'
 import { menus } from './menus.ts'
+import { analyseLegal } from './legal.ts'
 
 interface Check {
   pushedAt: string | null
@@ -97,6 +98,8 @@ async function main() {
     entry.legalFormat = legalFormat(item)
     if (old?.fullName === repo.fullName && old.screenshots) entry.screenshots = old.screenshots
     if (old?.analysis) entry.analysis = old.analysis
+    if (old?.legalAnalysis) entry.legalAnalysis = old.legalAnalysis
+    if (old?.legalAnalysisPending) entry.legalAnalysisPending = true
     if (!old?.analysis || old.analysisPending) entry.analysisPending = true
     projects.set(key, entry)
     ready.add(key)
@@ -109,9 +112,10 @@ async function main() {
   const captureFailures = await screenshots(catalogue, eligible)
   const analysisFailures = await analyse(catalogue, eligible)
   const menuFailures = await menus(catalogue, eligible)
+  const legalFailures = await analyseLegal(catalogue, eligible)
   console.log(JSON.stringify({ ...report.summary, inspected: changed.length, skipped, failed,
-    captureFailures, analysisFailures, menuFailures, published: projects.size }))
-  if (partial || failed || captureFailures || analysisFailures || menuFailures) process.exitCode = 2
+    captureFailures, analysisFailures, menuFailures, legalFailures, published: projects.size }))
+  if (partial || failed || captureFailures || analysisFailures || menuFailures || legalFailures) process.exitCode = 2
 }
 
 main().catch(error => {

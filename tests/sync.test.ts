@@ -44,6 +44,7 @@ test('sync skips unchanged sources, retries failures and honors exclusions durin
   const before = await times()
   const repeat = run('one')
   assert.match(repeat, /Projects requiring analysis: 0/)
+  assert.match(repeat, /Projects requiring legal analysis: 0/)
   assert.doesNotMatch(repeat, /request \/repos|request \/sample|browser launch/)
   assert.match(repeat, /"inspected":0,"skipped":1/)
   assert.deepEqual(await times(), before)
@@ -51,6 +52,7 @@ test('sync skips unchanged sources, retries failures and honors exclusions durin
   assert.deepEqual(await times(), before)
   run('two', { FAIL_CAPTURE: 'yes' }, 2)
   assert.equal((await read())[0].analysis.revision, 'one')
+  assert.equal((await read())[0].legalAnalysis.revision, 'two')
   assert.deepEqual((await read())[0].analysis.mobileMenu, first.mobileMenu)
   assert.equal(currentAnalysis((await read())[0]), undefined)
   assert.equal((await read())[0].analysisPending, true)
@@ -88,6 +90,7 @@ test('URL changes discard stale menus and a mobile capture retry unlocks classif
   assert.match(failed, /Projects requiring menu measurement: 0/)
   const [changed] = await read()
   assert.equal(changed.analysis.url, 'https://fixture.github.io/sample')
+  assert.equal(changed.legalAnalysis.url, changed.analysis.url)
   assert.equal(changed.analysis.mobileMenu, undefined)
   assert.equal(changed.screenshots['mobile-menu'].status, 'failed')
   assert.equal(changed.screenshots.desktop.url, changed.analysis.url)
@@ -97,6 +100,36 @@ test('URL changes discard stale menus and a mobile capture retry unlocks classif
   const [updated] = await read()
   assert.equal(updated.analysis.components['burger menu'], true)
   assert.equal(updated.analysis.mobileMenu.type, 'fullscreen')
+})
+
+test('legal sync backfills on a clean runner and retries failures without refreshing other stages', async t => {
+  const { dir, run, read, data, times } = await fixture(t)
+  run('one')
+  const [project] = await read()
+  const save = () => writeFile(data, JSON.stringify({ schemaVersion: 1, projects: [project] }))
+  const original = project.legalAnalysis
+  assert.equal(original.privacyNavigation, 'not-applicable')
+  assert.equal(original.terms.url, 'https://fixture.github.io/sample/policies.pdf#page=3')
+  await rm(join(dir, 'discovery/inspections.json'))
+  delete project.legalAnalysis
+  await save()
+  const backfill = run('one')
+  assert.match(backfill, /Projects requiring legal analysis: 1/)
+  assert.doesNotMatch(backfill, /request \/repos|browser launch/)
+  assert.deepEqual((await read())[0].legalAnalysis, original)
+
+  project.legalAnalysis = { ...original, version: original.version + 1 }
+  await save()
+  const failure = run('one', { FAIL_LEGAL: 'yes' }, 2)
+  assert.match(failure, /"legalFailures":1/)
+  assert.deepEqual((await read())[0], { ...project, legalAnalysisPending: true })
+  const retry = run('one')
+  assert.match(retry, /Projects requiring legal analysis: 1/)
+  assert.doesNotMatch(retry, /request \/repos|browser launch/)
+  assert.deepEqual((await read())[0], { ...project, legalAnalysis: original })
+  const before = await times()
+  assert.doesNotMatch(run('one'), /request \/sample|browser launch/)
+  assert.deepEqual(await times(), before)
 })
 
 test('missing analysis backfills and desktop upgrades retain same-source evidence on clean runners', async t => {

@@ -6,11 +6,14 @@ const page = `<meta name="viewport" content="width=device-width">
   <nav hidden style="position:fixed;inset:0;background:white">
     <a href="#one">One</a> <a href="#two">Two</a>
   </nav>
-  <section>Sample</section><section>Project</section><footer><a href="terms.pdf">Terms</a></footer>`
+  <section>Sample</section><section>Project</section><footer>
+    <a href="policies.pdf#page=1">Privacy Policy</a><a href="policies.pdf#page=3">Terms</a></footer>`
 globalThis.fetch = async input => {
   const url = new URL(String(input))
   console.log('request', url.pathname)
-  if (url.hostname === 'fixture.github.io') return new Response(page)
+  if (url.hostname === 'fixture.github.io') return new Response(page, {
+    status: process.env.FAIL_LEGAL ? 503 : 200, headers: { 'Content-Type': 'text/html' },
+  })
   if (url.pathname === '/users/fixture/repos') {
     if (version === 'offline') return Response.json({}, { status: 503 })
     return Response.json([{

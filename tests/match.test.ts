@@ -5,6 +5,7 @@ import type { SectionLayout } from '../core/analysis.ts'
 import { parseProfile } from '../core/profile.ts'
 import { rankProjects } from '../core/match.ts'
 import { searchMetadata } from '../core/search.ts'
+import { filterProjects } from '../core/browse.ts'
 
 const grid: SectionLayout = { layout: 'card-grid', columns: 3, imagePlacement: 'above' }
 const split: SectionLayout = { layout: 'split-text-image', columns: 2, imagePlacement: 'right' }
@@ -24,6 +25,32 @@ function candidate(name: string, ...rows: SectionLayout[]): Project {
     },
   }
 }
+
+test('Privacy scoring counts equivalent formats once and preserves unknown coverage', () => {
+  const site = candidate('site')
+  site.legalAnalysis = { version: 1, revision: 'a', url: site.deployedUrl!,
+    privacy: { format: 'HTML', url: site.deployedUrl + 'privacy.html' }, terms: null, privacyNavigation: 'full' }
+  const stale = { ...site, fullName: 'fixture/stale', legalAnalysis: { ...site.legalAnalysis, version: 2 } }
+  const missing = candidate('missing')
+  const projects = [site, stale, missing]
+  const profile = parseProfile({ schemaVersion: 1, legalFormat: 'HTML', privacyFormat: 'HTML',
+    privacyNavigation: 'return-only', heroLayout: 'split' })
+  const results = rankProjects(projects, profile)
+  const measured = results.find(r => r.fullName === site.fullName)!
+  assert.equal(measured.score, 83.3)
+  assert.deepEqual(measured.matches.map(e => e.field), ['heroLayout', 'privacyFormat'])
+  assert.deepEqual(measured.differences.map(e => e.field), ['privacyNavigation'])
+  for (const row of results.filter(r => r !== measured)) {
+    assert.equal(row.coverage, 66.7)
+    assert.equal(row.score, 78.3)
+    assert.deepEqual(row.unknown.map(e => e.field), ['privacyFormat', 'privacyNavigation'])
+  }
+  assert.deepEqual(filterProjects(projects, { privacyNavigation: 'full' }), [site])
+  assert.deepEqual(filterProjects(projects, { privacyFormat: 'Unknown', privacyNavigation: 'unknown' }), [missing, stale])
+  assert.equal(filterProjects(projects, { legal: 'HTML' }).length, 3)
+  assert.throws(() => parseProfile({ schemaVersion: 1, privacyFormat: 'Mixed' }))
+  assert.throws(() => parseProfile({ schemaVersion: 1, privacyNavigation: 'unknown' }))
+})
 
 test('search binds grid, columns, placement and section label to one row', () => {
   const good = candidate('good', grid, split)

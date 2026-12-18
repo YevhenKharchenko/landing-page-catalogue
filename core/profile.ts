@@ -1,5 +1,5 @@
 import { backdropStatuses, type BackdropStatus, components, directions, layouts, mobileMenuTypes, placements, sectionKinds, sections, type SectionLayout } from './analysis.ts'
-import { legalFormats } from './catalogue.ts'
+import { legalFormats, privacyFormats, privacyNavigations } from './catalogue.ts'
 
 export interface DesignSection {
   purpose?: typeof sections[number] | null
@@ -19,6 +19,8 @@ export interface DesignProfile {
   sections?: DesignSection[]
   components?: (typeof components[number])[]
   legalFormat?: typeof legalFormats[number] | null
+  privacyFormat?: typeof privacyFormats[number] | null
+  privacyNavigation?: typeof privacyNavigations[number] | null
 }
 
 export function known(value: unknown) {
@@ -36,7 +38,8 @@ function fields(value: unknown, keys: string[], path: string) {
 
 export function parseProfile(value: unknown): DesignProfile {
   fields(value, ['schemaVersion', 'sourceProject', 'heroLayout', 'mobileMenuType',
-    'mobileMenuDirection', 'mobileMenuBackdrop', 'mobileMenuHeaderVisible', 'sections', 'components', 'legalFormat'], 'profile')
+    'mobileMenuDirection', 'mobileMenuBackdrop', 'mobileMenuHeaderVisible', 'sections', 'components', 'legalFormat',
+    'privacyFormat', 'privacyNavigation'], 'profile')
   const p = value as DesignProfile
   check(p.schemaVersion === 1, 'schemaVersion')
   check(p.sourceProject === undefined || (typeof p.sourceProject === 'string'
@@ -48,6 +51,8 @@ export function parseProfile(value: unknown): DesignProfile {
   check(p.mobileMenuHeaderVisible == null || typeof p.mobileMenuHeaderVisible === 'boolean', 'mobileMenuHeaderVisible')
   check(p.heroLayout == null || layouts.includes(p.heroLayout), 'heroLayout')
   check(p.legalFormat == null || legalFormats.includes(p.legalFormat), 'legalFormat')
+  check(p.privacyFormat == null || privacyFormats.includes(p.privacyFormat), 'privacyFormat')
+  check(p.privacyNavigation == null || privacyNavigations.includes(p.privacyNavigation), 'privacyNavigation')
   check(p.components === undefined || (Array.isArray(p.components)
     && p.components.every(c => components.includes(c)) && new Set(p.components).size === p.components.length), 'components')
   check(p.sections === undefined || Array.isArray(p.sections), 'sections')
@@ -61,6 +66,7 @@ export function parseProfile(value: unknown): DesignProfile {
   }
   check(known(p.mobileMenuDirection) || known(p.mobileMenuBackdrop) || known(p.mobileMenuHeaderVisible)
     || known(p.mobileMenuType) || known(p.heroLayout) || known(p.legalFormat) || p.components?.length
+    || known(p.privacyFormat) || known(p.privacyNavigation)
     || p.sections?.some(row => Object.values(row).some(known)), 'provide at least one known characteristic')
   return p
 }

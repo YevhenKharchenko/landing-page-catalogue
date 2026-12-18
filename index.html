@@ -85,9 +85,24 @@
         <div class="filter-group" id="more-group">
           <button type="button" class="toggle" id="more-toggle" aria-expanded="false" aria-controls="more-options">More filters</button>
           <div id="more-options" class="fields" hidden>
-            <label>Legal format
-              <select id="legal" data-chip="Legal"><option value="">All legal formats</option></select>
-            </label>
+            <fieldset class="legal-fields">
+              <legend>Legal pages</legend>
+              <label>Legal format
+                <select id="legal" data-chip="Legal"><option value="">All legal formats</option></select>
+              </label>
+              <label>Privacy Policy format
+                <select id="privacy-format" data-chip="Privacy format"><option value="">Any format</option></select>
+              </label>
+              <label>Privacy Policy navigation
+                <select id="privacy-navigation" data-chip="Privacy navigation">
+                  <option value="">Any navigation</option>
+                  <option value="full">Full header</option>
+                  <option value="return-only">Return only</option>
+                  <option value="not-applicable">Not applicable (PDF)</option>
+                  <option value="unknown">Unknown</option>
+                </select>
+              </label>
+            </fieldset>
             <label>Creation year
               <select id="year" data-chip="Year"><option value="">All years</option></select>
             </label>

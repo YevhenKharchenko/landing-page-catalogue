@@ -221,4 +221,17 @@ test('read-only CLI works with just public JSON and preserves comparison order',
   assert.deepEqual(run('search', 'split hero', '--mobile-menu-type', 'dropdown'), [])
   assert.deepEqual(run('search', '--mobile-menu-type', 'unknown'), [{ ...other, analysis: null }])
   assert.throws(() => run('search', '--mobile-menu-type', 'bad'))
+    const legalAnalysis = { version: 1, url: project.deployedUrl, revision: 'v1',
+      privacy: { format: 'PDF', url: project.deployedUrl + 'policies.pdf#page=1' },
+      terms: { format: 'PDF', url: project.deployedUrl + 'policies.pdf#page=7' }, privacyNavigation: 'not-applicable' }
+    const projects = [{ ...project, legalAnalysis }, { ...other, legalAnalysis, lastIndexedRevision: 'new' }]
+    await writeFile(join(cwd, 'public/data/catalogue.json'), JSON.stringify({ schemaVersion: 1, projects }))
+    assert.equal(run('search', '--privacy-format', 'PDF')[0].termsUrl, legalAnalysis.terms.url)
+    assert.equal(run('inspect', 'Alpha').privacyUrl, legalAnalysis.privacy.url)
+    const pair = run('compare', 'beta', 'Alpha')
+    assert.equal(pair[0].legalAnalysis, null)
+    assert.equal(pair[0].termsUrl, null)
+    assert.deepEqual(pair[1].legalAnalysis, legalAnalysis)
+    assert.throws(() => run('search', '--privacy-format', 'Mixed'))
+    assert.throws(() => run('search', '--privacy-navigation', 'back'))
 })

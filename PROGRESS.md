@@ -41,7 +41,24 @@
 
 17.3c. **Structural chip summaries and final verification.** Chips show the selected criteria without numbering. The expanded panel retains numbered requirements. Repeated requirements stay independently removable. Shortened the guidance on matching, inclusive counts and implied grids.
 
+18.1. **Legal navigation investigation.** Replaced the deferred hero visual work. All 272 linked HTML Privacy and Terms pairs shared header markup. Privacy headers split into 182 full and 90 return-only. The other 24 projects linked shared PDFs.
+
+18.2. **Legal analysis pilot.** Added named-only `npm run legal`, optional independently versioned `legalAnalysis` and static header inspection using parse5. Reuse matched deployment links and recover labels for shared PDF fragments. Aggregate `legalFormat` is unchanged. Terms navigation is unmeasured.
+
+18.3. **Incremental legal classification.** Preserved the eight pilot records and filled 288 missing analyses. Sync and the legal CLI skip current records, invalidate by independent version, revision and URL, and retain prior evidence with a pending flag on request failures. Clean runners can use deployed landing HTML.
+
+18.4. **Legal filters and matching.** Added Privacy format and navigation to shared filtering, the responsive Legal pages group, CLI and MCP. Search, inspection and comparison expose current document links. Matching scores distinct legal preferences at weight 2, preferring Privacy evidence for repeated formats. No new screenshots or data changes.
+
 ## Verification and limitations
+
+- Stage 18.4 passed 69 tests, type checking and the production subpath build. All pages of web, CLI, MCP and core results agreed by full name and order for full (182), return-only (90), not-applicable (24), Privacy PDF with aggregate Mixed (1) or PDF (23), HTML return-only with fullscreen menu (38) and PDF with full header (0).
+- Verified responsive controls at 1440, 1024, 701, 375 and 320px, including mobile chip removal and reset. Catalogue and 1,184 screenshot contents and modification times were unchanged. No new live legal inspection was performed.
+
+- Stage 18.3 passed 67 tests, type checking and the production subpath build. All 296 records are current with 182 full, 90 return-only and 24 PDF Privacy pages. The initial unknown, jewel-blaze-kingdom, has seven bare fragments matching its landing header and section IDs. Retried only that record after adding the comparison. Link functionality remains unverified.
+- The legal repeat queued zero. An isolated sync replay of the recorded 358-repository listing without inspection caches queued zero in every stage. Catalogue, sync state and 1,184 WebPs retained contents and timestamps. Existing metadata matched the pre-backfill snapshot. Hosted CI was not run.
+
+- Stage 18.2 passed 64 tests, type checking and the production subpath build. Full headers matched green-anchor, coregamehub and line-puzzle. Text and icon returns matched unitnode, digitalplainpro and brightcanvas. PDF fragments matched prismexa (1/3) and honey-adventure (1/7, aggregate Mixed).
+- Removing the eight additions reproduced the original catalogue. All 1,184 screenshot files retained contents and modification times. Static analysis cannot resolve script-only navigation. No automatic sync, filters or full backfill.
 
 - Stage 17.3c passed 57 tests, type checking and the production subpath build. Across 296 projects the last three Stage 17.2 queries returned identical full-name sets in web, CLI, MCP and core (4 web pages and 8 MCP pages). The Features/About 3- or 4-column grid plus separate left/right split with 6–9 sections returned 16. Carousel and fullscreen menu with a three-column grid and exactly 7 sections returned 8. Carousel and fullscreen menu with separate grid and accordion layouts returned 45.
 - Together with earlier checks, all ten Stage 17.2 queries agree across the four paths. Chromium verified single, multiple, duplicate and complex chips at 1440, 375 and 320px. At each phone width, 45 controls and options scrolled into reach above the fixed actions. Catalogue and sync-state SHA-256 hashes remained unchanged.
@@ -119,6 +136,8 @@
 - Review found no evidence for adding two more projects to reach the expected 298. The catalogue remains at 296.
 
 ## Proposed next stage
+
+Review legal search preferences with additional design profiles.
 
 Check the structural controls on physical touch devices and in additional browsers.
 

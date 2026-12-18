@@ -3,8 +3,8 @@ import { cataloguePath, configPath, inputs, save, saveCatalogue } from './files.
 import { readFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { z } from 'zod'
-import { checkSectionRange, structuralFields } from '../core/search-input.ts'
-import { isCatalogue } from '../core/catalogue.ts'
+import { checkSectionRange, legalFields, structuralFields } from '../core/search-input.ts'
+import { isCatalogue, legalFacts } from '../core/catalogue.ts'
 import { filterProjects } from '../core/browse.ts'
 import { backdropStatuses, currentAnalysis, directions, mobileMenuTypes } from '../core/analysis.ts'
 import { parseProfile } from '../core/profile.ts'
@@ -32,6 +32,7 @@ function searchArgs(args: string[]) {
   const string = { type: 'string' } as const
   const { values, positionals, tokens } = parseArgs({ args, allowPositionals: true, tokens: true, options: {
     section: { ...string, multiple: true }, 'min-sections': string, 'max-sections': string,
+    'legal-format': string, 'privacy-format': string, 'privacy-navigation': string,
     'mobile-menu-type': string, 'mobile-menu-direction': string,
     'mobile-menu-backdrop': string, 'mobile-menu-header-visible': string,
   } })
@@ -43,12 +44,14 @@ function searchArgs(args: string[]) {
   }
   const result = z.strictObject({
     ...structuralFields,
+    ...legalFields,
     mobileMenuType: z.enum(mobileMenuTypes).optional(),
     mobileMenuDirection: z.enum(directions).optional(),
     mobileMenuBackdrop: z.enum([...backdropStatuses, 'true', 'false']).optional(),
     mobileMenuHeaderVisible: z.enum(['true', 'false']).optional(),
   }).safeParse({
     sectionConstraints: values.section?.map(section),
+    legalFormat: values['legal-format'], privacyFormat: values['privacy-format'], privacyNavigation: values['privacy-navigation'],
     minSectionCount: values['min-sections'] === undefined ? undefined : integer(values['min-sections'], '--min-sections'),
     maxSectionCount: values['max-sections'] === undefined ? undefined : integer(values['max-sections'], '--max-sections'),
     mobileMenuType: values['mobile-menu-type'], mobileMenuDirection: values['mobile-menu-direction'],
@@ -56,9 +59,10 @@ function searchArgs(args: string[]) {
   })
   if (!result.success) throw new Error(z.prettifyError(result.error))
   checkSectionRange(result.data)
-  const { mobileMenuBackdrop, mobileMenuHeaderVisible, ...rest } = result.data
+  const { mobileMenuBackdrop, mobileMenuHeaderVisible, legalFormat, ...rest } = result.data
   return { names: positionals, filters: {
     ...rest,
+    legal: legalFormat,
     mobileMenuBackdrop: mobileMenuBackdrop === 'true' ? true : mobileMenuBackdrop === 'false' ? false : mobileMenuBackdrop,
     mobileMenuHeaderVisible: mobileMenuHeaderVisible === undefined ? undefined : mobileMenuHeaderVisible === 'true',
   } }
@@ -91,12 +95,15 @@ async function query(action: string, args: string[]) {
     ? filterProjects(names.length ? searchMetadata(data.projects, names.join(' ')) : data.projects, filters)
     : names.map(name => resolveProject(data.projects, name))
   if (json) {
-    const records = projects.map(p => ({ ...p, analysis: currentAnalysis(p) ?? null }))
+    const records = projects.map(p => ({
+      ...p, analysis: currentAnalysis(p) ?? null, ...(p.legalAnalysis ? legalFacts(p) : {}),
+    }))
     console.log(JSON.stringify(action === 'inspect' ? records[0] : records, null, 2))
   } else if (action === 'search') {
     for (const p of projects) {
       const row = summary(p)
-      console.log(p.fullName, '—', row.Layout, '· Menu', row.Menu)
+      console.log(p.fullName, '—', row.Layout, '· Menu', row.Menu,
+        '· Legal', row.Legal, '· Privacy', row.Privacy, '· Terms', row.Terms)
     }
     console.log(projects.length, 'matches')
   } else {

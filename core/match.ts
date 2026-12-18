@@ -1,5 +1,5 @@
 import { backdropStatus, currentAnalysis, menuFacts, type Analysis } from './analysis.ts'
-import type { Project } from './catalogue.ts'
+import { legalFacts, type Project } from './catalogue.ts'
 import { known, type DesignProfile, type DesignSection } from './profile.ts'
 
 type Evidence = {
@@ -69,8 +69,17 @@ function evaluate(p: Project, profile: DesignProfile) {
   for (const c of profile.components ?? []) {
     evidence.push({ field: 'components.' + c, expected: true, actual: a?.components[c] ?? null, weight: 5 })
   }
-  if (known(profile.legalFormat)) {
+  const legal = legalFacts(p)
+  // Prefer document evidence when a profile repeats the same format.
+  if (known(profile.legalFormat) && profile.legalFormat !== profile.privacyFormat) {
     evidence.push({ field: 'legalFormat', expected: profile.legalFormat!, actual: p.legalFormat ?? null, weight: 2 })
+  }
+  if (known(profile.privacyFormat)) {
+    evidence.push({ field: 'privacyFormat', expected: profile.privacyFormat!, actual: legal.privacyFormat, weight: 2 })
+  }
+  if (known(profile.privacyNavigation)
+    && !(profile.privacyFormat === 'PDF' && profile.privacyNavigation === 'not-applicable')) {
+    evidence.push({ field: 'privacyNavigation', expected: profile.privacyNavigation!, actual: legal.privacyNavigation, weight: 2 })
   }
   const total = evidence.reduce((sum, e) => sum + e.weight, 0)
   const percentage = (n: number) => Math.round(1000 * n / total) / 10

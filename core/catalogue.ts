@@ -22,8 +22,27 @@ export interface Shot {
 }
 
 export const legalFormats = ['HTML', 'PDF', 'Mixed', 'Unknown'] as const
+export const privacyFormats = ['HTML', 'PDF', 'Unknown'] as const
+export const privacyNavigations = ['full', 'return-only', 'unknown', 'not-applicable'] as const
+
+export const legalAnalysisVersion = 1
+export interface LegalDocument {
+  url: string
+  format: 'HTML' | 'PDF'
+}
+
+export interface LegalAnalysis {
+  version: number
+  revision: string
+  url: string
+  privacy: LegalDocument | null
+  terms: LegalDocument | null
+  privacyNavigation: typeof privacyNavigations[number]
+}
 
 export interface Project {
+  legalAnalysis?: LegalAnalysis
+  legalAnalysisPending?: true
   analysis?: Analysis
   analysisPending?: true
   legalFormat?: typeof legalFormats[number]
@@ -34,6 +53,28 @@ export interface Project {
   lastIndexedRevision: string | null
   indexingStatus: 'unknown' | 'pending' | 'indexed' | 'failed'
   screenshots?: Partial<Record<ShotKind, Shot>>
+}
+
+export function currentLegalAnalysis(project: Project) {
+  const a = project.legalAnalysis
+  return a && a.version === legalAnalysisVersion && a.revision === project.lastIndexedRevision
+    && a.url === project.deployedUrl ? a : undefined
+}
+
+export function needsLegalAnalysis(project: Project) {
+  return !currentLegalAnalysis(project) || project.legalAnalysisPending === true
+}
+
+export function legalFacts(project: Project) {
+  const legalAnalysis = currentLegalAnalysis(project) ?? null
+  return {
+    legalAnalysis,
+    privacyFormat: legalAnalysis?.privacy?.format ?? null,
+    privacyNavigation: legalAnalysis?.privacyNavigation ?? null,
+    privacyUrl: legalAnalysis?.privacy?.url ?? null,
+    termsFormat: legalAnalysis?.terms?.format ?? null,
+    termsUrl: legalAnalysis?.terms?.url ?? null,
+  }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -68,6 +109,24 @@ function isWebUrl(value: unknown): value is string {
   return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password
 }
 
+function validDocument(value: unknown): value is LegalDocument | null {
+  if (value === null) return true
+  if (!isRecord(value) || !isWebUrl(value.url)) return false
+  const path = new URL(value.url).pathname
+  return (value.format === 'PDF' && /\.pdf$/i.test(path))
+    || (value.format === 'HTML' && /\.html?$/i.test(path))
+}
+
+function validLegalAnalysis(value: unknown) {
+  if (!isRecord(value) || typeof value.version !== 'number' || !Number.isSafeInteger(value.version)
+    || value.version < 1 || typeof value.revision !== 'string' || !value.revision.trim()
+    || !isWebUrl(value.url) || !validDocument(value.privacy) || !validDocument(value.terms)) return false
+  const nav = value.privacyNavigation
+  if (!value.privacy) return nav === 'unknown'
+  if (value.privacy.format === 'PDF') return nav === 'not-applicable'
+  return nav === 'full' || nav === 'return-only' || nav === 'unknown'
+}
+
 function validScreenshots(value: unknown, name: string) {
   return isRecord(value) && Object.entries(value).every(([kind, shot]) => {
     if (!shotKinds.some(k => k === kind) || !isRecord(shot)) return false
@@ -87,6 +146,8 @@ function isProject(value: unknown): value is Project {
     && repositoryUrl.toLowerCase() === 'https://github.com/' + value.fullName.toLowerCase()
     && (deployedUrl === null || isWebUrl(deployedUrl))
     && (value.analysis === undefined || isAnalysis(value.analysis))
+    && (value.legalAnalysis === undefined || validLegalAnalysis(value.legalAnalysis))
+    && (value.legalAnalysisPending === undefined || value.legalAnalysisPending === true)
     && (value.analysisPending === undefined || value.analysisPending === true)
     && (value.legalFormat === undefined || legalFormats.some(format => format === value.legalFormat))
     && (value.screenshots === undefined || validScreenshots(value.screenshots, value.fullName))

@@ -1,5 +1,5 @@
 import { backdropStatus, currentAnalysis, describe, detected, layouts, placements, sectionKinds, sections } from './analysis.ts'
-import type { Project } from './catalogue.ts'
+import { legalFacts, type Project } from './catalogue.ts'
 
 export function resolveProject(projects: Project[], name: string) {
   const matches = projects.filter(p => [p.fullName, p.fullName.split('/')[1]]
@@ -54,6 +54,7 @@ export function searchMetadata(projects: Project[], query: string) {
 
 export function summary(p: Project) {
   const a = currentAnalysis(p)
+  const legal = legalFacts(p)
   return {
     Project: p.fullName,
     Layout: a ? describe(a) : 'Unknown',
@@ -68,6 +69,8 @@ export function summary(p: Project) {
     Stack: a?.technologies.join(', ') || 'Unknown',
     Structure: a?.structure ? a.structure.entries.join(', ') + ' / ' + a.structure.partials + ' partials' : 'Unknown',
     Legal: p.legalFormat ?? 'Unknown',
+    Privacy: [legal.privacyFormat ?? 'Unknown', legal.privacyNavigation ?? 'unknown', legal.privacyUrl].filter(Boolean).join(' · '),
+    Terms: [legal.termsFormat ?? 'Unknown', legal.termsUrl].filter(Boolean).join(' · '),
     Website: p.deployedUrl ?? 'Unknown',
     GitHub: p.repositoryUrl,
   }

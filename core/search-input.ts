@@ -1,6 +1,13 @@
 import { z } from 'zod'
 import { components, placements, sectionKinds, sections } from './analysis.ts'
 import type { StructuralFilters } from './browse.ts'
+import { legalFormats, privacyFormats, privacyNavigations } from './catalogue.ts'
+
+export const legalFields = {
+  legalFormat: z.enum(legalFormats).optional(),
+  privacyFormat: z.enum(privacyFormats).optional(),
+  privacyNavigation: z.enum(privacyNavigations).optional(),
+}
 
 function choices<T extends z.ZodType>(item: T) {
   return z.array(item).min(1).refine(values => new Set(values).size === values.length,

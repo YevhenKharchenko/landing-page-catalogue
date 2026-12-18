@@ -1,4 +1,4 @@
-import { isCatalogue, legalFormats, type Project } from '../core/catalogue.ts'
+import { isCatalogue, legalFormats, privacyFormats, privacyNavigations, type Project } from '../core/catalogue.ts'
 import { browse, formatOf, nameOf, yearOf } from '../core/browse.ts'
 import { openPreview, projectLinks } from './preview.ts'
 import { setupFilters } from './filters.ts'
@@ -7,6 +7,8 @@ import { backdropStatuses, components, currentAnalysis, directions, layouts, mob
 const form = document.querySelector('form')!
 const search = document.querySelector('input')!
 const legal = document.querySelector<HTMLSelectElement>('#legal')!
+const privacyFormat = document.querySelector<HTMLSelectElement>('#privacy-format')!
+const privacyNavigation = document.querySelector<HTMLSelectElement>('#privacy-navigation')!
 const year = document.querySelector<HTMLSelectElement>('#year')!
 const sort = document.querySelector<HTMLSelectElement>('#sort')!
 const layout = document.querySelector<HTMLSelectElement>('#layout')!
@@ -116,6 +118,7 @@ async function loadCatalogue() {
   for (const format of legalFormats) {
     if (projects.some(p => formatOf(p) === format)) legal.add(new Option(format))
   }
+  for (const format of privacyFormats) privacyFormat.add(new Option(format))
   for (const value of [...new Set(projects.map(yearOf))].sort().reverse()) year.add(new Option(value))
 
   const filters = setupFilters(form, projects, () => render())
@@ -125,6 +128,8 @@ async function loadCatalogue() {
     const { items, total, pages, current } = browse(projects, {
       ...filters.structure(),
       query: search.value, legal: legal.value, year: year.value, sort: sort.value, page,
+      privacyFormat: privacyFormats.find(value => value === privacyFormat.value),
+      privacyNavigation: privacyNavigations.find(value => value === privacyNavigation.value),
       mobileMenuDirection: menuDirection.value, mobileMenuBackdrop: backdropStatuses.find(status => status === menuBackdrop.value),
       mobileMenuHeaderVisible: booleanFilter('#menu-header'),
       layout: layout.value, mobileMenuType: mobileMenuType.value, component: required,

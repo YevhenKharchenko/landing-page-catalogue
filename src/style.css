@@ -90,6 +90,8 @@ form { margin-bottom: 22px; }
 :is(#component-options, .choices) label:is(:hover, :focus-within) { background: #f8f8f5; }
 :is(#component-options, .choices) label:has(:checked) { background: #ffe6d9; color: #a73a12; }
 .fields { padding: 14px; }
+.legal-fields { margin: 0 0 12px; padding: 0 0 14px; min-width: 0; border: 0; border-bottom: 1px solid #e4e3dd; }
+.legal-fields legend { padding: 0 0 8px; font-weight: 600; }
 .fields label { display: grid; gap: 4px; color: #696963; font-size: 13px; }
 .fields label + label { margin-top: 12px; }
 .fields select { font-size: 14px; color: #252520; width: 100%; }

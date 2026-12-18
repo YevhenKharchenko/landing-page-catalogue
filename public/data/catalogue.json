@@ -112,6 +112,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5366ea3b927ed8db0385d1cf44f2f8678db430f8",
+        "url": "https://yevhenkharchenko.github.io/green-anchor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/green-anchor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/green-anchor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -230,6 +244,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "584c43342ac9d364b9cb26060b11fc17b2d6d710",
+        "url": "https://yevhenkharchenko.github.io/unitnode/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/unitnode/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/unitnode/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -348,6 +376,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d296190454247061887fc2aaf424663d596e68be",
+        "url": "https://yevhenkharchenko.github.io/ironpayload/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/ironpayload/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/ironpayload/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -460,6 +502,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d9d0437f8fe5db32c9e3aaf5f137990501b20460",
+        "url": "https://yevhenkharchenko.github.io/playtrail/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/playtrail/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/playtrail/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -572,6 +628,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "11d3507368b10c2fd1b715526db39712a6ba83dd",
+        "url": "https://yevhenkharchenko.github.io/amberbridge/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/amberbridge/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/amberbridge/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -690,6 +760,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9b76e5d8d1ab15ff6c000c53bf6170f5fb407a69",
+        "url": "https://yevhenkharchenko.github.io/fieldvista/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/fieldvista/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/fieldvista/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -803,6 +887,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e42a8fb644ed69899ee3592c0a1a92e4a54fcaff",
+        "url": "https://yevhenkharchenko.github.io/greenanchor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/greenanchor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/greenanchor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -915,6 +1013,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c96d66750c346ff549a1d1789213b6a021b6d703",
+        "url": "https://yevhenkharchenko.github.io/grandparcel/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/grandparcel/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/grandparcel/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -1052,6 +1164,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d0583265708991e2ab49fa8676efc83b335ab017",
+        "url": "https://yevhenkharchenko.github.io/brandriver/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/brandriver/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/brandriver/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -1164,6 +1290,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "1ca6374751403d344cfedd1ffa9f6fc73a55d72d",
+        "url": "https://yevhenkharchenko.github.io/northdeck/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/northdeck/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/northdeck/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -1277,6 +1417,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "1c740ab81ce3b1cc6f68c0da0aba140f7c4ac01a",
+        "url": "https://yevhenkharchenko.github.io/levelglobe/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/levelglobe/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/levelglobe/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -1408,6 +1562,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "a0f39b63a016a81180bc9b8f7c11f08d1f3bf136",
+        "url": "https://yevhenkharchenko.github.io/smoothcorner/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/smoothcorner/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/smoothcorner/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -1521,6 +1689,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "0de4bb66c62b9f30bb45d136c1c20d14fe7f0d70",
+        "url": "https://yevhenkharchenko.github.io/digitalplainpro/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/digitalplainpro/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/digitalplainpro/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -1658,6 +1840,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f826219e12adef98dd678320b633f4bd1a852b33",
+        "url": "https://yevhenkharchenko.github.io/brightorbit/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/brightorbit/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/brightorbit/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -1795,6 +1991,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "2c185d9ef869f51c512bde0903cbc98554cd0d30",
+        "url": "https://yevhenkharchenko.github.io/plainmarket/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/plainmarket/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/plainmarket/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -1932,6 +2142,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "fcaa682ec4348ba990d2406bc19f7dc6c3c6db4d",
+        "url": "https://yevhenkharchenko.github.io/questbrand/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/questbrand/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/questbrand/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -2050,6 +2274,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "b7189ae5d4a7d85222ef0813e895f4744247bf36",
+        "url": "https://yevhenkharchenko.github.io/freshstudio/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/freshstudio/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/freshstudio/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -2162,6 +2400,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "04aaaf013e047bf960057b9c2d3740e1abbdc3ca",
+        "url": "https://yevhenkharchenko.github.io/softtrail/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/softtrail/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/softtrail/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -2275,6 +2527,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "203fe04693c1d948d887c09b58edcc7c2cea576c",
+        "url": "https://yevhenkharchenko.github.io/digitalplain/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/digitalplain/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/digitalplain/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -2387,6 +2653,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "13c90f91fe276506bed84fc5330b1ff39234fd61",
+        "url": "https://yevhenkharchenko.github.io/digitalharvest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/digitalharvest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/digitalharvest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -2512,6 +2792,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "54821de7da4db80376446184c562542470c4f4c0",
+        "url": "https://yevhenkharchenko.github.io/logicnode/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/logicnode/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/logicnode/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -2631,6 +2925,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "0a58f615236baa652660691fba932c3efe8255a5",
+        "url": "https://yevhenkharchenko.github.io/schemenode/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/schemenode/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/schemenode/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -2750,6 +3058,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "0564289b756cb738cc626e6c17be937040002306",
+        "url": "https://yevhenkharchenko.github.io/datavector/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/datavector/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/datavector/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -2863,6 +3185,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c26d35254ab39c6334965b33bc6651d3b0cf0901",
+        "url": "https://yevhenkharchenko.github.io/logicvector/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/logicvector/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/logicvector/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -2975,6 +3311,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "bbddd74cfe1764c6db1ead9d48a01f0e91908dee",
+        "url": "https://yevhenkharchenko.github.io/meshvector/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/meshvector/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/meshvector/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -3087,6 +3437,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "face8a2f41fc21f517bf999bdf94853fda7b73b9",
+        "url": "https://yevhenkharchenko.github.io/vectorgrid/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/vectorgrid/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/vectorgrid/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -3199,6 +3563,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9f5574ea92942fd025d0b3fe76059bddfc39fb5f",
+        "url": "https://yevhenkharchenko.github.io/formpattern/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/formpattern/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/formpattern/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -3335,6 +3713,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "56b48c96e571cac3f87347e0958c51f325b2a125",
+        "url": "https://yevhenkharchenko.github.io/schemeline/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/schemeline/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/schemeline/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -3471,6 +3863,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e48b7a20fde2d0e507d8d6e5d3ac01540804dbe7",
+        "url": "https://yevhenkharchenko.github.io/blueprintform/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/blueprintform/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/blueprintform/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -3590,6 +3996,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c7ed8793a747fc6329442e9cac6e6c59c35c20ec",
+        "url": "https://yevhenkharchenko.github.io/outerprotocolway/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/outerprotocolway/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/outerprotocolway/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -3708,6 +4128,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "24728e8f4c3004cd4e7b1174e419f26e762bf568",
+        "url": "https://yevhenkharchenko.github.io/digitalsector/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/digitalsector/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/digitalsector/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -3826,6 +4260,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "8bf2fbf1e8f4b29680af58bb574eb7490955800b",
+        "url": "https://yevhenkharchenko.github.io/digitaljunction/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/digitaljunction/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/digitaljunction/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -3938,6 +4386,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "3918fa98d4c96ad3de9f73943cc4a1d59476ec64",
+        "url": "https://yevhenkharchenko.github.io/clearprotocol/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clearprotocol/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clearprotocol/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -4050,6 +4512,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ce4df642ec658b0352d5359f11172f727367a8ee",
+        "url": "https://yevhenkharchenko.github.io/calmprotocol/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/calmprotocol/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/calmprotocol/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -4162,6 +4638,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "108628cd309bc9c8a8348e2ae9966bd59f3c5275",
+        "url": "https://yevhenkharchenko.github.io/brightstack/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/brightstack/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/brightstack/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -4275,6 +4765,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "eba7c11a2684447884c4d1c392b07925dbf3df4e",
+        "url": "https://yevhenkharchenko.github.io/brightkernel/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/brightkernel/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/brightkernel/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -4388,6 +4892,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "a35f8bf778f87136f295f006d150ce88a39d7515",
+        "url": "https://yevhenkharchenko.github.io/midoutline/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/midoutline/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/midoutline/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -4501,6 +5019,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "dba74cda3a284496a0814f7150bb2b6b6d5ee94a",
+        "url": "https://yevhenkharchenko.github.io/clearpacket/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clearpacket/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clearpacket/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -4613,6 +5145,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5cbecb33a5bd59ecb2bdea683e5af82b8e9f1139",
+        "url": "https://yevhenkharchenko.github.io/clearsegment/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clearsegment/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clearsegment/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -4725,6 +5271,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9a0886902102528a7bfc60951f73786bd3d513e5",
+        "url": "https://yevhenkharchenko.github.io/windarray/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/windarray/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/windarray/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -4837,6 +5397,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "33d1a871ed7230cf20f206585b4b4767449541a5",
+        "url": "https://yevhenkharchenko.github.io/lowprofile/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/lowprofile/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/lowprofile/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -4949,6 +5523,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "0b049b75ea5de81e3556836342091d3f3c772c8c",
+        "url": "https://yevhenkharchenko.github.io/outerthread/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/outerthread/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/outerthread/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -5061,6 +5649,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "537294c20d7107a9be06683091fe7152fa9e7820",
+        "url": "https://yevhenkharchenko.github.io/brightcanvas/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/brightcanvas/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/brightcanvas/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -5204,6 +5806,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "73ea33fbf0dd56ffae9dc96bafed89ab39b35d93",
+        "url": "https://yevhenkharchenko.github.io/goldenform/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/goldenform/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/goldenform/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -5347,6 +5963,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "bddb9533a84b93917775d117245a7ae52edddc76",
+        "url": "https://yevhenkharchenko.github.io/clearform/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clearform/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clearform/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -5490,6 +6120,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4601922280f8a93b1e86b5abdf23d93d2c76fce9",
+        "url": "https://yevhenkharchenko.github.io/outerform/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/outerform/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/outerform/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -5609,6 +6253,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f8b082fec8cf98ab6087c2b447b1ef2486dc32fd",
+        "url": "https://yevhenkharchenko.github.io/fieldgrove/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/fieldgrove/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/fieldgrove/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -5727,6 +6385,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c32d9172591bd3878f8ed69c7d7cd0b89cdd6d11",
+        "url": "https://yevhenkharchenko.github.io/truegrove/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/truegrove/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/truegrove/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -5846,6 +6518,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c9a487a1f555019962a30b2d9b96c39709d5f5b6",
+        "url": "https://yevhenkharchenko.github.io/northgrove/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/northgrove/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/northgrove/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -5958,6 +6644,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "7c681070c2d3affb4031ec2c978234820cbb7b49",
+        "url": "https://yevhenkharchenko.github.io/stillgrove/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/stillgrove/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/stillgrove/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -6070,6 +6770,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c7667621656bb4b621a5463daf7f315b7ef39aab",
+        "url": "https://yevhenkharchenko.github.io/formpathvector/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/formpathvector/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/formpathvector/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -6182,6 +6896,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d53318e1ca07c8517c1f94221017f4f3e50612dc",
+        "url": "https://yevhenkharchenko.github.io/vectornodepath/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/vectornodepath/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/vectornodepath/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -6294,6 +7022,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "af6364e81801ca4fa545acd9096eb94d99be4d51",
+        "url": "https://yevhenkharchenko.github.io/nodeformvector/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/nodeformvector/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/nodeformvector/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -6425,6 +7167,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "62f1cc277c274e3daeb71703156ff3f16eda5dc0",
+        "url": "https://yevhenkharchenko.github.io/brightcoveanchor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/brightcoveanchor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/brightcoveanchor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -6538,6 +7294,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9274f2f356e2271c6b71e247055e0aff07426d67",
+        "url": "https://yevhenkharchenko.github.io/cleartrail/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/cleartrail/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/cleartrail/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -6663,6 +7433,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "14341a2c7af6e955f5d973984ef777bf43dc8bd9",
+        "url": "https://yevhenkharchenko.github.io/plaintrail/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/plaintrail/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/plaintrail/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -6787,6 +7571,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ba9c4a1b3c14ec00a313dbdc5ca2b1243338f8af",
+        "url": "https://yevhenkharchenko.github.io/windtrail/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/windtrail/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/windtrail/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -6906,6 +7704,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c1e84f3993fe86c42f3cc4562787cf39c1b9c0e4",
+        "url": "https://yevhenkharchenko.github.io/longshoreline/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/longshoreline/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/longshoreline/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -7036,6 +7848,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "1723d5d88eac5e89f65d0639ed5046ec36506255",
+        "url": "https://yevhenkharchenko.github.io/stoneway/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/stoneway/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/stoneway/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -7155,6 +7981,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "fd92994346b87e6124793a706f5dd3abd5328c1e",
+        "url": "https://yevhenkharchenko.github.io/plainreachway/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/plainreachway/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/plainreachway/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -7292,6 +8132,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "012718a4e2c26eeafa43c1e57b3d4f1819b2fae9",
+        "url": "https://yevhenkharchenko.github.io/brightobject/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/brightobject/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/brightobject/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -7429,6 +8283,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "71410f46ae4ec285ea3e85beac650ab973462d73",
+        "url": "https://yevhenkharchenko.github.io/longbinary/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/longbinary/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/longbinary/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -7560,6 +8428,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "62f69d470e26e497d1237d0d34678a983a52f288",
+        "url": "https://yevhenkharchenko.github.io/ironobject/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/ironobject/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/ironobject/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -7679,6 +8561,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "a714b3ba49a1b8b1284b03b53a4cf5a3f4a36e94",
+        "url": "https://yevhenkharchenko.github.io/windvalleycrest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/windvalleycrest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/windvalleycrest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -7821,6 +8717,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e27bf44f2265c556ffe29d4bea6d78eebd6e12d0",
+        "url": "https://yevhenkharchenko.github.io/calmharbor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/calmharbor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/calmharbor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -7945,6 +8855,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d0197bd114a49521216e9ff075a29e28051618ab",
+        "url": "https://yevhenkharchenko.github.io/silentshore/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/silentshore/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/silentshore/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -8070,6 +8994,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "1a9846c2e3851b138369fbddf243c4e70b18b725",
+        "url": "https://yevhenkharchenko.github.io/clearhollow/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clearhollow/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clearhollow/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -8188,6 +9126,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "1a26206ce905b9ee11217c89bfbab9874b8b4f3e",
+        "url": "https://yevhenkharchenko.github.io/ironledge/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/ironledge/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/ironledge/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -8301,6 +9253,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "065236acd65592b855af5e5d29f0580b31991cd1",
+        "url": "https://yevhenkharchenko.github.io/digitalmarker/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/digitalmarker/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/digitalmarker/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -8420,6 +9386,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "6291a78d7aa818652906b11121efbd3b83bfb31e",
+        "url": "https://yevhenkharchenko.github.io/digitalharbor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/digitalharbor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/digitalharbor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -8533,6 +9513,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "fe71f7f8f9721b8310e45c99759c02c290ae4ef5",
+        "url": "https://yevhenkharchenko.github.io/logicframe/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/logicframe/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/logicframe/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -8645,6 +9639,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "b390a1be0d245b125ba28155bdbce93d9cb0188c",
+        "url": "https://yevhenkharchenko.github.io/digitalcove/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/digitalcove/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/digitalcove/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -8782,6 +9790,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ca7cb6ad509f96a0dd825e89bcac4202b231a93a",
+        "url": "https://yevhenkharchenko.github.io/outerbank/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/outerbank/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/outerbank/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -8919,6 +9941,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "76c840f35de4977b8bf710c453aca058267fd9fc",
+        "url": "https://yevhenkharchenko.github.io/northlane/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/northlane/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/northlane/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -9056,6 +10092,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9e83ebb0653b6622f80ec6531cb6c662b610850d",
+        "url": "https://yevhenkharchenko.github.io/calmwindow/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/calmwindow/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/calmwindow/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -9193,6 +10243,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "06894771a003ddd3ba8e942d2e9ce7ea4fd3cd9c",
+        "url": "https://yevhenkharchenko.github.io/openmeadow/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/openmeadow/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/openmeadow/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -9330,6 +10394,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5b9623e6be3b042650ed936b8721408b16c2aed1",
+        "url": "https://yevhenkharchenko.github.io/calmobject/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/calmobject/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/calmobject/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -9467,6 +10545,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "1572047035f73f9a2483f5124d84d1dca37e1b44",
+        "url": "https://yevhenkharchenko.github.io/widecluster/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/widecluster/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/widecluster/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -9604,6 +10696,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "dd5ae78be150cc2d1f38d0786325d65e31786dde",
+        "url": "https://yevhenkharchenko.github.io/quietpacket/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/quietpacket/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/quietpacket/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -9717,6 +10823,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d259f08d345b6bbac82c526d933330566a77770c",
+        "url": "https://yevhenkharchenko.github.io/northpath/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/northpath/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/northpath/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -9830,6 +10950,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e273e11f77df5e14b931dd581a34e244ba3fad30",
+        "url": "https://yevhenkharchenko.github.io/quietpath/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/quietpath/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/quietpath/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -9943,6 +11077,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "cdef716d8d361fe533c985c580f4b89c4486e9be",
+        "url": "https://yevhenkharchenko.github.io/aurenor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/aurenor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/aurenor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -10055,6 +11203,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f44f95e23f8b639ad3bbb9619c3a6acc4ac11ca9",
+        "url": "https://yevhenkharchenko.github.io/plainvector/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/plainvector/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/plainvector/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -10186,6 +11348,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "3e1a89be499e3276200b53938402561bb481f5f3",
+        "url": "https://yevhenkharchenko.github.io/stillcorner/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/stillcorner/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/stillcorner/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -10311,6 +11487,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "8f6773171c5eccadef51a0aa0e0b4efb27ae0a7f",
+        "url": "https://yevhenkharchenko.github.io/midledger/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/midledger/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/midledger/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -10424,6 +11614,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "2809cfbdce5aa6a45be25186ca366e63e6951ea1",
+        "url": "https://yevhenkharchenko.github.io/silentwindow/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/silentwindow/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/silentwindow/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -10543,6 +11747,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "06de784320210d76e9c2daa976f265bb2c3ae4aa",
+        "url": "https://yevhenkharchenko.github.io/northrange/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/northrange/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/northrange/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -10667,6 +11885,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "bcd5c180470f2f14ede52ee6ee53052d83baf78b",
+        "url": "https://yevhenkharchenko.github.io/plainroute/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/plainroute/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/plainroute/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -10810,6 +12042,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "df27a33dd37af3aef756502c3001676b99fc7159",
+        "url": "https://yevhenkharchenko.github.io/plainvalleybank/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/plainvalleybank/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/plainvalleybank/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -10953,6 +12199,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "6b79a61549639695e7497c43cdc544216dac4796",
+        "url": "https://yevhenkharchenko.github.io/windshorecrest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/windshorecrest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/windshorecrest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -11090,6 +12350,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4a6e1a87e3e1d3f5718bbc15648718fc54f9c092",
+        "url": "https://yevhenkharchenko.github.io/stillfieldbank/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/stillfieldbank/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/stillfieldbank/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -11221,6 +12495,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "b03bed1c06f9d3e69fbcda1e77e2f11ed767ccd8",
+        "url": "https://yevhenkharchenko.github.io/coregamehub/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/coregamehub/privacy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/coregamehub/terms.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -11352,6 +12640,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "3d7a887915679dcc2bc6a64fda7448b73de6b891",
+        "url": "https://yevhenkharchenko.github.io/eternalquestgamehub/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/eternalquestgamehub/privacy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/eternalquestgamehub/terms.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -11483,6 +12785,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e0062623b1e0b248393f61e7eb5d029ae0950a02",
+        "url": "https://yevhenkharchenko.github.io/citygaminghub/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/citygaminghub/privacy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/citygaminghub/terms.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -11620,6 +12936,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "86902ec56fca3b07bed1ac0fda2f039d8cd6805a",
+        "url": "https://yevhenkharchenko.github.io/wideharborcrest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/wideharborcrest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/wideharborcrest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -11739,6 +13069,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "bd7fcffa2c48ed9e575782d6e77f9cb0206f81bf",
+        "url": "https://yevhenkharchenko.github.io/softborderspace/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/softborderspace/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/softborderspace/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -11852,6 +13196,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "b890e0a6e4d34a27083c1e8d43c93bbf4b95dd3f",
+        "url": "https://yevhenkharchenko.github.io/windobjectflow/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/windobjectflow/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/windobjectflow/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -11964,6 +13322,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "8844676cc41cb1c1cfe7bd169e7e01fd0c50435d",
+        "url": "https://yevhenkharchenko.github.io/stillobjectflow/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/stillobjectflow/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/stillobjectflow/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -12076,6 +13448,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d2ac0f0c2a5ca632ab1c4edabbd31f1af410983d",
+        "url": "https://yevhenkharchenko.github.io/northprotocol/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/northprotocol/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/northprotocol/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -12201,6 +13587,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d0a7f21b4c80c8affd62015f137f65c1421e632e",
+        "url": "https://yevhenkharchenko.github.io/softframe/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/softframe/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/softframe/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -12326,6 +13726,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "6b1248cc6d6ce3254396fa0f3a8bc7fe1a811156",
+        "url": "https://yevhenkharchenko.github.io/stonepath/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/stonepath/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/stonepath/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -12445,6 +13859,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "122dd2b53114b61ecdd1be894f14f737456bbb60",
+        "url": "https://yevhenkharchenko.github.io/lowtrail/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/lowtrail/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/lowtrail/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -12582,6 +14010,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "319eb3c7a08366b28739fc223f6d236348ccb000",
+        "url": "https://yevhenkharchenko.github.io/quietvalleycrest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/quietvalleycrest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/quietvalleycrest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -12713,6 +14155,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "6868a3f103696e04c364c2830a17e55fff2ecf7b",
+        "url": "https://yevhenkharchenko.github.io/trueharborcrest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/trueharborcrest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/trueharborcrest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -12844,6 +14300,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "66a546e64d8a11024f5210b43d4ccfad76eed0f3",
+        "url": "https://yevhenkharchenko.github.io/windvalley/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/windvalley/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/windvalley/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -12962,6 +14432,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ed22b2e4b26b3154e74cf79274177b2b5bfabb8c",
+        "url": "https://yevhenkharchenko.github.io/outeranchor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/outeranchor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/outeranchor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -13086,6 +14570,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "a128a7f6678125bf639b502ed0f1e1ee13118a7f",
+        "url": "https://yevhenkharchenko.github.io/midcorner/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/midcorner/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/midcorner/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -13217,6 +14715,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "7b778048f9fec60cb6101c34d4c922cef3829ed5",
+        "url": "https://yevhenkharchenko.github.io/northwindow/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/northwindow/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/northwindow/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -13342,6 +14854,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4d2b8ae79c7ae5b3a60bb6d31fb5c5b456edaa70",
+        "url": "https://yevhenkharchenko.github.io/fieldcross/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/fieldcross/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/fieldcross/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -13467,6 +14993,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d998549660e58643f69f5d883a2671ff5d7a8dcd",
+        "url": "https://yevhenkharchenko.github.io/quietmarker/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/quietmarker/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/quietmarker/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -13598,6 +15138,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "25f009fa62d9445691bb8bbb3a8782d9f28e4c74",
+        "url": "https://yevhenkharchenko.github.io/quietcrest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/quietcrest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/quietcrest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -13729,6 +15283,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "bf2b5e9847d549763a1758b84c75e719af76fedf",
+        "url": "https://yevhenkharchenko.github.io/widebridge/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/widebridge/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/widebridge/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -13860,6 +15428,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "abd99926df632609ebf0e5df3a71fb9ff3010599",
+        "url": "https://yevhenkharchenko.github.io/calmledge/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/calmledge/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/calmledge/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -13978,6 +15560,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "7e2c3f2783cf95040a31fe609814573b930e50c8",
+        "url": "https://yevhenkharchenko.github.io/stillharbor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/stillharbor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/stillharbor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -14096,6 +15692,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ede1ef80236695dbd648cd8788caf603ba371995",
+        "url": "https://yevhenkharchenko.github.io/openridge/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/openridge/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/openridge/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -14214,6 +15824,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "28a0dc1f2fd3336a6aaa6e03266db8798164bd08",
+        "url": "https://yevhenkharchenko.github.io/clearborder/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clearborder/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clearborder/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -14332,6 +15956,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "36d536785d5d34e025799039ad521179766ee7a1",
+        "url": "https://yevhenkharchenko.github.io/northcross/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/northcross/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/northcross/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -14462,6 +16100,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f2ad4cb9e60a8216a7001059fef6f26a08c34a12",
+        "url": "https://yevhenkharchenko.github.io/wideanchorspace/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/wideanchorspace/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/wideanchorspace/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -14587,6 +16239,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "2bead1607eab311d5134e6ec07897751e0c3c088",
+        "url": "https://yevhenkharchenko.github.io/wideanchor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/wideanchor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/wideanchor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -14730,6 +16396,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9d45541be3b8d92c5d9751bdb915af49e66cdee5",
+        "url": "https://yevhenkharchenko.github.io/plainfield/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/plainfield/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/plainfield/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -14867,6 +16547,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "559c684a47530609d622f4b5bb8ceb61c2ba3b54",
+        "url": "https://yevhenkharchenko.github.io/clearharbor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clearharbor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clearharbor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -15004,6 +16698,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c177177f1f38a06443a0ea922a7a04b4d4643e61",
+        "url": "https://yevhenkharchenko.github.io/wideframe/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/wideframe/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/wideframe/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -15123,6 +16831,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d66620e35b0ec2c4e55d03a9f8a968473eb031b4",
+        "url": "https://yevhenkharchenko.github.io/clearledger/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clearledger/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clearledger/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -15241,6 +16963,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "157018e26d1f853595f1bad8516837b87e811296",
+        "url": "https://yevhenkharchenko.github.io/softwindow/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/softwindow/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/softwindow/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -15365,6 +17101,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4629fc24d258ca67ddede01b3cecd79008186cf2",
+        "url": "https://yevhenkharchenko.github.io/silentbridge/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/silentbridge/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/silentbridge/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -15484,6 +17234,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "710327beb5ec65942a483949fa5ee0c4aad91a47",
+        "url": "https://yevhenkharchenko.github.io/ironmeadow/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/ironmeadow/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/ironmeadow/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -15615,6 +17379,20 @@
           "headerVisible": null,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "383f0151975eb0ceaaa3acc4cc65e4c9020e0d2d",
+        "url": "https://yevhenkharchenko.github.io/windledger/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/windledger/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/windledger/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -15740,6 +17518,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9cdbe31a861690a8b1823c4245b9d1fb7129fd9b",
+        "url": "https://yevhenkharchenko.github.io/northgrain/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/northgrain/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/northgrain/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -15858,6 +17650,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ac28ebd298c8c07d7e2d15671c79af932ca785b9",
+        "url": "https://yevhenkharchenko.github.io/softinterval/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/softinterval/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/softinterval/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -15976,6 +17782,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c9108eb6e6b043acfed69e1432dbb7ca5f8b4362",
+        "url": "https://yevhenkharchenko.github.io/quietmargin/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/quietmargin/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/quietmargin/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -16101,6 +17921,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "bf013ec0909a4b1c44df1527444cad0d0f2c490a",
+        "url": "https://yevhenkharchenko.github.io/truepathway/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/truepathway/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/truepathway/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -16238,6 +18072,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d421c35e13c04530837337cd25f7f6393c0de3d7",
+        "url": "https://yevhenkharchenko.github.io/goldenframe/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/goldenframe/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/goldenframe/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -16380,6 +18228,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "a2ab3cfcecf6feb1bb3016ae89f2d4eb64a7fa81",
+        "url": "https://yevhenkharchenko.github.io/evenhorizon/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/evenhorizon/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/evenhorizon/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -16522,6 +18384,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9310026ff677ceee90af32c15f26c5b4cb3a3e34",
+        "url": "https://yevhenkharchenko.github.io/trueanchor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/trueanchor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/trueanchor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -16665,6 +18541,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "b72eff630efa8a0979ccbc629cfe5b2e87a108db",
+        "url": "https://yevhenkharchenko.github.io/wideharvest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/wideharvest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/wideharvest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -16802,6 +18692,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9a00a842340dc1acbd48c07a6fa1cb9b7b81b764",
+        "url": "https://yevhenkharchenko.github.io/truefootprint/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/truefootprint/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/truefootprint/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -16939,6 +18843,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "de3c3912858e6de0fc684e5f73a38e68c96b6391",
+        "url": "https://yevhenkharchenko.github.io/stonecurrent/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/stonecurrent/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/stonecurrent/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -17070,6 +18988,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f5a19d0cad0072c4a48924b598ec057ed9890384",
+        "url": "https://yevhenkharchenko.github.io/softmotionway/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/softmotionway/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/softmotionway/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -17200,6 +19132,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "454d4ab8cfb8e42d3f4a845dd75f8cf858e430e3",
+        "url": "https://yevhenkharchenko.github.io/stillmotion/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/stillmotion/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/stillmotion/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -17319,6 +19265,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c54a3a595e2024e18e16193201056d3c4f0d73e3",
+        "url": "https://yevhenkharchenko.github.io/softnotch/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/softnotch/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/softnotch/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -17461,6 +19421,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "604e3e8469a7ac4b6be1310862bca86a7a374d85",
+        "url": "https://yevhenkharchenko.github.io/softfield/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/softfield/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/softfield/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -17604,6 +19578,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "154094fee83f6f894dcf2eb9c9cbab8792b8b113",
+        "url": "https://yevhenkharchenko.github.io/softborder/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/softborder/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/softborder/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -17729,6 +19717,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "b3ffe3915c143be03bce2db69d832221a83522d8",
+        "url": "https://yevhenkharchenko.github.io/levelfactory/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/levelfactory/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/levelfactory/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -17860,6 +19862,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d6ea18ec75f71c3b540969359d6d2638b4e679ec",
+        "url": "https://yevhenkharchenko.github.io/networkvision/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/networkvision/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/networkvision/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -17985,6 +20001,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "6bc50196208337b71d71bcc4c0482c5247e44525",
+        "url": "https://yevhenkharchenko.github.io/creativeroute/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/creativeroute/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/creativeroute/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -18098,6 +20128,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "40fcd0e3e1f2fdaea0a8f32fb17ea0b8e9ff01b0",
+        "url": "https://yevhenkharchenko.github.io/networkroute/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/networkroute/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/networkroute/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -18234,6 +20278,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "dd702bb4ac606082836e200d4e95e63190c2c804",
+        "url": "https://yevhenkharchenko.github.io/enginezone/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/enginezone/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/enginezone/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -18359,6 +20417,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "af75ad288f1ab78dc25f605985607e2fadae1532",
+        "url": "https://yevhenkharchenko.github.io/networkzone/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/networkzone/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/networkzone/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -18490,6 +20562,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f3dc0112afe9b64037c7d838ad8a5427b3efa60e",
+        "url": "https://yevhenkharchenko.github.io/motionzone/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/motionzone/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/motionzone/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -18621,6 +20707,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "a29bf9ce7fe0e0e677ff7608f6bddafe4138b524",
+        "url": "https://yevhenkharchenko.github.io/silentzone/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/silentzone/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/silentzone/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -18746,6 +20846,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "7a594113ea27d8b19ffdcde2639b455c8d4937c6",
+        "url": "https://yevhenkharchenko.github.io/widezone/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/widezone/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/widezone/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -18888,6 +21002,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "127486bacd2df5dbffff5857f46698bbddb5815d",
+        "url": "https://yevhenkharchenko.github.io/softfieldway/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/softfieldway/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/softfieldway/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -19025,6 +21153,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d2430ba84af61d152fcbb3351d7c8b9dd57d412d",
+        "url": "https://yevhenkharchenko.github.io/quietstone/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/quietstone/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/quietstone/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -19162,6 +21304,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "bda8f2e069342a265772b3b868b7daa42e6dab1b",
+        "url": "https://yevhenkharchenko.github.io/outerrange/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/outerrange/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/outerrange/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -19287,6 +21443,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "341f8ff425044636e659f7d500b1ccd91bc7aa8f",
+        "url": "https://yevhenkharchenko.github.io/arczone/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/arczone/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/arczone/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -19418,6 +21588,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "fdcd301b4aebc359dbc166865b3adac81ca8a6eb",
+        "url": "https://yevhenkharchenko.github.io/levelzone/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/levelzone/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/levelzone/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -19549,6 +21733,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e32bdb57343caafd942e24095382f5772dbf16d0",
+        "url": "https://yevhenkharchenko.github.io/conceptmark/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/conceptmark/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/conceptmark/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -19674,6 +21872,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "98e3698f1b40743176679e96698d9328150de74e",
+        "url": "https://yevhenkharchenko.github.io/labmark/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/labmark/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/labmark/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -19793,6 +22005,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5de80477386dae9533c2344e3a7b007744d46519",
+        "url": "https://yevhenkharchenko.github.io/visionmark/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/visionmark/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/visionmark/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -19942,6 +22168,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ac98b294e85ecf0e41ece29b3b6cdf26872ae6b5",
+        "url": "https://yevhenkharchenko.github.io/ironway/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/ironway/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/ironway/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -20091,6 +22331,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9d5496b682bcd101312449b6ff23a90bc1c79305",
+        "url": "https://yevhenkharchenko.github.io/longfield/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/longfield/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/longfield/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -20222,6 +22476,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c5e014d24aa63f559b4414929274284c795f7ad2",
+        "url": "https://yevhenkharchenko.github.io/bluecanyon/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/bluecanyon/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/bluecanyon/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -20347,6 +22615,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c6cb0c9701ec880b87f1e8fffcaa4de7fe332fed",
+        "url": "https://yevhenkharchenko.github.io/midway.space/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/midway.space/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/midway.space/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -20472,6 +22754,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ab333451bf58bef216e45d9414f1dc90cde66591",
+        "url": "https://yevhenkharchenko.github.io/clickaro/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clickaro/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clickaro/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -20597,6 +22893,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "007ff4bb2a8f759f83886e4a149847644e322890",
+        "url": "https://yevhenkharchenko.github.io/dataviox/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/dataviox/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/dataviox/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -20728,6 +23038,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "31b147a2b445865d632065272f941487cac3f8b7",
+        "url": "https://yevhenkharchenko.github.io/growlix/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/growlix/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/growlix/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -20853,6 +23177,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "2e87d174c521ebcf3bfb6de51c9a1fe18d12d6a2",
+        "url": "https://yevhenkharchenko.github.io/brandaxo/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/brandaxo/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/brandaxo/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -20978,6 +23316,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "56f6aa8b70bd168e6ecbd2d3af94bd92f0017c20",
+        "url": "https://yevhenkharchenko.github.io/clickeno/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clickeno/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clickeno/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -21103,6 +23455,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "674b9fa929479b9d379e17c60f00dce05e0e3935",
+        "url": "https://yevhenkharchenko.github.io/datrivo/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/datrivo/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/datrivo/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -21240,6 +23606,20 @@
           "headerVisible": null,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "6ae002a37b3e9752c3e97873bcc34d8f3f1bc0ca",
+        "url": "https://yevhenkharchenko.github.io/gamerloo/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/gamerloo/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/gamerloo/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -21365,6 +23745,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c018c62850bb98b904fb955c7761f69879f4192c",
+        "url": "https://yevhenkharchenko.github.io/groweno/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/groweno/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/groweno/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -21496,6 +23890,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5ac8e22aff1badac50a7858d6edeffe1e695e2da",
+        "url": "https://yevhenkharchenko.github.io/metragonia/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/metragonia/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/metragonia/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -21627,6 +24035,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ef8638799a824c8e26b18d0483fa2299c11a92fb",
+        "url": "https://yevhenkharchenko.github.io/leadversum/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/leadversum/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/leadversum/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -21764,6 +24186,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "95def44a6ff749a6fe930a0f250e67b92b1c8adb",
+        "url": "https://yevhenkharchenko.github.io/creativebasea/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/creativebasea/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/creativebasea/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -21907,6 +24343,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "737fb4bcc4e3b8c2cbeda1242354e1e0bb221816",
+        "url": "https://yevhenkharchenko.github.io/systemcorea/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/systemcorea/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/systemcorea/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -22044,6 +24494,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "dfa90bc7a0c2809ba00c71394781b8f2d9c6f82b",
+        "url": "https://yevhenkharchenko.github.io/clickorizon/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clickorizon/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clickorizon/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -22180,6 +24644,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "543abd7dea668a8f4f8dec41ba8ded52b6bf3d5e",
+        "url": "https://yevhenkharchenko.github.io/playzonica/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/playzonica/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/playzonica/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -22311,6 +24789,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ecf4207202ee20ccbf74d8527971107272754f11",
+        "url": "https://yevhenkharchenko.github.io/markelora/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/markelora/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/markelora/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -22430,6 +24922,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "be94cc92e1085743bfd500e9c48b16c8cb3f19ca",
+        "url": "https://yevhenkharchenko.github.io/bonusjet/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/bonusjet/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/bonusjet/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -22561,6 +25067,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "eb8352f4b8ff87db7ebeb7a334c16043870c096d",
+        "url": "https://yevhenkharchenko.github.io/slotrise/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/slotrise/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/slotrise/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -22692,6 +25212,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "70135855830f35d6ba8982b1f096a55e99db9d9b",
+        "url": "https://yevhenkharchenko.github.io/lunalite/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/lunalite/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/lunalite/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -22823,6 +25357,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "b2f004b419d422c25fb779b9f58288a6dd75dea2",
+        "url": "https://yevhenkharchenko.github.io/slotreign/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/slotreign/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/slotreign/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -22954,6 +25502,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "6b98719131275caa6eca01342b3ac06ddc303196",
+        "url": "https://yevhenkharchenko.github.io/slotplanetx/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/slotplanetx/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/slotplanetx/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -23079,6 +25641,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4ea635b1ddb41619c3a1c714f805c6b2efe1a7e6",
+        "url": "https://yevhenkharchenko.github.io/slotpeak/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/slotpeak/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/slotpeak/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -23210,6 +25786,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "2d25525d7add5c661c59144ee6f9119e5465b85b",
+        "url": "https://yevhenkharchenko.github.io/slotpath/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/slotpath/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/slotpath/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -23334,6 +25924,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d67297da07830e92e1a14adbbbcb046666d6b0ee",
+        "url": "https://yevhenkharchenko.github.io/slotline/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/slotline/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/slotline/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -23458,6 +26062,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "570d3bfbf64bbe4a2594605aab5a34b9b25b705d",
+        "url": "https://yevhenkharchenko.github.io/slotdeck/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/slotdeck/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/slotdeck/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -23582,6 +26200,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c55d221b657b95dc85fd7247fa548798fc1477f7",
+        "url": "https://yevhenkharchenko.github.io/slotarena/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/slotarena/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/slotarena/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -23700,6 +26332,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f64e53943b82351f0a5061a70bb809662d1f4a14",
+        "url": "https://yevhenkharchenko.github.io/goldyra/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/goldyra/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/goldyra/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -23819,6 +26465,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f0bf2490236c45c5da8fc6566621e936c754f639",
+        "url": "https://yevhenkharchenko.github.io/goldverse/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/goldverse/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/goldverse/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -23931,6 +26591,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "8f60f0cd0a79b435c61e18de016e5fed148cfa38",
+        "url": "https://yevhenkharchenko.github.io/goldrider/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/goldrider/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/goldrider/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -24056,6 +26730,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "22c7a456994953b27bdd8be01fb05caa50587c29",
+        "url": "https://yevhenkharchenko.github.io/glowra/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/glowra/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/glowra/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -24180,6 +26868,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4a3fa42c62cea5565ac397f3512ef011cb654338",
+        "url": "https://yevhenkharchenko.github.io/gametryx/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/gametryx/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/gametryx/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -24305,6 +27007,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e7f902e966ec8fe909478c7ed3350de7c1c931c5",
+        "url": "https://yevhenkharchenko.github.io/dreamstorm/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/dreamstorm/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/dreamstorm/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -24430,6 +27146,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e574f895768a9e3a93818c2a44c594b99317df25",
+        "url": "https://yevhenkharchenko.github.io/dravonix/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/dravonix/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/dravonix/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -24548,6 +27278,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "bb666c93b1e9e24dcf2160ee8334a1de6010728c",
+        "url": "https://yevhenkharchenko.github.io/playnith/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/playnith/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/playnith/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -24660,6 +27404,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c0473c0a8f7aea14ddd8699b777f0da9f9cfd21d",
+        "url": "https://yevhenkharchenko.github.io/playmatrix/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/playmatrix/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/playmatrix/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -24772,6 +27530,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "cf3e12937d91671dcc220ef33295d13bd6fc01d6",
+        "url": "https://yevhenkharchenko.github.io/playlift/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/playlift/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/playlift/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -24909,6 +27681,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "48056efb59aeb7f8309cde331b049a951a6d517d",
+        "url": "https://yevhenkharchenko.github.io/neonjack/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/neonjack/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/neonjack/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -25021,6 +27807,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "63f15a098247dfbb6b189b3cbd0d16842112e26c",
+        "url": "https://yevhenkharchenko.github.io/maxwinquest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/maxwinquest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/maxwinquest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -25139,6 +27939,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "82832cb7ef22d186cc22a918c8bf7b608dd86af8",
+        "url": "https://yevhenkharchenko.github.io/maxtrix/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/maxtrix/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/maxtrix/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -25282,6 +28096,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "b096d9581be9762231e7e5ab6ac6d2c7d001e410",
+        "url": "https://yevhenkharchenko.github.io/neonjackpot/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/neonjackpot/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/neonjackpot/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -25425,6 +28253,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4b1f766075a2cd84e7416e01867fff1ce10bcb2c",
+        "url": "https://yevhenkharchenko.github.io/mystora/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/mystora/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/mystora/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -25550,6 +28392,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ed28b39a295fcfb74229e4a4533e6ca66c2a6a3b",
+        "url": "https://yevhenkharchenko.github.io/progrider/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/progrider/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/progrider/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -25687,6 +28543,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "019c792bcb875f35b7b34747ea6ae688ff8f3536",
+        "url": "https://yevhenkharchenko.github.io/neonflare/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/neonflare/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/neonflare/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -25818,6 +28688,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "0fadfe470db35d593f98a98525ff87f3036b908d",
+        "url": "https://yevhenkharchenko.github.io/neoncraft/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/neoncraft/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/neoncraft/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -25949,6 +28833,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d65372c384c38d8b24cfc3b61fba048fe417ccb8",
+        "url": "https://yevhenkharchenko.github.io/netbyteix/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/netbyteix/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/netbyteix/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -26073,6 +28971,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "1c88944ab428e86ca097c8b86c9e61fbca5546a7",
+        "url": "https://yevhenkharchenko.github.io/megaunitgo/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/megaunitgo/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/megaunitgo/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -26198,6 +29110,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "0bfa27790d38ea383b434ab4b5643a3d7de91040",
+        "url": "https://yevhenkharchenko.github.io/megacorezen/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/megacorezen/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/megacorezen/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -26322,6 +29248,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "bc9cdafc1bb37cd9e24b06b0d5f6d3e84ac3e21b",
+        "url": "https://yevhenkharchenko.github.io/ecospotway/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/ecospotway/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/ecospotway/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -26458,6 +29398,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "7982f0b240828604412e50b3f8865b9e6dea4bc2",
+        "url": "https://yevhenkharchenko.github.io/cloudstepvia/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/cloudstepvia/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/cloudstepvia/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -26588,6 +29542,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "a6173d11c0d40b63c2d3ad3a443531779bc03380",
+        "url": "https://yevhenkharchenko.github.io/fastspotway/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/fastspotway/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/fastspotway/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -26706,6 +29674,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "97d10fa05be7c72c26aedf0fb98ba6b852a5c339",
+        "url": "https://yevhenkharchenko.github.io/bitnestmate/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/bitnestmate/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/bitnestmate/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -26824,6 +29806,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "155975bbfaede78bf1df6fa270bd751b7deb4531",
+        "url": "https://yevhenkharchenko.github.io/infobaselab/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/infobaselab/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/infobaselab/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -26943,6 +29939,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "2f2dcfb5a646e6ff9f946ab956f7be8a57770529",
+        "url": "https://yevhenkharchenko.github.io/cloudhubon/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/cloudhubon/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/cloudhubon/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -27067,6 +30077,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "8b17e94ac966503943e4f882c3419d21e80cce2d",
+        "url": "https://yevhenkharchenko.github.io/easycoreit/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/easycoreit/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/easycoreit/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -27197,6 +30221,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "a220c6f6b1270ac3555f4228ce114be59a98d34f",
+        "url": "https://yevhenkharchenko.github.io/truebyteon/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/truebyteon/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/truebyteon/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -27321,6 +30359,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "82b54d15f50a948d7f1dd8b907d27aaecb50c581",
+        "url": "https://yevhenkharchenko.github.io/trueformfy/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/trueformfy/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/trueformfy/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -27445,6 +30497,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "fdbe4475dd0651fe5d3b3367fccd3ee74b74c455",
+        "url": "https://yevhenkharchenko.github.io/propathfy/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/propathfy/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/propathfy/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -27575,6 +30641,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "0d6eefdff974298e1daa0e2c449f8df5796547cf",
+        "url": "https://yevhenkharchenko.github.io/smartunitbit/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/smartunitbit/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/smartunitbit/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -27705,6 +30785,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "32bfb69036321e2ab2c64797f0d2989ab4a1ce39",
+        "url": "https://yevhenkharchenko.github.io/gohubix/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/gohubix/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/gohubix/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -27836,6 +30930,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "a0f49e59b54623350f813d4a1075b63c2c0f3c7f",
+        "url": "https://yevhenkharchenko.github.io/upunitex/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/upunitex/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/upunitex/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -27966,6 +31074,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "389d1cd95ed02045d870819db271850afbb8d65a",
+        "url": "https://yevhenkharchenko.github.io/venturivo/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/venturivo/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/venturivo/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -28096,6 +31218,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e80ff0800e89bf76f5ac52bee5b7448b585702ab",
+        "url": "https://yevhenkharchenko.github.io/webflowio/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/webflowio/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/webflowio/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -28227,6 +31363,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5fe2287becbe6625c4639479e88e975338df1458",
+        "url": "https://yevhenkharchenko.github.io/webspotix/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/webspotix/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/webspotix/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -28357,6 +31507,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "b6f2f3e08616260365c86ee04e8efde175c65334",
+        "url": "https://yevhenkharchenko.github.io/booksie-escape-room/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/booksie-escape-room/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/booksie-escape-room/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -28488,6 +31652,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "87ed466913a5b16c9e87d170400c61db812f416c",
+        "url": "https://yevhenkharchenko.github.io/ecounitix/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/ecounitix/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/ecounitix/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -28613,6 +31791,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d7dc1a16b158f4aa90ae8cb8d91a1c5a4a427890",
+        "url": "https://yevhenkharchenko.github.io/easystepvia/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/easystepvia/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/easystepvia/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -28744,6 +31936,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ce263fae1f6b9a13ad72a57ced443737dd726278",
+        "url": "https://yevhenkharchenko.github.io/econestgen/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/econestgen/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/econestgen/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -28869,6 +32075,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "2a4fb6aa1a9a22d9e5868c87fa8a805e0e4bae50",
+        "url": "https://yevhenkharchenko.github.io/fast-zoneer/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/fast-zoneer/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/fast-zoneer/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -28999,6 +32219,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "59924e0db064b7a9ff6504d127ab816c80d8e6c3",
+        "url": "https://yevhenkharchenko.github.io/eco-byte-io/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/eco-byte-io/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/eco-byte-io/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -29136,6 +32370,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ee379c0e9e918359746a028ab31f0ddfc5e53a54",
+        "url": "https://yevhenkharchenko.github.io/autospoton/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/autospoton/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/autospoton/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -29266,6 +32514,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4a4daa867c3a7738ee7efcac18ec1686b47ef4e9",
+        "url": "https://yevhenkharchenko.github.io/autobase-it/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/autobase-it/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/autobase-it/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -29396,6 +32658,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "083e124b77e5ad0a4c4b37072e8d8f8edb05788e",
+        "url": "https://yevhenkharchenko.github.io/ecopathgen/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/ecopathgen/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/ecopathgen/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -29533,6 +32809,20 @@
           "headerVisible": null,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4203e017fa90a251dd9c61ec1ddf497bf1ef82e9",
+        "url": "https://yevhenkharchenko.github.io/mentaium/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/mentaium/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/mentaium/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -29669,6 +32959,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "332b923eef02a4061ba1c6325503cf37479fae75",
+        "url": "https://yevhenkharchenko.github.io/idleka/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/idleka/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/idleka/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -29793,6 +33097,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e992361612caced4e5dec3fa7aebf4739fe8ab48",
+        "url": "https://yevhenkharchenko.github.io/cloud-stepfy/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/cloud-stepfy/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/cloud-stepfy/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -29930,6 +33248,20 @@
           "headerVisible": true,
           "backdropStatus": "unknown"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d93a553e6e19f5e337c0915a29032134c4906f50",
+        "url": "https://yevhenkharchenko.github.io/logicvia/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/logicvia/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/logicvia/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -30060,6 +33392,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "7e07d45006c02e18a6fe4ea7c9231b8179fb15a4",
+        "url": "https://yevhenkharchenko.github.io/match-xise/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/match-xise/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/match-xise/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -30191,6 +33537,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "1021e834aabd629e8b7b46727b8d629d6f1f3e5b",
+        "url": "https://yevhenkharchenko.github.io/match-luna-nune/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/match-luna-nune/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/match-luna-nune/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -30321,6 +33681,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "2d6cb32dc1eaa66b4e413f6685c1a6cce7d628ec",
+        "url": "https://yevhenkharchenko.github.io/enchanted-twist/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/enchanted-twist/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/enchanted-twist/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -30452,6 +33826,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "65168bc49990c4e1408e235b87034480a58d3c94",
+        "url": "https://yevhenkharchenko.github.io/eventhobo/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/eventhobo/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/eventhobo/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -30589,6 +33977,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c17dd0bcdb132fff24ea9334b06b05b4f6115dac",
+        "url": "https://yevhenkharchenko.github.io/clarero/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clarero/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clarero/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -30708,6 +34110,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5268e0442eaeb409485d101b693f558376aa89be",
+        "url": "https://yevhenkharchenko.github.io/prismexa/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/prismexa/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/prismexa/policies.pdf#page=3",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -30845,6 +34261,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "029200b23d345b5ad2a764c781d90cad2dd8c9b0",
+        "url": "https://yevhenkharchenko.github.io/clarado/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/clarado/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/clarado/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -30976,6 +34406,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e9f439bf21d87a0f4bbf00f138ce7b323e01411e",
+        "url": "https://yevhenkharchenko.github.io/eventge/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/eventge/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/eventge/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -31100,6 +34544,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "6be869905d289013cd125b2dc5475a186ee7c54e",
+        "url": "https://yevhenkharchenko.github.io/elevzio/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/elevzio/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/elevzio/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -31230,6 +34688,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "93e7fcf3beb946c708371a47f877ec132a6affcd",
+        "url": "https://yevhenkharchenko.github.io/altaro/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/altaro/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/altaro/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -31360,6 +34832,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "7b71c1b5f8bc65fad4424fb70ef1be6b766bf77f",
+        "url": "https://yevhenkharchenko.github.io/elevuno/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/elevuno/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/elevuno/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -31490,6 +34976,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "adc291cbd78c3a76796c3fee77cec8e1e88991ab",
+        "url": "https://yevhenkharchenko.github.io/elevora/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/elevora/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/elevora/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -31627,6 +35127,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "dea88e3b97d5a736dc2d290b6af9ad70b2981fb3",
+        "url": "https://yevhenkharchenko.github.io/globity/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/globity/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/globity/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -31752,6 +35266,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "48f8fa42cb3c5a6b45febf024b2be2fd5dc3f2fd",
+        "url": "https://yevhenkharchenko.github.io/nexaero/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/nexaero/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/nexaero/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -31882,6 +35410,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "db3f7ac833554baf9685782f2ddb8330fd5a6b53",
+        "url": "https://yevhenkharchenko.github.io/consultaro/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/consultaro/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/consultaro/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -32042,6 +35584,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e8adf8d11cd4a3964d92e301df43409249ecb52f",
+        "url": "https://yevhenkharchenko.github.io/consultana/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/consultana/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/consultana/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -32178,6 +35734,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5daa721d5c3935d72c4eb077fa6f586dd4667189",
+        "url": "https://yevhenkharchenko.github.io/claruno/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/claruno/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/claruno/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -32296,6 +35866,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "0a9c2798124ebaba5cb931a1604d50fb32d2ff67",
+        "url": "https://yevhenkharchenko.github.io/joy-royal-mania/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/joy-royal-mania/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/joy-royal-mania/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -32421,6 +36005,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5427cb6acd7873410def236a25e6f3a1a59934ac",
+        "url": "https://yevhenkharchenko.github.io/marketingze/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/marketingze/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/marketingze/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -32552,6 +36150,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d76966b5ea0947850182f4b25a5060947758d964",
+        "url": "https://yevhenkharchenko.github.io/eventtoxi/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/eventtoxi/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/eventtoxi/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -32677,6 +36289,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "13f87824d360844dfd8fcde5ade2891e5e06019f",
+        "url": "https://yevhenkharchenko.github.io/eventlo/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/eventlo/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/eventlo/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -32819,6 +36445,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4b765c66b53cb980a98ea2964afe09e146ed0856",
+        "url": "https://yevhenkharchenko.github.io/codemo/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/codemo/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/codemo/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -32950,6 +36590,20 @@
           "headerVisible": null,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "29278002a2244b6ab845016bc4df27cda5e7e611",
+        "url": "https://yevhenkharchenko.github.io/color-rush-mania/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/color-rush-mania/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/color-rush-mania/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -33075,6 +36729,20 @@
           "headerVisible": null,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "b37eb65af22ee0103e0445f3b27db720f0ed8632",
+        "url": "https://yevhenkharchenko.github.io/match-mania/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/match-mania/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/match-mania/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -33217,6 +36885,20 @@
           "headerVisible": false,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f0bc0685f5a1da146649bfe9733294d3ab78d793",
+        "url": "https://yevhenkharchenko.github.io/honey-adventure/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/honey-adventure/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/honey-adventure/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -33342,6 +37024,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e0752d0c3b2d41c919639ac4144d8a64313ee651",
+        "url": "https://yevhenkharchenko.github.io/eventqela/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/eventqela/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/eventqela/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -33491,6 +37187,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c644331176ba62d890d74814e79aade17d69223a",
+        "url": "https://yevhenkharchenko.github.io/idlekime/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/idlekime/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/idlekime/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -33610,6 +37320,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ffc1fc4534143fe6f8514b2d16d0732c5ec9b76f",
+        "url": "https://yevhenkharchenko.github.io/playhop/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/playhop/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/playhop/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -33729,6 +37453,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "98addd13efa4c577d150d2ad8966213571ee5751",
+        "url": "https://yevhenkharchenko.github.io/oink-games/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/oink-games/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/oink-games/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -33854,6 +37592,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "4f25d5b94d58a612d4a5fa9a734b709153d38836",
+        "url": "https://yevhenkharchenko.github.io/agency-locu/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/agency-locu/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/agency-locu/policies.pdf#page=7",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -33973,6 +37725,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "ae172c549d6778aa8d5e1c11bd8fc06ffa67050e",
+        "url": "https://yevhenkharchenko.github.io/royal-decor/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/royal-decor/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/royal-decor/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -34098,6 +37864,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "78fc043de82c0f8ec3ab3805a48721477c93c8f7",
+        "url": "https://yevhenkharchenko.github.io/forest-cleaner/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/forest-cleaner/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/forest-cleaner/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -34229,6 +38009,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5c704ffaec5886dad006201ff074df714b41a852",
+        "url": "https://yevhenkharchenko.github.io/runes-master/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/runes-master/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/runes-master/policies.pdf#page=2",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -34353,6 +38147,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "3da9f82994030e9ddc3d9b940ce08e385d98331d",
+        "url": "https://yevhenkharchenko.github.io/delicat/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/delicat/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/delicat/policies.pdf#page=2",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -34477,6 +38285,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "3909e3a6a894610aa92dec4e9bdec8c2b94a6cbc",
+        "url": "https://yevhenkharchenko.github.io/evil-rush/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/evil-rush/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/evil-rush/policies.pdf#page=2",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -34632,6 +38454,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f8b0beb558e5c33230fa04fde60f993a1867d042",
+        "url": "https://yevhenkharchenko.github.io/crystal-quest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/crystal-quest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/crystal-quest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -34763,6 +38599,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "5f596037228d710bef0756cab4baa35c2ccd3c46",
+        "url": "https://yevhenkharchenko.github.io/candy-quest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/candy-quest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/candy-quest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -34882,6 +38732,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "c02484665d2cf390d370f531c43358e7fa40f56c",
+        "url": "https://yevhenkharchenko.github.io/bounce-mania/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/bounce-mania/policies.pdf#page=1",
+          "format": "PDF"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/bounce-mania/policies.pdf#page=2",
+          "format": "PDF"
+        },
+        "privacyNavigation": "not-applicable"
       }
     },
     {
@@ -35007,6 +38871,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f259f6cf183090d2cd9faddd447e4469da527422",
+        "url": "https://yevhenkharchenko.github.io/queen-quest/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/queen-quest/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/queen-quest/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -35132,6 +39010,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "506ba3503f63d284289082e0675534097338096d",
+        "url": "https://yevhenkharchenko.github.io/groovy-galaxy/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/groovy-galaxy/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/groovy-galaxy/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -35269,6 +39161,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "6eade386db3c3b47eac4606d3bf6040ea89c3291",
+        "url": "https://yevhenkharchenko.github.io/matching-mystery-dragonland/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/matching-mystery-dragonland/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/matching-mystery-dragonland/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -35387,6 +39293,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "35d7bcd95bcd55133e3168bf14c4f29df3679ad1",
+        "url": "https://yevhenkharchenko.github.io/laquana/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/laquana/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/laquana/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -35512,6 +39432,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9e4926e959bfbe5d597f793410c9334a001ba50e",
+        "url": "https://yevhenkharchenko.github.io/sparkle-fantasy/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/sparkle-fantasy/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/sparkle-fantasy/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -35631,6 +39565,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e7a68ec61e86460ccaee8c3587ac362a261a2332",
+        "url": "https://yevhenkharchenko.github.io/everblast/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/everblast/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/everblast/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -35756,6 +39704,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "d19f3013335641f1b2e0330af07a1815e6398338",
+        "url": "https://yevhenkharchenko.github.io/epic-match/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/epic-match/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/epic-match/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -35881,6 +39843,20 @@
           "headerVisible": false,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e8037129014f29415000e99ba24e82881aa10d2c",
+        "url": "https://yevhenkharchenko.github.io/art-of-blast/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/art-of-blast/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/art-of-blast/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -36006,6 +39982,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "036afb3e8dcfd6094c652b1acb22d84d7f9c3699",
+        "url": "https://yevhenkharchenko.github.io/triple-hidden-match/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/triple-hidden-match/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/triple-hidden-match/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -36136,6 +40126,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "79b05f6612ad1b856a3bcea29ffcc88b2a36359a",
+        "url": "https://yevhenkharchenko.github.io/master-arc-force/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/master-arc-force/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/master-arc-force/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "return-only"
       }
     },
     {
@@ -36261,6 +40265,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "f8bdc1e988a111ae92f6e61b567769ba78a56c39",
+        "url": "https://yevhenkharchenko.github.io/tinkle-crush/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/tinkle-crush/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/tinkle-crush/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -36392,6 +40410,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e27a1f0c8e8e36c2af2758c236b47863edaa83ac",
+        "url": "https://yevhenkharchenko.github.io/acheckabout/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/acheckabout/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/acheckabout/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -36516,6 +40548,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "1856b23825c1919594e7e94daa409ecc0b2c338e",
+        "url": "https://yevhenkharchenko.github.io/stormmasterpath/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/stormmasterpath/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/stormmasterpath/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -36629,6 +40675,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "50f61aacec52671e36b9d5f82ae36ddc0765ee6c",
+        "url": "https://yevhenkharchenko.github.io/dibu-digital/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/dibu-digital/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/dibu-digital/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -36754,6 +40814,20 @@
           "headerVisible": true,
           "backdropStatus": "not-applicable"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "9fc65935de42e2579f939b10986c2af05a0d9fef",
+        "url": "https://yevhenkharchenko.github.io/mergecraft/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/mergecraft/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/mergecraft/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -36873,6 +40947,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "7285620d82e9eb956ad209c88a799ce46a07f4f7",
+        "url": "https://yevhenkharchenko.github.io/epic-victory-hub/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/epic-victory-hub/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/epic-victory-hub/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -36986,6 +41074,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "e395cabb2f0a34491bfa1e4d91cf4321cea5b83e",
+        "url": "https://yevhenkharchenko.github.io/epic-merge/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/epic-merge/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/epic-merge/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -37111,6 +41213,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "a5b22aa2cc73bf6fdee8d92264db510a6a692c37",
+        "url": "https://yevhenkharchenko.github.io/jewel-blaze-kingdom/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/jewel-blaze-kingdom/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/jewel-blaze-kingdom/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -37230,6 +41346,20 @@
           "headerVisible": true,
           "backdropStatus": "absent"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "56a622f70edbf1b2cfef9af02e5e2fa036e8f876",
+        "url": "https://yevhenkharchenko.github.io/STP-8293-fusionpowerway.com/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/STP-8293-fusionpowerway.com/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/STP-8293-fusionpowerway.com/terms-and-conditions.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     },
     {
@@ -37361,6 +41491,20 @@
           "headerVisible": false,
           "backdropStatus": "present"
         }
+      },
+      "legalAnalysis": {
+        "version": 1,
+        "revision": "bacf93171ea75940b1a0556bda49396ca1061fd8",
+        "url": "https://yevhenkharchenko.github.io/line-puzzle/",
+        "privacy": {
+          "url": "https://yevhenkharchenko.github.io/line-puzzle/privacy-policy.html",
+          "format": "HTML"
+        },
+        "terms": {
+          "url": "https://yevhenkharchenko.github.io/line-puzzle/terms-of-use.html",
+          "format": "HTML"
+        },
+        "privacyNavigation": "full"
       }
     }
   ]
