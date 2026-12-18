@@ -13,6 +13,8 @@ export interface Catalogue {
 }
 
 export const shotKinds = ['desktop', 'mobile', 'mobile-menu', 'thumbnail'] as const
+export const privacyShotKinds = ['desktop'] as const
+export const privacyCaptureMode = 'viewport-1440x900' as const
 export type ShotKind = typeof shotKinds[number]
 export interface Shot {
   status: 'success' | 'failed' | 'not-applicable'
@@ -53,6 +55,7 @@ export interface Project {
   lastIndexedRevision: string | null
   indexingStatus: 'unknown' | 'pending' | 'indexed' | 'failed'
   screenshots?: Partial<Record<ShotKind, Shot>>
+  privacyScreenshots?: { desktop?: Shot & { mode?: typeof privacyCaptureMode } }
 }
 
 export function currentLegalAnalysis(project: Project) {
@@ -63,6 +66,15 @@ export function currentLegalAnalysis(project: Project) {
 
 export function needsLegalAnalysis(project: Project) {
   return !currentLegalAnalysis(project) || project.legalAnalysisPending === true
+}
+
+export function currentPrivacyShot(project: Project) {
+  const analysis = currentLegalAnalysis(project)
+  const shot = project.privacyScreenshots?.desktop
+  if (!analysis || project.legalAnalysisPending || analysis.privacy?.format !== 'HTML'
+    || new URL(analysis.privacy.url).origin !== new URL(analysis.url).origin) return
+  return shot?.status === 'success' && shot.path && shot.mode === privacyCaptureMode
+    && shot.revision === analysis.revision && shot.url === analysis.privacy.url ? shot : undefined
 }
 
 export function legalFacts(project: Project) {
@@ -127,10 +139,14 @@ function validLegalAnalysis(value: unknown) {
   return nav === 'full' || nav === 'return-only' || nav === 'unknown'
 }
 
-function validScreenshots(value: unknown, name: string) {
+function validScreenshots(value: unknown, name: string, privacy = false) {
+  const kinds = privacy ? privacyShotKinds : shotKinds
   return isRecord(value) && Object.entries(value).every(([kind, shot]) => {
-    if (!shotKinds.some(k => k === kind) || !isRecord(shot)) return false
-    const expected = 'screenshots/' + name + '/' + kind + '.webp'
+    if (!kinds.some(k => k === kind) || !isRecord(shot)) return false
+    const expected = 'screenshots/' + name + (privacy ? '/privacy/' : '/') + kind + '.webp'
+    if (privacy && (!isWebUrl(shot.url) || typeof shot.revision !== 'string' || !shot.revision.trim())) return false
+    // Unmarked desktop records are legacy full-page captures and need refreshing.
+    if (privacy && shot.mode !== undefined && shot.mode !== privacyCaptureMode) return false
     return (shot.revision === null || typeof shot.revision === 'string')
       && (shot.url === null || isWebUrl(shot.url))
       && ((shot.status === 'success' && shot.path === expected)
@@ -151,6 +167,7 @@ function isProject(value: unknown): value is Project {
     && (value.analysisPending === undefined || value.analysisPending === true)
     && (value.legalFormat === undefined || legalFormats.some(format => format === value.legalFormat))
     && (value.screenshots === undefined || validScreenshots(value.screenshots, value.fullName))
+    && (value.privacyScreenshots === undefined || validScreenshots(value.privacyScreenshots, value.fullName, true))
     && (createdAt === null || (typeof createdAt === 'string'
       && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(createdAt)
       && Number.isFinite(Date.parse(createdAt))))

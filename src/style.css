@@ -267,7 +267,20 @@ article { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
 article a:last-child { margin-left: auto; }
 .shot { background: #f6f6f4; text-align: center; margin-top: 6px; }
 .shot img { width: 100%; }
-#columns:not(.desktop) img { max-width: 390px; }
+#columns:is(.mobile, .mobile-menu) img { max-width: 390px; }
+#columns.privacy .shot:not(:has(img)) {
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  padding: 18px;
+  border: 1px dashed #c9c8be;
+  border-radius: 10px;
+  color: #585851;
+}
+#views { flex-wrap: wrap; }
+@media (max-width: 480px) {
+  #views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 1320px) {
   .toolbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .toolbar .search { grid-column: span 2; }

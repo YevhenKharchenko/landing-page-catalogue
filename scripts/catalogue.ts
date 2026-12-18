@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { z } from 'zod'
 import { checkSectionRange, legalFields, structuralFields } from '../core/search-input.ts'
-import { isCatalogue, legalFacts } from '../core/catalogue.ts'
+import { currentPrivacyShot, isCatalogue, legalFacts } from '../core/catalogue.ts'
 import { filterProjects } from '../core/browse.ts'
 import { backdropStatuses, currentAnalysis, directions, mobileMenuTypes } from '../core/analysis.ts'
 import { parseProfile } from '../core/profile.ts'
@@ -97,6 +97,7 @@ async function query(action: string, args: string[]) {
   if (json) {
     const records = projects.map(p => ({
       ...p, analysis: currentAnalysis(p) ?? null, ...(p.legalAnalysis ? legalFacts(p) : {}),
+      privacyScreenshots: currentPrivacyShot(p) ? p.privacyScreenshots : undefined,
     }))
     console.log(JSON.stringify(action === 'inspect' ? records[0] : records, null, 2))
   } else if (action === 'search') {

@@ -97,6 +97,7 @@ async function main() {
     const entry = project(repo, revision)
     entry.legalFormat = legalFormat(item)
     if (old?.fullName === repo.fullName && old.screenshots) entry.screenshots = old.screenshots
+    if (old?.fullName === repo.fullName && old.privacyScreenshots) entry.privacyScreenshots = old.privacyScreenshots
     if (old?.analysis) entry.analysis = old.analysis
     if (old?.legalAnalysis) entry.legalAnalysis = old.legalAnalysis
     if (old?.legalAnalysisPending) entry.legalAnalysisPending = true
@@ -113,9 +114,12 @@ async function main() {
   const analysisFailures = await analyse(catalogue, eligible)
   const menuFailures = await menus(catalogue, eligible)
   const legalFailures = await analyseLegal(catalogue, eligible)
+  const privacyCaptureFailures = await screenshots(catalogue, eligible, false, 'privacyScreenshots')
   console.log(JSON.stringify({ ...report.summary, inspected: changed.length, skipped, failed,
-    captureFailures, analysisFailures, menuFailures, legalFailures, published: projects.size }))
-  if (partial || failed || captureFailures || analysisFailures || menuFailures || legalFailures) process.exitCode = 2
+    captureFailures, analysisFailures, menuFailures, legalFailures, privacyCaptureFailures, published: projects.size }))
+  if (partial || failed || captureFailures || analysisFailures || menuFailures || legalFailures || privacyCaptureFailures) {
+    process.exitCode = 2
+  }
 }
 
 main().catch(error => {

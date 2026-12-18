@@ -22,7 +22,9 @@ Min and Max are inclusive whole-page section counts, including the hero and excl
 
 Each populated requirement and the range contribute one chip and one count. Chips summarize selections, such as **6–9 sections** or **Features · 3-column grid**. Alternatives use “or”. Repeated requirements have separate, individually removable chips and need distinct sections. Requirement numbers appear only in the expanded panel. **Clear structure** leaves search, other filters, sorting and comparisons intact. Escape closes an open checkbox list before closing the surrounding panel or dialog.
 
-Open a thumbnail to inspect Desktop, Mobile or Mobile menu. Only the active view loads full screenshots. Full size opens the original WebP in a new tab. Close or press Escape to return to the same grid position.
+Open a thumbnail to inspect Desktop, Mobile, Mobile menu or Privacy Policy. Only the active view loads full screenshots. Full size opens the original WebP in a new tab. Close or press Escape to return to the same grid position.
+
+**Privacy Policy** shows the first 1440 × 900 desktop viewport for a current HTML capture. Use the Privacy Policy link to read the complete document. PDF policies show a placeholder and a direct link, including any page fragment. Each comparison column uses its own document format. Unavailable images keep the document link when known. Switching views never embeds a live site or PDF.
 
 Check Compare on two or three projects, even across pages or filters. The selection bar lets you remove individual projects or clear all. Comparison switches all columns together. Scroll horizontally on narrow screens. Missing captures have placeholders. Search and selection live in memory and reset on reload.
 
@@ -43,8 +45,10 @@ npm run dev
 | `npm test` | Run offline tests, including Chromium menu fixtures and catalogue browsing under a subpath |
 | `npm run screenshots -- repo-name` | Capture or retry one project, or supply several names separated by spaces |
 | `npm run screenshots -- --force repo-name` | Refresh all four views for one project |
-| `npm run screenshots` | Process all accepted projects incrementally |
-| `npm run sync` | Discover repositories and incrementally refresh screenshots, structural analysis, mobile menus and legal analysis |
+| `npm run screenshots -- --privacy repo-name` | Capture the first 1440 × 900 desktop viewport of a named HTML Privacy Policy |
+| `npm run screenshots -- --privacy --all` | Capture pending Privacy desktop views only. Append `--dry-run` for a read-only count |
+| `npm run screenshots` | Process landing screenshots incrementally for all catalogue projects |
+| `npm run sync` | Discover repositories and refresh landing screenshots, structural analysis, mobile menus, legal analysis and Privacy captures incrementally |
 | `npm run menus -- repo-name` | Remeasure menus for 1–30 named projects, including current results |
 | `npm run analyse -- repo-name another-name` | Analyse selected deployments with Chromium, skipping current records |
 | `npm run legal -- --all` | Process missing, outdated or failed legal analyses only. Substitute repository names for `--all` to limit the selection |
@@ -120,7 +124,9 @@ Use direct Node invocation for clients. For manual stdio testing from the checko
 | `get_project` | `{"name":"fieldvista"}` | Index metadata and current analysis, or null analysis if unavailable |
 | `compare_projects` | `{"names":["fieldvista","digitalharvest"]}` | CLI comparison fields for two or three distinct projects in order |
 | `match_design` | `{"profile":{"schemaVersion":1,"sections":[{"layout":"card-grid","columns":3}]},"limit":5}` | Scores, coverage, matched and unknown field paths, and differences |
-| `get_screenshots` | `{"name":"fieldvista"}` | Available desktop, mobile, mobile-menu and thumbnail links |
+| `get_screenshots` | `{"name":"fieldvista"}` | Available desktop, mobile, mobile-menu, thumbnail and Privacy Policy screenshot links |
+
+All five MCP tools include `screenshots.privacy` when the desktop Privacy capture has successful, current metadata. It resolves relative to the public directory as a local `file:` URL or a remote HTTP(S) URL under the catalogue subpath. The server reads metadata without fetching images. CLI JSON search, inspection and comparison retain the current relative capture record in `privacyScreenshots.desktop`. PDF, stale, pending, failed and missing captures are omitted. Use `privacyUrl` from search, inspection or comparison for the document itself.
 
 Each result includes repository, deployed website and screenshot URLs for each returned project. Missing websites are null. Failed and unavailable shots are omitted. Names accept `owner/name` or an unambiguous short name. Search and match default to 10 results and accept limits of 1–10. Search accepts an empty object or any combination of `query` (CLI terms), `year` (four-digit string or `Unknown`), `legalFormat`, `heroLayout`, `mobileMenuType`, `mobileMenuDirection`, `mobileMenuBackdrop`, `mobileMenuHeaderVisible`, `component`, `sort` (`newest`, `oldest`, `az`, `za`) and a zero-based `offset`. Match takes the [v1 design profile](#design-profile-schema-v1) inline with at most 50 blocks. No tool accepts a local path or data source override. The server exposes no modification tools.
 
@@ -311,11 +317,11 @@ After local setup, set `sourceAccount`, supply a read-only `GITHUB_TOKEN` or sig
 
 Every run lists all pages of public repositories. The tracked `sync-state.json` keeps successful checks outside the public site so clean CI runners can skip unchanged candidates, including rejected ones. Keep it with the generated catalogue. A missing state file rebuilds decisions from available inspection evidence. The sync checks push time, default branch, deployment URL, manual inclusion, indexed revision and status. A push can cause reinspection even when the default tree is identical. Only missing, failed or outdated views need capture. If a deployment changes independently of its URL and source revision, use `npm run screenshots -- --force repo-name`.
 
-Local and scheduled/manual Actions sync run screenshots, desktop analysis, mobile menu measurement and legal analysis in that order for eligible accepted projects. Each stage checks its own cache. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. Changes to the source revision or deployed URL invalidate all four stages. For changes at the same revision and URL, force the affected screenshots and desktop analysis, then explicitly remeasure the menu.
+Local and scheduled/manual Actions sync run landing screenshots, desktop analysis, mobile menu measurement, legal analysis and finally Privacy desktop capture for eligible accepted projects. Each stage checks its own cache, including on unchanged repositories. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. A source revision or deployment URL change invalidates legal analysis. Privacy capture then checks the current document URL and source revision. A failed legal refresh defers capture and preserves existing files. For deployment-only changes, force the affected views and desktop analysis, then explicitly remeasure the menu if needed.
 
 Explicit exclusions apply even during discovery outages. Successful rejections remove entries. Missing repositories, unavailable deployments, incomplete inspections and uncertain decisions retain existing entries for review. Use an exclusion to retire a stale entry. Existing image files remain on disk and may still be accessible by URL. New manual inclusions need an accessible Pages deployment and successful inspection. The homepage inspector currently accepts only the owner's HTTPS GitHub Pages host.
 
-The last changed batch and its reasons are in `discovery/sync-inspections.json`. Identical discovery snapshots keep their original timestamp. Exit code 2 reports partial progress. The summary counts `captureFailures`, `analysisFailures`, `menuFailures` and `legalFailures` separately. Successful work is saved, failed checks remain eligible for retry and previous images survive. Check the printed failures and retry after any rate limit resets. Exit code 1 indicates a fatal error.
+The last changed batch and its reasons are in `discovery/sync-inspections.json`. Identical discovery snapshots keep their original timestamp. Exit code 2 reports partial progress. The summary counts `captureFailures`, `analysisFailures`, `menuFailures`, `legalFailures` and `privacyCaptureFailures` separately. Successful work is saved, failed checks remain eligible for retry and previous images survive. Check the printed failures and retry after any rate limit resets. Exit code 1 indicates a fatal error.
 
 ## Repository discovery
 
@@ -387,7 +393,7 @@ For menus containing only bare fragments absent from Privacy, a matching landing
 
 ## Screenshots
 
-The browser install is required for screenshots and the browser tests. The frontend and build work without it. For a limited run, pass repository names or owner/name pairs. Omitting names selects the entire catalogue, including with `--force`. To repeat the initial five-project sample, run
+The browser install is required for screenshots and the browser tests. The frontend and build work without it. For a limited run, pass repository names or owner/name pairs. Omitting names selects the entire catalogue for landing-page screenshots, including with `--force`. Privacy capture requires explicit names or `--all`. To repeat the initial five-project landing sample, run
 
 ```sh
 npm run screenshots -- green-anchor brightobject clearharbor nexaero line-puzzle
@@ -407,6 +413,32 @@ Each attempted view has a `status`, relative `path` (or null), source tree `revi
 Menu detection scores visible controls using ARIA, labels, classes, header placement and icons. Verification requires at least two newly visible, unobscured navigation items on the same page. A missing toggle yields `not-applicable`. A nonworking toggle, timeout or loss of a previously captured menu yields `failed`. Icon-only controls, single-link menus, custom overlays and delayed content can require manual inspection. The viewport budget is 60 seconds, with a scroll guard around 30,000 pixels. WebP dimensions are limited to 16,383 pixels per side. Very tall pages can fail encoding.
 
 The command saves metadata after each project and exits nonzero on capture failures. A `failed` record can retain the last good path because each image is replaced only after successful encoding. Run the same command again to retry. A `success` record describes a completed capture, not a guarantee that every dynamic element rendered correctly.
+
+### Privacy Policy screenshots
+
+Sync now queues pending Privacy captures automatically after legal analysis. To run just the incremental backfill from PowerShell in the repository root, use the following command with Chromium installed. Run one writer at a time.
+
+```powershell
+npm.cmd run screenshots -- --privacy --all
+```
+
+Append `--dry-run` to count jobs without launching Chromium or writing files. Stage 19.4 verified 272 HTML captures, 24 skipped PDFs and zero pending captures.
+
+The CLI prints `[current/total] owner/name` before each attempt, saves after each project, and reports failed names and a nonzero exit code on capture failures. Rerun the same command after interruptions or failures. Completed views are skipped. A zero queue indicates no pending eligible captures, not visual verification. The `--all` option cannot be combined with names or `--force`.
+
+With the same Chromium installation, repeat the eight-project pilot using
+
+```sh
+npm run screenshots -- --privacy green-anchor brandriver coregamehub line-puzzle unitnode eco-byte-io digitalplainpro brightcanvas
+```
+
+The command uses current same-origin HTML Privacy URLs from `legalAnalysis`. PDFs, missing documents and stale or pending analyses are skipped, even with `--force`. Refresh missing or stale analysis with `npm run legal -- repo-name`. Redirects and empty or non-HTML pages fail capture.
+
+Each project gets one WebP at `public/screenshots/<owner>/<repo>/privacy/desktop.webp`. Chromium stays at the top of the page and Sharp encodes the 1440 × 900 viewport at quality 80. Only the opening of longer policies is visible. There is no mobile Privacy view. Landing-page screenshots keep their original settings.
+
+The optional `privacyScreenshots.desktop` record tracks status, relative path, indexed revision and Privacy URL. Successful captures include `mode: "viewport-1440x900"`. A missing mode marks a legacy full-page image for replacement. Sync and the capture CLI retry failures, missing files and changes to the revision or Privacy URL independently of landing screenshots. Use `--privacy --force repo-name` for deployment-only changes.
+
+The 272 desktop Privacy images occupy 25,637,404 bytes. All 1,456 screenshots together occupy 236,160,208 bytes.
 
 ## GitHub Pages
 

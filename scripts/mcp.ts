@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { backdropStatus, backdropStatuses, components, currentAnalysis, detected, directions, layouts, menuFacts, mobileMenuTypes, placements, sectionKinds, sections } from '../core/analysis.ts'
 import { filterProjects } from '../core/browse.ts'
 import { checkSectionRange, legalFields, requiredComponents, structuralFields } from '../core/search-input.ts'
-import { isCatalogue, legalFacts, shotKinds, type Project } from '../core/catalogue.ts'
+import { currentPrivacyShot, isCatalogue, legalFacts, shotKinds, type Project } from '../core/catalogue.ts'
 import { rankProjects } from '../core/match.ts'
 import { parseProfile } from '../core/profile.ts'
 import { resolveProject, searchMetadata, summary } from '../core/search.ts'
@@ -65,6 +65,8 @@ async function main() {
       const shot = p.screenshots?.[kind]
       if (shot?.status === 'success' && shot.path) screenshots[kind] = new URL(shot.path, base).href
     }
+    const privacy = currentPrivacyShot(p)
+    if (privacy?.path) screenshots.privacy = new URL(privacy.path, base).href
     return { mobileMenuBackdropStatus: backdropStatus(currentAnalysis(p)?.mobileMenu), fullName: p.fullName, repositoryUrl: p.repositoryUrl, deployedUrl: p.deployedUrl, screenshots }
   }
 
@@ -103,7 +105,8 @@ async function main() {
     annotations, inputSchema: z.strictObject({ name }),
   }, ({ name }) => {
     const p = resolveProject(projects, name)
-    return result({ ...p, ...links(p), ...legalFacts(p), analysis: currentAnalysis(p) ?? null })
+    return result({ ...p, ...links(p), ...legalFacts(p), analysis: currentAnalysis(p) ?? null,
+      privacyScreenshots: currentPrivacyShot(p) ? p.privacyScreenshots : undefined })
   })
 
   server.registerTool('compare_projects', {
@@ -132,7 +135,7 @@ async function main() {
   })
 
   server.registerTool('get_screenshots', {
-    description: 'List successful screenshot URLs by project name without fetching images.',
+    description: 'List landing and current Privacy Policy screenshot URLs by project name without fetching images.',
     annotations, inputSchema: z.strictObject({ name }),
   }, ({ name }) => result(links(resolveProject(projects, name))))
 

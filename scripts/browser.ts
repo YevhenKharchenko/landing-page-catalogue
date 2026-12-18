@@ -1,7 +1,7 @@
 import { backdropFlag, type BackdropStatus, type MobileMenu } from '../core/analysis.ts'
 import type { Page } from 'playwright'
 
-export async function prepare(page: Page, url: string) {
+export async function prepare(page: Page, url: string, viewportOnly = false) {
   const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 25000 })
   if (!response?.ok()) throw new Error('Navigation failed: ' + response?.status())
   await page.addStyleTag({ content: [
@@ -9,18 +9,18 @@ export async function prepare(page: Page, url: string) {
     '#cookie-banner, .cookie-banner, [id="cookie-consent"] { display: none !important; }',
   ].join('\n') })
   await page.waitForLoadState('load')
-  await page.evaluate(async () => {
+  await page.evaluate(async viewportOnly => {
     await document.fonts.ready
     for (const image of document.images) image.loading = 'eager'
     await new Promise(resolve => setTimeout(resolve, 350))
     // Trigger intersection observers and reveal animations all the way down.
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 0.5) {
+    for (let y = 0; !viewportOnly && y < document.documentElement.scrollHeight; y += innerHeight * 0.5) {
       if (y > 30000) throw new Error('Unbounded page height')
       scrollTo(0, y)
       await new Promise(resolve => setTimeout(resolve, 160))
     }
     scrollTo(0, 0)
-  })
+  }, viewportOnly)
   await settle(page)
 }
 

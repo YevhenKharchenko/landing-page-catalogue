@@ -5,10 +5,11 @@ import { once } from 'node:events'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { test, type TestContext } from 'node:test'
 import { Client } from '@modelcontextprotocol/client'
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
-import { isCatalogue, type Project } from '../core/catalogue.ts'
+import { currentPrivacyShot, isCatalogue, type Project } from '../core/catalogue.ts'
 import { filterProjects, type StructuralFilters } from '../core/browse.ts'
 import { searchMetadata } from '../core/search.ts'
 import { chromium } from 'playwright'
@@ -38,10 +39,15 @@ function fixture(i: number): Project {
     legalFormat: i ? 'HTML' : 'PDF',
     legalAnalysis: {
       version: 1, revision: i === 11 ? 'old' : 'a', url: deployedUrl,
-      privacy: i ? null : { format: 'PDF', url: deployedUrl + '/policies.pdf#page=1' },
+      privacy: i === 1 || i === 2 ? { format: 'HTML', url: deployedUrl + '/privacy.html' }
+        : i ? null : { format: 'PDF', url: deployedUrl + '/policies.pdf#page=1' },
       terms: { format: 'PDF', url: deployedUrl + '/policies.pdf#page=7' },
       privacyNavigation: i ? 'unknown' : 'not-applicable',
     },
+    privacyScreenshots: { desktop: {
+      status: 'success', mode: 'viewport-1440x900', revision: i === 2 ? 'old' : 'a',
+      url: deployedUrl + '/privacy.html', path: 'screenshots/' + fullName + '/privacy/desktop.webp',
+    } },
     screenshots: {
       desktop: { status: 'success', path: 'screenshots/' + fullName + '/desktop.webp', revision: 'a', url: deployedUrl },
       mobile: { status: 'failed', path: null, revision: 'a', url: deployedUrl },
@@ -219,6 +225,15 @@ test('stdio initializes outside the repository with exactly five read-only tools
   const result = await client.callTool({ name: 'search_projects', arguments: {} })
   assertObject(result.structuredContent)
   assert.ok(Array.isArray(result.structuredContent.projects))
+  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
+  assert.ok(isCatalogue(data))
+  const p = data.projects.find(currentPrivacyShot)
+  if (p) {
+    const shots = await client.callTool({ name: 'get_screenshots', arguments: { name: p.fullName } })
+    assertObject(shots.structuredContent)
+    assertObject(shots.structuredContent.screenshots)
+    assert.equal(shots.structuredContent.screenshots.privacy, pathToFileURL(resolve('public', currentPrivacyShot(p)!.path!)).href)
+  }
 })
 
 test('remote stdio tools reuse one validated snapshot, preserve subpaths and reject bad inputs', async t => {
@@ -256,7 +271,21 @@ test('remote stdio tools reuse one validated snapshot, preserve subpaths and rej
     schemaVersion: 1, legalFormat: 'PDF', privacyFormat: 'PDF', privacyNavigation: 'not-applicable',
   } })
   assert.ok(Array.isArray(legalRank.projects))
-  assert.deepEqual(legalRank.projects.map(p => p.matches), [['privacyFormat']])
+  assert.deepEqual(legalRank.projects.map(p => p.matches), [['privacyFormat'], [], []])
+  const privacyUrl = base + 'screenshots/fixture/site1/privacy/desktop.webp'
+  for (const tool of ['get_screenshots', 'get_project']) {
+    const current = await call(tool, { name: 'site1' })
+    assertObject(current.screenshots)
+    assert.equal(current.screenshots.privacy, privacyUrl)
+    const stale = await call(tool, { name: 'site2' })
+    assertObject(stale.screenshots)
+    assert.equal(stale.screenshots.privacy, undefined)
+    assert.equal(stale.privacyScreenshots, undefined)
+  }
+  const html = await call('search_projects', { privacyFormat: 'HTML' })
+  assert.ok(Array.isArray(html.projects))
+  assert.equal(html.projects[0].screenshots.privacy, privacyUrl)
+  assert.equal(legalRank.projects.find(p => p.fullName === 'fixture/site1').screenshots.privacy, privacyUrl)
   const drawers = await call('search_projects', { mobileMenuType: 'drawer' })
   assert.equal(drawers.total, 1)
   assert.ok(Array.isArray(drawers.projects) && drawers.projects[0].mobileMenuType === 'drawer')
@@ -289,6 +318,8 @@ test('remote stdio tools reuse one validated snapshot, preserve subpaths and rej
   assert.equal((await call('get_project', { name: 'site11' })).analysis, null)
   const comparison = await call('compare_projects', { names: ['site2', 'site1'] })
   assert.ok(Array.isArray(comparison.projects))
+  assert.equal(comparison.projects[0].screenshots.privacy, undefined)
+  assert.equal(comparison.projects[1].screenshots.privacy, privacyUrl)
   assert.deepEqual(comparison.projects.map(p => p.fullName), ['fixture/site2', 'fixture/site1'])
   const ranked = await call('match_design', { profile: { schemaVersion: 1, sourceProject: 'fixture/site0',
     sections: [{ layout: 'card-grid', columns: 3 }] } })

@@ -26,6 +26,7 @@ async function main() {
       const entry = project(repos[i], result.evidence.tree?.revision ?? old?.lastIndexedRevision ?? null)
       entry.legalFormat = legalFormat(result.evidence)
       if (old?.screenshots && old.fullName === entry.fullName) entry.screenshots = old.screenshots
+      if (old?.privacyScreenshots && old.fullName === entry.fullName) entry.privacyScreenshots = old.privacyScreenshots
       if (old?.analysis) entry.analysis = old.analysis
       if (old?.legalAnalysis) entry.legalAnalysis = old.legalAnalysis
       if (old?.legalAnalysisPending) entry.legalAnalysisPending = true

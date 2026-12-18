@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { browse, type SectionConstraint } from '../core/browse.ts'
-import { isCatalogue, type Project } from '../core/catalogue.ts'
+import { currentPrivacyShot, isCatalogue, type Project } from '../core/catalogue.ts'
 import { legalFormat, inspectHtml, inspectTree } from '../core/evidence.ts'
 
 test('format combines legal links and files and preserves unknowns', () => {
@@ -43,6 +43,62 @@ async function openCatalogue(t: TestContext) {
   page.setDefaultTimeout(6000)
   return { page, url: server.resolvedUrls!.local[0] }
 }
+
+test('Privacy preview loads on demand and compares HTML, PDF and stale captures on narrow screens', async t => {
+  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
+  assert.ok(isCatalogue(data))
+  const [html, stale] = data.projects.filter(currentPrivacyShot)
+  const pdf = data.projects.find(p => p.legalAnalysis?.privacy?.format === 'PDF')
+  if (!stale || !pdf) return t.skip('Requires two HTML captures and a PDF')
+  stale.privacyScreenshots!.desktop!.revision = 'old'
+  const { page, url } = await openCatalogue(t)
+  const requests: string[] = []
+  page.on('request', r => { if (r.url().includes('/privacy/desktop.webp')) requests.push(r.url()) })
+  await page.route('**/data/catalogue.json', route => route.fulfill({ json: { schemaVersion: 1, projects: [html, pdf, stale] } }))
+  await page.goto(url)
+  const card = (p: Project) => page.locator('li').filter({ hasText: p.fullName.split('/')[1] }).first()
+  const policy = page.getByRole('button', { name: 'Privacy Policy', exact: true })
+  await card(html).locator('.preview').click()
+  await page.click('#views [value=mobile]')
+  assert.deepEqual(requests, [])
+  await policy.click()
+  const img = page.locator('#columns img')
+  await img.evaluate((image: HTMLImageElement) => image.decode())
+  assert.deepEqual(requests, [new URL(currentPrivacyShot(html)!.path!, url).href])
+  assert.ok((await img.boundingBox())!.width > 390)
+  assert.equal(await page.getByText('Full size ↗').evaluate((a: HTMLAnchorElement) => a.href), requests[0])
+  assert.equal(await page.getByText('Privacy Policy (HTML) ↗').getAttribute('href'), html.legalAnalysis!.privacy!.url)
+  await page.click('#views [value=desktop]')
+  assert.equal(await page.locator('#columns a[href*="/privacy/"]').count(), 0)
+  await page.keyboard.press('Escape')
+  for (const p of [html, pdf, stale]) await card(p).locator('input').check()
+  await page.click('#compare')
+  await policy.click()
+  const articles = page.locator('#columns article')
+  assert.equal(await img.count(), 1)
+  assert.match(await articles.nth(1).innerText(), /PDF document/)
+  assert.match(await articles.nth(2).innerText(), /Privacy screenshot unavailable/)
+  for (const [i, p] of [html, pdf, stale].entries()) {
+    assert.equal(await articles.nth(i).locator('a', { hasText: 'Privacy Policy' }).getAttribute('href'), p.legalAnalysis!.privacy!.url)
+  }
+  for (const width of [1024, 375, 320]) {
+    await page.setViewportSize({ width, height: 680 })
+    assert.ok(await page.locator('#preview-dialog').evaluate(d => d.scrollWidth <= d.clientWidth))
+    if (width < 400) assert.ok(await page.locator('#columns').evaluate(d => d.scrollWidth > d.clientWidth))
+    await page.click('#views [value=mobile-menu]')
+    assert.equal(await img.count(), 3)
+    await policy.click()
+    assert.equal(await img.count(), 1)
+  }
+  assert.ok(requests.every(path => path === requests[0]))
+  await page.route('**/privacy/desktop.webp', route => route.abort())
+  await page.reload()
+  await card(html).locator('.preview').click()
+  await policy.click()
+  await articles.first().getByText('Screenshot unavailable', { exact: true }).waitFor()
+  assert.equal(await articles.first().locator('a', { hasText: 'Privacy Policy' }).count(), 1)
+  assert.equal(await page.locator('#columns a', { hasText: 'Full size' }).count(), 0)
+})
 
 test('structural requirements use distinct rows, survive resizing and clear independently', async t => {
   const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))

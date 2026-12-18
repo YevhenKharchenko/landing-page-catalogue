@@ -4,8 +4,9 @@ import { execFileSync } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
+import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
-import { isCatalogue, type Project, type Shot } from '../core/catalogue.ts'
+import { currentPrivacyShot, isCatalogue, type Project, type Shot } from '../core/catalogue.ts'
 import { openMenu } from '../scripts/browser.ts'
 import { pending } from '../scripts/capture.ts'
 
@@ -18,6 +19,85 @@ const shot: Shot = {
   url: project.deployedUrl, revision: 'rev', status: 'success',
   path: 'screenshots/fixture/site/mobile.webp',
 }
+
+const policy: Project = {
+  ...project, screenshots: { mobile: shot },
+  legalAnalysis: { version: 1, url: project.deployedUrl!, revision: 'rev', privacyNavigation: 'full',
+    privacy: { url: project.deployedUrl + 'privacy.html', format: 'HTML' }, terms: null },
+}
+
+test('Privacy output hides failed, outdated, unmarked and pending captures', () => {
+  const desktop = { ...shot, mode: 'viewport-1440x900' as const, url: policy.legalAnalysis!.privacy!.url,
+    path: 'screenshots/fixture/site/privacy/desktop.webp' }
+  const current = { ...policy, privacyScreenshots: { desktop } }
+  assert.equal(currentPrivacyShot(current), desktop)
+  assert.equal(currentPrivacyShot(policy), undefined)
+  assert.equal(currentPrivacyShot({ ...current, legalAnalysisPending: true }), undefined)
+  assert.equal(currentPrivacyShot({ ...current, deployedUrl: null }), undefined)
+  for (const change of [{ status: 'failed' as const }, { mode: undefined }, { revision: 'old' }, { url: policy.deployedUrl }]) {
+    assert.equal(currentPrivacyShot({ ...current, privacyScreenshots: { desktop: { ...desktop, ...change } } }), undefined)
+  }
+})
+
+test('Privacy capture only selects current HTML and isolates paths from landing shots', () => {
+  const jobs = (p: Project) => pending(p, true, 'privacyScreenshots')
+  assert.deepEqual(jobs(policy), ['desktop'])
+  assert.deepEqual(jobs(project), [])
+  assert.deepEqual(jobs({ ...policy, lastIndexedRevision: 'new' }), [])
+  assert.deepEqual(jobs({ ...policy, deployedUrl: 'https://fixture.github.io/other/' }), [])
+  assert.deepEqual(jobs({ ...policy, legalAnalysis: { ...policy.legalAnalysis!,
+    privacy: { url: project.deployedUrl + 'policies.pdf#page=1', format: 'PDF' }, privacyNavigation: 'not-applicable' } }), [])
+  const valid = (privacyScreenshots: unknown) => isCatalogue({ schemaVersion: 1, projects: [{ ...policy, privacyScreenshots }] })
+  assert.ok(!valid({ mobile: { ...shot, path: 'screenshots/fixture/site/privacy/mobile.webp' } }))
+  assert.ok(!valid({ desktop: { ...shot, path: 'screenshots/fixture/site/privacy/desktop.webp', mode: 'mobile' } }))
+  assert.ok(!valid({ thumbnail: { ...shot, path: 'screenshots/fixture/site/privacy/thumbnail.webp' } }))
+  assert.ok(!valid({ desktop: { ...shot, status: 'not-applicable', path: null } }))
+})
+
+test('Privacy captures the first desktop viewport, replaces legacy captures and retries failures', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'privacy-pilot-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  await mkdir(join(dir, 'public/data'), { recursive: true })
+  const file = join(dir, 'public/data/catalogue.json')
+  const save = (entry: Project) => writeFile(file, JSON.stringify({ schemaVersion: 1, projects: [entry] }))
+  const read = async () => JSON.parse(await readFile(file, 'utf8')).projects[0]
+  const run = (...args: string[]) => execFileSync(process.execPath, [
+    '--import', pathToFileURL(resolve('tests/fixtures/sync.ts')).href, resolve('scripts/screenshots.ts'), '--privacy', ...args,
+  ], { cwd: dir, encoding: 'utf8', stdio: 'pipe', env: { ...process.env, FAIL_CAPTURE: args.includes('--force') ? 'yes' : '' } })
+  await save(policy)
+  assert.throws(() => run(), /Specify project names/)
+  assert.throws(() => run('--all', 'site'), /Use --all only/)
+  assert.throws(() => run('--all', '--force'), /Use --all only/)
+  const plan = run('--all', '--dry-run')
+  assert.match(plan, /Privacy desktop viewports requiring capture: 1/)
+  assert.doesNotMatch(plan, /browser launch/)
+  assert.deepEqual(await read(), policy)
+  const output = run('--all')
+  assert.match(output, /\[1\/1\] fixture\/site/)
+  assert.match(output, /privacyScreenshots completed 1 failed 0/)
+  assert.match(output, /desktop 1440x900/)
+  assert.doesNotMatch(output, /mobile/)
+  const entry = await read()
+  assert.deepEqual(entry.screenshots, policy.screenshots)
+  assert.deepEqual(Object.keys(entry.privacyScreenshots), ['desktop'])
+  assert.equal(entry.privacyScreenshots.desktop.mode, 'viewport-1440x900')
+  assert.equal(entry.privacyScreenshots.desktop.url, policy.legalAnalysis!.privacy!.url)
+  assert.doesNotMatch(run('site'), /browser launch/)
+  const desktop = join(dir, 'public', entry.privacyScreenshots.desktop.path)
+  const previous = await readFile(desktop)
+  assert.throws(() => run('--force', 'site'), /503[\s\S]*Failed projects: fixture\/site/)
+  assert.equal((await read()).privacyScreenshots.desktop.status, 'failed')
+  assert.deepEqual(await readFile(desktop), previous)
+  assert.match(run('site'), /desktop 1440x900/)
+  assert.deepEqual(await read(), entry)
+  await rm(desktop)
+  assert.match(run('site'), /desktop 1440x900/)
+  for (const change of [{ mode: undefined }, { url: project.deployedUrl }, { revision: 'old' }]) {
+    await save({ ...entry, privacyScreenshots: { desktop: { ...entry.privacyScreenshots.desktop, ...change } } })
+    assert.match(run('site'), /desktop 1440x900/)
+    assert.deepEqual(await read(), entry)
+  }
+})
 
 test('screenshot paths are scoped to the project and view, with optional failed fallback', () => {
   const valid = (mobile: Shot) => isCatalogue({ schemaVersion: 1, projects: [{ ...project, screenshots: { mobile } }] })

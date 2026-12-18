@@ -1,11 +1,11 @@
-import type { Project } from '../core/catalogue.ts'
+import { currentLegalAnalysis, currentPrivacyShot, type Project } from '../core/catalogue.ts'
 import { formatOf } from '../core/browse.ts'
 import { currentAnalysis, describe } from '../core/analysis.ts'
 
 const dialog = document.querySelector<HTMLDialogElement>('#preview-dialog')!
 const columns = document.querySelector('#columns')!
 const views = document.querySelector('#views')!
-const labels = { desktop: 'Desktop', mobile: 'Mobile', 'mobile-menu': 'Mobile menu' }
+const labels = { desktop: 'Desktop', mobile: 'Mobile', 'mobile-menu': 'Mobile menu', privacy: 'Privacy Policy' }
 type View = keyof typeof labels
 
 export function link(text: string, href: string) {
@@ -40,10 +40,16 @@ function column(project: Project, view: View) {
   const analysis = currentAnalysis(project)
   if (analysis) details.append(document.createElement('br'), describe(analysis).replace('accordion', 'Accordion'))
   const links = projectLinks(project)
-  const shot = project.screenshots?.[view]
+  const policy = view === 'privacy' ? currentLegalAnalysis(project)?.privacy : null
+  if (policy) links.append(link('Privacy Policy (' + policy.format + ') ↗', policy.url))
+  const shot = view === 'privacy' ? currentPrivacyShot(project) : project.screenshots?.[view]
   const frame = document.createElement('div')
   frame.className = 'shot'
   frame.textContent = shot?.status === 'not-applicable' ? 'Not applicable' : 'Screenshot unavailable'
+  if (view === 'privacy') {
+    frame.textContent = !policy ? 'Privacy Policy unavailable'
+      : policy.format === 'PDF' ? 'PDF document · No screenshot' : 'Privacy screenshot unavailable'
+  }
   if (shot?.path) {
     const url = import.meta.env.BASE_URL + shot.path
     const full = link('Full size ↗', url)
@@ -56,7 +62,7 @@ function column(project: Project, view: View) {
     }
     image.src = url
     frame.replaceChildren(image)
-    if (shot.status === 'failed' || shot.revision !== project.lastIndexedRevision || shot.url !== project.deployedUrl) {
+    if (view !== 'privacy' && (shot.status === 'failed' || shot.revision !== project.lastIndexedRevision || shot.url !== project.deployedUrl)) {
       details.append(' / Previous capture')
     }
   }
@@ -82,7 +88,7 @@ export function openPreview(projects: Project[]) {
     button.onclick = () => display(kind)
     return button
   }))
-  display(kinds.find(kind => projects.some(p => p.screenshots?.[kind]?.path)) ?? 'desktop')
+  display(kinds.find(kind => kind !== 'privacy' && projects.some(p => p.screenshots?.[kind]?.path)) ?? 'desktop')
   columns.scrollLeft = 0
   dialog.showModal()
 }

@@ -49,7 +49,32 @@
 
 18.4. **Legal filters and matching.** Added Privacy format and navigation to shared filtering, the responsive Legal pages group, CLI and MCP. Search, inspection and comparison expose current document links. Matching scores distinct legal preferences at weight 2, preferring Privacy evidence for repeated formats. No new screenshots or data changes.
 
+19.1. **Privacy Policy screenshot pilot.** Added named-only `screenshots -- --privacy` with independent `privacyScreenshots` records and paths. Reused landing-page preparation, full-page viewports and WebP quality 80. Sync and classification retain the records. No automatic capture, backfill or preview changes.
+
+19.2. **Desktop Privacy viewport pilot.** Replaced the eight full-page desktop images and removed mobile Privacy support, files and records. The named CLI captures only the first 1440 × 900 viewport at WebP quality 80 and skips scrolling the document. The `viewport-1440x900` mode invalidates legacy captures independently of revision, URL, file and retry checks. No backfill, automatic capture or preview changes.
+
+19.3. **Incremental Privacy capture integration.** Sync now runs the desktop capture queue after legal analysis, defers pending legal refreshes and counts Privacy failures separately. The CLI supports incremental selection with `--privacy --all`, a read-only `--dry-run`, numbered progress and failed project names. Preview interfaces are unchanged.
+
+19.4. **Privacy backfill verified.** All 272 HTML policies have successful desktop captures (182 full headers and 90 return-only). All 24 PDFs had no capture record or file. The dry run found zero pending captures. No retries were needed.
+
+19.5. **Privacy previews and screenshot metadata.** Added an on-demand Privacy Policy view to project preview and comparison. Each column shows the current desktop image or a placeholder and retains the document link when known. All five MCP tools expose current captures as `screenshots.privacy`. CLI JSON omits stale Privacy captures.
+
 ## Verification and limitations
+
+- Stage 19.5 passed 74 tests, type checking and the production subpath build. Chromium verified switching, lazy loading, failed image handling and mixed HTML/PDF comparison. Checked widths from 320 to 1440 px with green-anchor, honey-adventure and digitalplainpro. Verified MCP local file URLs and remote subpaths with an HTTP fixture. MCP relies on metadata and does not fetch images.
+- Catalogue and all 1,456 screenshot contents and timestamps remained unchanged.
+
+- Stage 19.4 decoded all 272 WebPs at 1440 × 900, checked for blank images and matched each path, mode, revision and Privacy URL. Privacy images total 25,637,404 bytes. All 1,456 screenshots total 236,160,208 bytes. The 1,184 landing images and eight pilot captures matched the pre-backfill content and timestamp hashes.
+- Visually reviewed six images per navigation group across the file-size range, including text, arrow and close controls. No obvious capture failures appeared. Stoneway has low text contrast. Visual review was sampled and covers the opening viewport only.
+
+- Stage 19.3 passed 72 tests, type checking and the production subpath build. Offline fixtures covered same-run legal analysis and capture, PDF skips, deferred refresh, retained files on failure, independent retries, missing files and a no-op repeat.
+- The Stage 19.3 dry run queued 264 HTML projects and preserved the catalogue and all 1,192 existing images. Backfill verification followed in Stage 19.4.
+
+- Stage 19.2 passed 71 tests, type checking and the production subpath build. All eight WebPs decoded at 1440 × 900 and showed the expected header or return control on visual review. Brandriver retains low-contrast text. Content below the viewport is intentionally excluded. Honey-adventure's PDF was skipped.
+- Repeats queued zero and preserved the catalogue and all 1,192 images. The 1,184 landing captures retained their original hashes and timestamps. Only the eight pilot records gained Privacy metadata relative to Stage 18. The new images total 759,664 bytes, down 92% from Stage 19.1. The sample mean of 94,958 bytes projects to 25.83 MB for 272 HTML projects.
+
+- Stage 19.1 passed 71 tests, type checking and the production subpath build. Captured 16 views across full headers (green-anchor, brandriver, coregamehub, line-puzzle), text links (unitnode, eco-byte-io) and icons (digitalplainpro, brightcanvas). Skipped honey-adventure's PDF. Every image decoded and matched rendered width and height through the footer. Reviewed headers, center samples and footers. Brandriver has low-contrast text. Mobile used Chromium emulation.
+- Only eight records gained capture metadata. All 1,184 existing WebPs retained contents and timestamps. A current repeat queued zero and preserved the catalogue and all 1,200 WebPs. The pilot used 9,484,160 bytes. Projecting the mean to 272 pairs gives 322 MB, or 112 MB using the median. Two long pages account for 79% of bytes. Digitalplainpro mobile reached 15,872 of WebP's 16,383 pixels.
 
 - Stage 18.4 passed 69 tests, type checking and the production subpath build. All pages of web, CLI, MCP and core results agreed by full name and order for full (182), return-only (90), not-applicable (24), Privacy PDF with aggregate Mixed (1) or PDF (23), HTML return-only with fullscreen menu (38) and PDF with full header (0).
 - Verified responsive controls at 1440, 1024, 701, 375 and 320px, including mobile chip removal and reset. Catalogue and 1,184 screenshot contents and modification times were unchanged. No new live legal inspection was performed.
@@ -136,6 +161,8 @@
 - Review found no evidence for adding two more projects to reach the expected 298. The catalogue remains at 296.
 
 ## Proposed next stage
+
+Check Privacy preview controls on physical touch devices and in additional browsers.
 
 Review legal search preferences with additional design profiles.
 

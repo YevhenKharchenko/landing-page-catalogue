@@ -36,6 +36,7 @@ test('sync skips unchanged sources, retries failures and honors exclusions durin
 
   assert.match(run('one'), /Projects requiring screenshots: 1/)
   assert.equal((await read())[0].legalFormat, 'PDF')
+  assert.equal((await read())[0].privacyScreenshots, undefined)
   assert.equal((await read())[0].analysis.sectionCount, 2)
   const first = (await read())[0].analysis
   assert.equal(first.mobileMenuVersion, mobileMenuVersion)
@@ -130,6 +131,55 @@ test('legal sync backfills on a clean runner and retries failures without refres
   const before = await times()
   assert.doesNotMatch(run('one'), /request \/sample|browser launch/)
   assert.deepEqual(await times(), before)
+})
+
+test('sync captures Privacy after legal analysis and retries independently on an unchanged source', async t => {
+  const { dir, run, read, data, times } = await fixture(t)
+  const html = { HTML_PRIVACY: 'yes' }
+  const initial = run('one', html)
+  assert.match(initial, /Projects requiring legal analysis: 1[\s\S]*Privacy desktop viewports requiring capture: 1/)
+  const [project] = await read()
+  const shot = project.privacyScreenshots.desktop
+  assert.equal(shot.url, project.legalAnalysis.privacy.url)
+  assert.equal(shot.status, 'success')
+  const path = join(dir, 'public', shot.path)
+  const image = await readFile(path)
+  const saved = await times()
+  const modified = (await stat(path)).mtimeMs
+  const repeat = run('one', html)
+  assert.match(repeat, /Privacy desktop viewports requiring capture: 0/)
+  assert.doesNotMatch(repeat, /browser launch/)
+  assert.deepEqual(await times(), saved)
+  assert.equal((await stat(path)).mtimeMs, modified)
+
+  // A failed reinspection retains the old legal evidence but must not capture from it.
+  project.legalAnalysisPending = true
+  project.privacyScreenshots.desktop.url = 'https://fixture.github.io/sample/old.html'
+  await writeFile(data, JSON.stringify({ schemaVersion: 1, projects: [project] }))
+  const deferred = run('one', { ...html, FAIL_LEGAL: 'yes' }, 2)
+  assert.match(deferred, /Privacy desktop viewports requiring capture: 0/)
+  assert.doesNotMatch(deferred, /browser launch/)
+  assert.deepEqual((await read())[0], project)
+
+  const failure = run('one', { ...html, FAIL_PRIVACY_CAPTURE: 'yes' }, 2)
+  assert.match(failure, /"legalFailures":0,"privacyCaptureFailures":1/)
+  const [failed] = await read()
+  assert.equal(failed.privacyScreenshots.desktop.status, 'failed')
+  assert.equal(failed.privacyScreenshots.desktop.path, shot.path)
+  assert.deepEqual(await readFile(path), image)
+  assert.equal((await stat(path)).mtimeMs, modified)
+  const retry = run('one', html)
+  assert.match(retry, /Projects requiring legal analysis: 0[\s\S]*Privacy desktop viewports requiring capture: 1/)
+  assert.match(retry, /"privacyCaptureFailures":0/)
+  assert.equal((await read())[0].privacyScreenshots.desktop.status, 'success')
+
+  await rm(path)
+  assert.match(run('one', html), /Privacy desktop viewports requiring capture: 1/)
+  const [restored] = await read()
+  assert.equal(restored.privacyScreenshots.desktop.url, project.legalAnalysis.privacy.url)
+  assert.deepEqual(restored.screenshots, project.screenshots)
+  assert.equal((await times())[2], saved[2])
+  assert.ok((await stat(path)).size)
 })
 
 test('missing analysis backfills and desktop upgrades retain same-source evidence on clean runners', async t => {

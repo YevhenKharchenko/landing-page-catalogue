@@ -7,11 +7,14 @@ const page = `<meta name="viewport" content="width=device-width">
     <a href="#one">One</a> <a href="#two">Two</a>
   </nav>
   <section>Sample</section><section>Project</section><footer>
-    <a href="policies.pdf#page=1">Privacy Policy</a><a href="policies.pdf#page=3">Terms</a></footer>`
+    ${process.env.HTML_PRIVACY
+      ? '<a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a>'
+      : '<a href="policies.pdf#page=1">Privacy Policy</a><a href="policies.pdf#page=3">Terms</a>'}</footer>`
+const privacy = '<header><a href="./">Back</a></header><h1>Privacy Policy</h1><main style="height:35000px">Long document</main>'
 globalThis.fetch = async input => {
   const url = new URL(String(input))
   console.log('request', url.pathname)
-  if (url.hostname === 'fixture.github.io') return new Response(page, {
+  if (url.hostname === 'fixture.github.io') return new Response(url.pathname.endsWith('/privacy.html') ? privacy : page, {
     status: process.env.FAIL_LEGAL ? 503 : 200, headers: { 'Content-Type': 'text/html' },
   })
   if (url.pathname === '/users/fixture/repos') {
@@ -38,10 +41,12 @@ chromium.launch = async options => {
   const newPage = browser.newPage.bind(browser)
   browser.newPage = async options => {
     const tab = await newPage(options)
-    await tab.route('**/*', route => route.fulfill({
-      status: process.env.FAIL_CAPTURE || (options?.isMobile && process.env.FAIL_MOBILE) ? 503 : 200,
-      contentType: 'text/html', body: page,
-    }))
+    await tab.route('**/*', route => {
+      const policy = route.request().url().endsWith('/privacy.html')
+      const fail = process.env.FAIL_CAPTURE || (options?.isMobile && process.env.FAIL_MOBILE)
+        || (policy && process.env.FAIL_PRIVACY_CAPTURE)
+      return route.fulfill({ status: fail ? 503 : 200, contentType: 'text/html', body: policy ? privacy : page })
+    })
     return tab
   }
   return browser
