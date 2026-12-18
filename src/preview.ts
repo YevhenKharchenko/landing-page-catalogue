@@ -1,5 +1,6 @@
 import { currentLegalAnalysis, currentPrivacyShot, type Project } from '../core/catalogue.ts'
 import { formatOf } from '../core/browse.ts'
+import { currentFooterAnalysis, describeFooter } from '../core/footer.ts'
 import { currentAnalysis, describe } from '../core/analysis.ts'
 
 const dialog = document.querySelector<HTMLDialogElement>('#preview-dialog')!
@@ -66,7 +67,22 @@ function column(project: Project, view: View) {
       details.append(' / Previous capture')
     }
   }
-  article.append(heading, details, links, frame)
+  const metadata = document.createElement('div')
+  metadata.append(details)
+  const footer = currentFooterAnalysis(project)
+  if (footer && view !== 'privacy') {
+    const disclosure = document.createElement('details')
+    const title = document.createElement('summary')
+    title.textContent = 'Footer details'
+    disclosure.append(title)
+    for (const width of ['desktop', 'mobile'] as const) {
+      const line = document.createElement('p')
+      line.textContent = labels[width] + ' · ' + describeFooter(footer[width])
+      disclosure.append(line)
+    }
+    metadata.append(disclosure)
+  }
+  article.append(heading, metadata, links, frame)
   return article
 }
 

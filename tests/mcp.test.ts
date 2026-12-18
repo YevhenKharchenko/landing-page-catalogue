@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { once } from 'node:events'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
@@ -70,7 +71,7 @@ function cli(...args: string[]) {
     { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
 }
 
-test('header and legal filters agree by full name across all web, CLI and MCP pages', async t => {
+test('header, footer and legal filters agree by full name across all web, CLI and MCP pages', async t => {
   const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
   assert.ok(isCatalogue(data))
   const client = await connect(t)
@@ -90,6 +91,13 @@ test('header and legal filters agree by full name across all web, CLI and MCP pa
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   await page.goto(server.resolvedUrls!.local[0])
   for (const filters of [
+    { desktopFooter: { composition: 'multi-column' } },
+    { mobileFooter: { legalLayout: 'wrapped' } },
+    { desktopFooter: { legalLinkCount: 4, hasCTA: false }, mobileFooter: { logoPosition: 'center' } },
+    { desktopFooter: { hasStoreBadge: true, hasSocialLinks: false }, mobileFooter: { copyrightPlacement: 'bottom' },
+      mobileHeader: { navigation: 'collapsed' }, privacyFormat: 'HTML' },
+    { desktopFooter: { hasSocialLinks: true } },
+    { mobileFooter: { hasContact: true, legalAlignment: 'center', copyrightAlignment: 'center' } },
     { desktopHeader: { composition: 'stacked' } },
     { mobileHeader: { floating: true } },
     { mobileHeader: { backdropBlur: true }, mobileMenuType: 'fullscreen' },
@@ -122,14 +130,15 @@ test('header and legal filters agree by full name across all web, CLI and MCP pa
       found.push(...result.projects.map(p => p.fullName))
     } while (found.length < expected.length)
     assert.deepEqual(found, expected)
-    await page.click('#header-toggle')
-    await page.locator('#header-options select').evaluateAll(nodes => {
+    await page.locator('#header-options select, #footer-options select').evaluateAll(nodes => {
       for (const el of nodes as HTMLSelectElement[]) el.value = ''
     })
     for (const [name, row] of Object.entries(filters)) {
       if (typeof row !== 'object') continue
+      const area = name.endsWith('Footer') ? 'footer' : 'header'
+      if (await page.locator('#' + area + '-options').isHidden()) await page.click('#' + area + '-toggle')
       for (const [key, value] of Object.entries(row)) {
-        await page.selectOption('#' + name.replace('Header', '-header-') + key, String(value))
+        await page.selectOption('#' + name.replace(/Header|Footer/, '-' + area + '-') + key, String(value))
       }
     }
     await page.click('#menu-toggle')
@@ -171,13 +180,26 @@ test('header and legal filters agree by full name across all web, CLI and MCP pa
   await page.click('#show-results')
   await page.getByRole('button', { name: /Remove Mobile background changes/ }).click()
   assert.equal(await page.innerText('#filters'), 'Filters (1)')
+  await page.click('#filters')
+  await page.click('#footer-toggle')
+  assert.equal(await page.locator('#footer-options select').count(), 26)
+  assert.equal(await page.locator('#mobile-footer-composition option[value="single-row"], #desktop-footer-legalLayout option[value="wrapped"], #mobile-footer-logoPosition option[value="right"]').count(), 0)
+  await page.selectOption('#desktop-footer-legalLinkCount', '3')
+  await page.selectOption('#mobile-footer-hasCTA', 'false')
+  await page.click('#show-results')
+  await page.getByRole('button', { name: /Remove Mobile footer cta/ }).click()
+  assert.equal(await page.inputValue('#mobile-footer-hasCTA'), '')
   for (const width of [320, 700, 701, 1024, 1440]) {
     await page.setViewportSize({ width, height: 680 })
     assert.equal(await page.inputValue('#desktop-header-composition'), 'stacked')
+    assert.equal(await page.inputValue('#desktop-footer-legalLinkCount'), '3')
     if (width > 700) {
       await page.click('#header-toggle')
       const panel = await page.locator('#header-options').boundingBox()
       assert.ok(panel && panel.x >= 0 && panel.x + panel.width <= width)
+      await page.click('#footer-toggle')
+      const footer = await page.locator('#footer-options').boundingBox()
+      assert.ok(footer && footer.x >= 0 && footer.x + footer.width <= width)
       await page.click('h1')
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -185,6 +207,40 @@ test('header and legal filters agree by full name across all web, CLI and MCP pa
   await page.click('#clear-filters')
   await page.waitForSelector('#chips button', { state: 'detached' })
   assert.equal(await page.inputValue('#desktop-header-composition'), '')
+  assert.equal(await page.inputValue('#desktop-footer-legalLinkCount'), '')
+  await page.locator('li input').nth(0).check()
+  await page.locator('li input').nth(1).check()
+  await page.click('#compare')
+  assert.equal(await page.locator('#columns summary').count(), 2)
+  await page.locator('#columns summary').first().click()
+  assert.match(await page.innerText('#columns'), /Legal link count/)
+})
+
+test('footer profiles give identical scores and ranking across core, CLI and MCP', async t => {
+  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
+  assert.ok(isCatalogue(data))
+  const client = await connect(t)
+  const dir = await mkdtemp(resolve(tmpdir(), 'footer-profile-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const file = resolve(dir, 'profile.json')
+  for (const profile of [
+    { schemaVersion: 1, desktopFooter: { hasContact: true, navigation: 'vertical' },
+      mobileFooter: { legalLayout: 'vertical', legalLinkCount: 3, hasStoreBadge: false } },
+    { schemaVersion: 1, desktopHeader: { cta: false }, heroLayout: 'split', desktopFooter: { hasCTA: true, hasStoreBadge: true },
+      mobileFooter: { hasCTA: true, copyrightPlacement: 'bottom', copyrightAlignment: 'center' } },
+  ]) {
+    const expected = rankProjects(data.projects, parseProfile(profile))
+    await writeFile(file, JSON.stringify(profile))
+    const cli = spawnSync(process.execPath, ['scripts/catalogue.ts', 'match', file, '--json'], { encoding: 'utf8' })
+    assert.equal(cli.status, 0, cli.stderr)
+    assert.deepEqual(JSON.parse(cli.stdout), expected)
+    const response = await client.callTool({ name: 'match_design', arguments: { profile } })
+    assertObject(response.structuredContent)
+    const rows = response.structuredContent.projects
+    assert.ok(Array.isArray(rows))
+    assert.deepEqual(rows.map(p => [p.fullName, p.score, p.coverage]),
+      expected.map(p => [p.fullName, p.score, p.coverage]))
+  }
 })
 
 test('shared filters, CLI and all MCP pages return the same projects', async t => {

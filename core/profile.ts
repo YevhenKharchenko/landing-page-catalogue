@@ -1,7 +1,8 @@
 import { backdropStatuses, type BackdropStatus, components, directions, layouts, mobileMenuTypes, placements, sectionKinds, sections, type SectionLayout } from './analysis.ts'
 import { legalFormats, privacyFormats, privacyNavigations } from './catalogue.ts'
 import { headerEvidence, type HeaderFilters } from './header.ts'
-import { headerCriteria } from './search-input.ts'
+import { headerCriteria, footerFields } from './search-input.ts'
+import { footerEvidence, type FooterFilters } from './footer.ts'
 
 export interface DesignSection {
   purpose?: typeof sections[number] | null
@@ -10,7 +11,7 @@ export interface DesignSection {
   imagePlacement?: SectionLayout['imagePlacement']
 }
 
-export interface DesignProfile extends HeaderFilters {
+export interface DesignProfile extends HeaderFilters, FooterFilters {
   schemaVersion: 1
   sourceProject?: string
   mobileMenuType?: typeof mobileMenuTypes[number] | null
@@ -41,8 +42,11 @@ function fields(value: unknown, keys: string[], path: string) {
 export function parseProfile(value: unknown): DesignProfile {
   fields(value, ['schemaVersion', 'sourceProject', 'heroLayout', 'mobileMenuType',
     'mobileMenuDirection', 'mobileMenuBackdrop', 'mobileMenuHeaderVisible', 'sections', 'components', 'legalFormat',
-    'privacyFormat', 'privacyNavigation', 'desktopHeader', 'mobileHeader'], 'profile')
+    'privacyFormat', 'privacyNavigation', 'desktopHeader', 'mobileHeader', 'desktopFooter', 'mobileFooter'], 'profile')
   const p = value as DesignProfile
+  for (const field of ['desktopFooter', 'mobileFooter'] as const) {
+    check(footerFields[field].safeParse(p[field]).success, field)
+  }
   for (const field of ['desktopHeader', 'mobileHeader'] as const) {
     check(p[field] === undefined || headerCriteria.safeParse(p[field]).success, field)
   }
@@ -73,6 +77,7 @@ export function parseProfile(value: unknown): DesignProfile {
     || known(p.mobileMenuType) || known(p.heroLayout) || known(p.legalFormat) || p.components?.length
     || known(p.privacyFormat) || known(p.privacyNavigation)
     || headerEvidence(p).some(h => known(h.expected))
+    || footerEvidence(p).length > 0
     || p.sections?.some(row => Object.values(row).some(known)), 'provide at least one known characteristic')
   return p
 }

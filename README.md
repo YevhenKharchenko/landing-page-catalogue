@@ -262,6 +262,7 @@ Use a JSON object with the following exact keys and case-sensitive values. Only 
 | `mobileMenuBackdrop` | `present`, `absent`, `not-applicable` or `unknown`. Booleans remain aliases for present and absent. |
 | `mobileMenuHeaderVisible` | Boolean for the original header remaining visible |
 | `desktopHeader`, `mobileHeader` | Optional [header criteria](#header-filters-and-design-preferences) for each viewport |
+| `desktopFooter`, `mobileFooter` | Optional [footer criteria](#footer-filters-and-design-preferences) for each viewport |
 | `heroLayout` | `centered`, `split`, `full-width`, `other`, `unknown` |
 | `sections` | Array of objects in desktop reading order, including repeated blocks |
 | `sections[].purpose` | `hero`, `about`, `features`, `gallery`, `faq`, `testimonials`, `contact`, `footer`, `unknown` |
@@ -341,6 +342,95 @@ Categorical fields also accept `unknown` for explicitly unresolved measurements.
 
 For CLI design profiles and MCP `match_design`, add either or both header objects to the v1 profile. Omit unspecified preferences. Each known header preference weighs up to 2 points, with a combined maximum of 4 split equally across both viewports' requested fields. Unknown preferences contribute no weight. Missing evidence uses the standard 35% credit and reduces coverage. Existing profiles keep their scores.
 
+## Footer filters and design preferences
+
+Open **Footer** in the toolbar or mobile Filters dialog. Desktop and mobile criteria are independent and all selected conditions must match. Remove a viewport-specific chip to clear one condition or use Clear all. Expand **Footer details** in a landing preview or comparison column to inspect both widths. Legal layout describes links in the footer. Use **Legal pages** for document formats and Privacy navigation.
+
+CLI search accepts one quoted list of space-separated conditions per width.
+
+```powershell
+npm.cmd run --silent catalogue -- search --desktop-footer "composition=multi-column" --json
+npm.cmd run --silent catalogue -- search --mobile-footer "legalLayout=wrapped" --json
+npm.cmd run --silent catalogue -- search --desktop-footer "legalLinkCount=4 hasCTA=false" --mobile-footer "logoPosition=center" --json
+```
+
+Use these same criteria as objects in MCP `search_projects` or as optional preferences in a v1 CLI or MCP design profile. For example, remove `schemaVersion` from this profile to use it as an exact search.
+
+```json
+{
+  "schemaVersion": 1,
+  "desktopFooter": { "hasContact": true, "navigation": "vertical" },
+  "mobileFooter": { "legalLayout": "vertical", "legalLinkCount": 3, "hasStoreBadge": false }
+}
+```
+
+| Criterion | Selectable values |
+|---|---|
+| `composition` | `stacked`, `multi-row`, `multi-column`, plus `single-row` on desktop |
+| `logoPosition` | `left`, `center`, `none` |
+| `navigation` | `horizontal`, `vertical`, `wrapped`, `none` |
+| `legalLayout` | `horizontal`, `vertical`, plus `wrapped` on mobile |
+| `legalAlignment` | `left`, `center`, `right`, `distributed` |
+| `legalLinkCount` | 2, 3 or 4 as a number |
+| `copyrightPlacement` | `inline`, `top`, `middle`, `bottom` |
+| `copyrightAlignment` | `left`, `center`, `right` |
+| `hasContact`, `hasSocialLinks`, `hasStoreBadge`, `hasCTA` | `true` or `false` |
+| `background` | `solid`, `transparent`, `translucent`, `gradient`, `image` |
+
+Options without catalogue examples are deferred. The web form also hides choices absent from its loaded snapshot. CLI JSON and MCP search, inspection and comparison expose current `footerAnalysis`, including compatible v2 records. Restart existing MCP sessions to reload the schema. Missing, stale and null evidence cannot satisfy explicit criteria, including `false` and `none`.
+
+Design matching shares up to four points across both footer widths. Each requested feature group receives an equal share capped at two points, split equally across its requested fields and widths. Legal layout, alignment and count form one group. Copyright placement and alignment form another. CTA and store badge share a third. Each remaining attribute forms its own group. Missing evidence receives 35% credit and reduces coverage. Omit unspecified preferences. Profiles without footer criteria retain their previous weights and scores.
+
+## Landing footer analysis
+
+With the existing npm dependencies and Playwright Chromium installed, pass 1–20 project names to measure live landing pages. This command writes catalogue metadata only. For example, to check the original pilot queue without making requests or writing files, run
+
+```sh
+npm run footers -- green-anchor windobjectflow digitalplainpro northgrove digitalsector midoutline brightcanvas midledger clearharbor brightobject quietvalleycrest neonjack cleartrail consultaro ironmeadow softmotionway coregamehub mentaium eventlo clarero --dry-run
+```
+
+Omit `--dry-run` to measure queued projects. Named runs also accept `--force`. A matching extractor version, indexed revision and deployment URL skips a record unless pending. Sync and classification retain previous results and retry flags when rebuilding entries. Only a successful pair of visits replaces the previous measurement. A failed visit sets `footerAnalysisPending: true`. Retry with the same command. Partial failures return exit code 2.
+
+The footer CLI first refreshes missing, stale or pending legal analysis for queued projects. Sync runs its legal stage before footer analysis. Both defer a project if legal refresh fails, preserving previous footer evidence. Legal failures count separately from footer failures. A current legal record may still have unknown document URLs.
+
+For an incremental backfill of indexed projects, run the following in PowerShell from the repository root with no other catalogue writer running. It prints progress and failed project names and saves footer results at the end. The last dry run should queue zero. This command does not run discovery or capture screenshots.
+
+```powershell
+npm.cmd run footers -- --all --dry-run
+if ($LASTEXITCODE -ne 0) { throw "Footer queue check failed" }
+npm.cmd run footers -- --all
+if ($LASTEXITCODE -ne 0) { throw "Check the failed projects above and rerun this block" }
+npm.cmd run footers -- --all --dry-run
+```
+
+Version 2 recognizes additional social destinations, checks alignment before grouping a logo with contact details, and accounts for flex spacing and short gradient strips behind legal links. Version 1 lacks the raw geometry, destinations and CSS needed to establish equivalence. The next incremental run remeasures those records and retains them until replacement succeeds.
+
+Version 3 changes only links that v2 counted as navigation candidates. It ignores blank, whitespace-only and bare `#` destinations in that group. Address and hours text can still contribute to the layout of a contact list with a visible email or phone link. Social labels need a recognized destination to count as social links. A home-linked title or domain wordmark counts as branding. A plain Home link stays in navigation. With one functional navigation link the direction is `null`. With zero it is `none`.
+
+New `footerAnalysis` objects contain `version: 3`, `revision`, `url`, `desktop` (1440 × 900) and `mobile` (390 × 844 with touch emulation). Version 2 remains current only when **both** widths have navigation `none`, since no candidates could change. Revision, URL and pending checks still apply. Missing records are unmeasured. Within a view, `null` means inconclusive or inapplicable, while `none`, zero and `false` indicate observed absence.
+
+| Field | Values and interpretation |
+|---|---|
+| `composition` | `multi-column`, `single-row`, `multi-row` or `stacked`, using the precedence below |
+| `logoPosition` | `left`, `center`, `right` or `none`. Use the visible brand mark inside a link. Decorative art alone is insufficient. |
+| `navigation`, `legalLayout` | `horizontal`, `vertical`, `wrapped` or `none`. A single link has no measurable direction. |
+| `legalAlignment`, `legalLinkCount` | Left, center, right or `distributed` and the number of distinct visible legal destinations, preserving PDF fragments |
+| `copyrightPlacement`, `copyrightAlignment` | `inline` when sharing a band with another group, otherwise `top`, `middle`, `bottom` or `none`. Alignment is `left`, `center` or `right`. |
+| `hasContact`, `hasSocialLinks` | Email text, mail or telephone links and recognized social destinations within the footer |
+| `hasStoreBadge`, `hasCTA` | A graphical store control counts as both. A text-only download button counts as a CTA. |
+| `background` | `image`, `gradient`, `solid`, `translucent` or `transparent` from footer CSS and large inner layers. Images take priority over gradients. Ancestor paint is excluded. |
+
+The extractor requires one visible page footer or contentinfo landmark. It scopes controls to that landmark and checks current non-pending Privacy and Terms URLs before using link labels and filenames. It measures visible text and marks, including content above the viewport in tall footers. Alignment uses the group midpoint with the middle 40–60% of viewport width classified as centered. A distributed horizontal legal group spans at least 80% of the viewport with gaps of at least 10% each. The span threshold falls to 75% for three or more items in a matching `space-between` flex row.
+
+Composition uses bounding boxes of functional groups, so vertical links inside one group can share a band with other groups. Two boxes share a row when their vertical overlap exceeds 25% of the shorter height.
+
+1. Two side-by-side vertical groups sharing a band give `multi-column`, even with an additional copyright row. A logo above contact details can form one column when their horizontal ranges overlap.
+2. If every group shares a row with every other group, use `single-row`.
+3. Otherwise use `multi-row` if any groups share a row, legal links are distributed, or a horizontal legal group and copyright are the only groups and have different alignments.
+4. Remaining sequences are `stacked`. For a lone group, multiple horizontal items give `single-row`, other multiple items give `stacked` and one item gives `null`.
+
+These rules describe rendered geometry at two widths. Single-purpose icons, unusual branding, unrecognized external links, localized wording, ambiguous PDFs and layered paint can require review. See [pilot verification](PROGRESS.md) for agreement and coverage.
+
 ## Landing header analysis
 
 With Playwright Chromium installed, run a named sample of 1–20 projects.
@@ -388,7 +478,7 @@ After local setup, set `sourceAccount`, supply a read-only `GITHUB_TOKEN` or sig
 
 Every run lists all pages of public repositories. The tracked `sync-state.json` keeps successful checks outside the public site so clean CI runners can skip unchanged candidates, including rejected ones. Keep it with the generated catalogue. A missing state file rebuilds decisions from available inspection evidence. The sync checks push time, default branch, deployment URL, manual inclusion, indexed revision and status. A push can cause reinspection even when the default tree is identical. Only missing, failed or outdated views need capture. If a deployment changes independently of its URL and source revision, use `npm run screenshots -- --force repo-name`.
 
-Local and scheduled/manual Actions sync run landing screenshots, desktop analysis, mobile menu measurement, legal analysis, Privacy desktop capture and landing header analysis for eligible accepted projects. Each stage checks its own cache, including on unchanged repositories. Header failures are reported separately as `headerFailures`. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. A source revision or deployment URL change invalidates legal analysis. Privacy capture then checks the current document URL and source revision. A failed legal refresh defers capture and preserves existing files. For deployment-only changes, force the affected views and desktop analysis, then explicitly remeasure the menu and headers if needed.
+Local and scheduled/manual Actions sync run landing screenshots, desktop analysis, mobile menu measurement, legal analysis, Privacy desktop capture, landing header analysis and footer analysis for eligible accepted projects. Each stage checks its own cache, including on unchanged repositories. Sync reports `headerFailures` and `footerFailures` separately. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. A source revision or deployment URL change invalidates legal analysis. Privacy capture then checks the current document URL and source revision. A failed legal refresh defers Privacy capture and footer measurement and preserves existing evidence. For deployment-only changes, force the affected views and desktop analysis, then explicitly remeasure the menu, headers and footers if needed.
 
 Explicit exclusions apply even during discovery outages. Successful rejections remove entries. Missing repositories, unavailable deployments, incomplete inspections and uncertain decisions retain existing entries for review. Use an exclusion to retire a stale entry. Existing image files remain on disk and may still be accessible by URL. New manual inclusions need an accessible Pages deployment and successful inspection. The homepage inspector currently accepts only the owner's HTTPS GitHub Pages host.
 

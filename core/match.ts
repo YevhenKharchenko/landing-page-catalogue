@@ -1,6 +1,7 @@
 import { backdropStatus, currentAnalysis, menuFacts, type Analysis } from './analysis.ts'
 import { legalFacts, type Project } from './catalogue.ts'
 import { headerEvidence } from './header.ts'
+import { footerEvidence } from './footer.ts'
 import { known, type DesignProfile, type DesignSection } from './profile.ts'
 
 type Evidence = {
@@ -59,6 +60,18 @@ function evaluate(p: Project, profile: DesignProfile) {
   const headers = headerEvidence(profile).filter(h => known(h.expected))
   for (const h of headers) {
     evidence.push({ field: h.field, expected: h.expected, actual: h.actual(p), weight: Math.min(2, 4 / headers.length) })
+  }
+  // Both widths share a budget per feature, including related legal, copyright and action fields.
+  const groups = new Map<string, ReturnType<typeof footerEvidence>>()
+  for (const item of footerEvidence(profile)) {
+    const { key } = item
+    const group = key.startsWith('legal') ? 'legal' : key.startsWith('copyright') ? 'copyright'
+      : key === 'hasStoreBadge' || key === 'hasCTA' ? 'action' : key
+    groups.set(group, [...groups.get(group) ?? [], item])
+  }
+  for (const group of groups.values()) {
+    const weight = Math.min(2, 4 / groups.size) / group.length
+    for (const f of group) evidence.push({ field: f.field, expected: f.expected, actual: f.actual(p), weight })
   }
   const menu = menuFacts(a?.mobileMenu)
   for (const field of Object.keys(menu) as (keyof typeof menu)[]) {

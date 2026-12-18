@@ -20,10 +20,10 @@ async function fixture(t: TestContext) {
   await writeFile(data, JSON.stringify({ schemaVersion: 1, projects: [] }))
   const read = async () => JSON.parse(await readFile(data, 'utf8')).projects
   const times = () => Promise.all([state, data, desktop].map(async file => (await stat(file)).mtimeMs))
-  function run(version: string, flags = {}, expected = 0, command = 'sync') {
+  function run(version: string, flags = {}, expected = 0, command = 'sync', args: string[] = []) {
     const result = spawnSync(process.execPath, [
       '--import', pathToFileURL(resolve('tests/fixtures/sync.ts')).href, resolve('scripts/' + command + '.ts'),
-      ...(command === 'menus' ? ['sample'] : []),
+      ...(command === 'menus' ? ['sample'] : args),
     ], { cwd: dir, encoding: 'utf8', env: { ...process.env, GITHUB_TOKEN: 'fixture', VERSION: version, ...flags } })
     assert.equal(result.status, expected, result.stdout + result.stderr)
     return result.stdout
@@ -47,6 +47,7 @@ test('sync skips unchanged sources, retries failures and honors exclusions durin
   assert.match(repeat, /Projects requiring analysis: 0/)
   assert.match(repeat, /Projects requiring legal analysis: 0/)
   assert.match(repeat, /Header projects queued: 0/)
+  assert.match(repeat, /Footer projects queued: 0/)
   assert.doesNotMatch(repeat, /request \/repos|request \/sample|browser launch/)
   assert.match(repeat, /"inspected":0,"skipped":1/)
   assert.deepEqual(await times(), before)
@@ -56,6 +57,8 @@ test('sync skips unchanged sources, retries failures and honors exclusions durin
   assert.equal((await read())[0].analysis.revision, 'one')
   assert.equal((await read())[0].legalAnalysis.revision, 'two')
   assert.equal((await read())[0].headerAnalysis.revision, 'one')
+  assert.equal((await read())[0].footerAnalysis.revision, 'one')
+  assert.equal((await read())[0].footerAnalysisPending, true)
   assert.equal((await read())[0].headerAnalysisPending, true)
   assert.deepEqual((await read())[0].analysis.mobileMenu, first.mobileMenu)
   assert.equal(currentAnalysis((await read())[0]), undefined)
@@ -66,6 +69,8 @@ test('sync skips unchanged sources, retries failures and honors exclusions durin
   assert.match(retry, /Projects requiring analysis: 1/)
   assert.equal((await read())[0].analysis.revision, 'two')
   assert.equal((await read())[0].headerAnalysis.revision, 'two')
+  assert.equal((await read())[0].footerAnalysis.revision, 'two')
+  assert.equal((await read())[0].footerAnalysisPending, undefined)
   assert.equal((await read())[0].headerAnalysisPending, undefined)
   assert.equal((await read())[0].analysisPending, undefined)
   assert.match(retry, /"inspected":0/)
@@ -99,6 +104,8 @@ test('URL changes discard stale menus and a mobile capture retry unlocks classif
   assert.equal(changed.legalAnalysis.url, changed.analysis.url)
   assert.equal(changed.headerAnalysis.url, 'https://fixture.github.io/sample/')
   assert.equal(changed.headerAnalysisPending, true)
+  assert.equal(changed.footerAnalysis.url, 'https://fixture.github.io/sample/')
+  assert.equal(changed.footerAnalysisPending, true)
   assert.equal(changed.analysis.mobileMenu, undefined)
   assert.equal(changed.screenshots['mobile-menu'].status, 'failed')
   assert.equal(changed.screenshots.desktop.url, changed.analysis.url)
@@ -108,6 +115,8 @@ test('URL changes discard stale menus and a mobile capture retry unlocks classif
   const [updated] = await read()
   assert.equal(updated.headerAnalysis.url, changed.analysis.url)
   assert.equal(updated.headerAnalysisPending, undefined)
+  assert.equal(updated.footerAnalysis.url, changed.analysis.url)
+  assert.equal(updated.footerAnalysisPending, undefined)
   assert.equal(updated.analysis.components['burger menu'], true)
   assert.equal(updated.analysis.mobileMenu.type, 'fullscreen')
 })
@@ -138,6 +147,50 @@ test('header sync independently fills missing views and retries a failed mobile 
   const before = await times()
   assert.doesNotMatch(run('one'), /browser launch/)
   assert.deepEqual(await times(), before)
+})
+
+test('footer sync and CLI defer stale legal evidence, retain failed pairs and retry independently', async t => {
+  const { run, read, data, times } = await fixture(t)
+  run('one')
+  const [project] = await read()
+  const original = project.footerAnalysis
+  assert.equal(original.mobile.legalLinkCount, 2)
+  delete project.footerAnalysis
+  const save = () => writeFile(data, JSON.stringify({ schemaVersion: 1, projects: [project] }))
+  await save()
+  assert.match(run('one'), /Footer projects queued: 1/)
+  assert.deepEqual((await read())[0].footerAnalysis, original)
+  project.footerAnalysis = { ...original, version: 2, mobile: { ...original.mobile, navigation: null } }
+  project.legalAnalysisPending = true
+  await save()
+  const before = await times()
+  const dry = run('one', {}, 0, 'footers', ['--all', '--dry-run'])
+  assert.match(dry, /Footer projects queued: 1[\s\S]*Requiring legal refresh first: 1/)
+  assert.doesNotMatch(dry, /request |browser launch/)
+  assert.deepEqual(await times(), before)
+  run('one', {}, 1, 'footers', ['--all', '--force'])
+  const deferred = run('one', { FAIL_LEGAL: 'yes' }, 2)
+  assert.match(deferred, /Footer projects queued: 0/)
+  assert.doesNotMatch(deferred, /browser launch/)
+  assert.deepEqual((await read())[0], project)
+  const failed = run('one', { FAIL_MOBILE: 'yes' }, 2, 'footers', ['sample'])
+  assert.match(failed, /Projects requiring legal analysis: 1[\s\S]*Footer projects queued: 1[\s\S]*Footer failures: 1/)
+  delete project.legalAnalysisPending
+  project.footerAnalysisPending = true
+  assert.deepEqual((await read())[0], project)
+  run('one', {}, 0, 'classify', ['--pages-only'])
+  assert.deepEqual((await read())[0].footerAnalysis, project.footerAnalysis)
+  assert.equal((await read())[0].footerAnalysisPending, true)
+  project.footerAnalysis = original
+  await save()
+  assert.match(run('one', { FAIL_MOBILE: 'yes' }, 2), /"footerFailures":1/)
+  assert.deepEqual((await read())[0], project)
+  const retry = run('one')
+  assert.match(retry, /Footer projects queued: 1[\s\S]*"footerFailures":0/)
+  assert.doesNotMatch(retry, /request \/repos|Projects requiring .*: [1-9]/)
+  delete project.footerAnalysisPending
+  assert.deepEqual((await read())[0], project)
+  assert.doesNotMatch(run('one'), /browser launch/)
 })
 
 test('legal sync backfills on a clean runner and retries failures without refreshing other stages', async t => {

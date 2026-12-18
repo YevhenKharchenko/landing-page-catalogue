@@ -73,7 +73,71 @@
 
 20.7. **Header search and matching.** Added viewport-specific Header filters with removable chips, shared desktopHeader and mobileHeader criteria for CLI and MCP, and current inspection and comparison data. Open-menu controls remain independent. Positioning stays inspection-only. Design preferences share at most four points across both widths, with at most two per field.
 
+21.1. **Footer investigation.** Existing analysis identified 296 footers but left 258 layouts unknown. Reviewed 50 systematic and eight targeted screenshot pairs and checked 21 deployments. Selected independent composition, branding, navigation, legal, copyright, action and background measurements.
+
+21.2. **Footer analysis pilot.** Added optional `footerAnalysis` v1 and named-only `npm run footers`. The header and footer runners share browser contexts, mobile emulation and atomic desktop/mobile replacement. Footer geometry groups visible controls, uses current legal URLs including PDF fragments and prioritizes parallel columns over separate copyright rows. No sync integration, filters, backfill or recapture.
+
+21.3. **Footer validation and incremental sync.** Measured 15 new projects at both widths with v2. Sync and classification retain footer evidence and pending flags. Sync runs footer measurement after legal analysis and reports `footerFailures`. The footer CLI supports named refresh, incremental `--all` and read-only `--dry-run`. Missing, stale or pending legal analysis refreshes first. A failed legal refresh defers footer measurement. See README for the PowerShell backfill command.
+
+21.4. **Footer backfill verified.** All 296 indexed projects have both v2 views matching revision and deployment URL. No pending flags, failures or retries. The incremental dry run queued zero. Verification changed no catalogue data.
+
+21.5. **Footer navigation correction.** Version 3 separates home-linked wordmarks and placeholder links from navigation. Empty social labels supply no actionable destination. A single real navigation link retains unknown direction. Reused 270 unchanged v2 records with no navigation candidates at either width and refreshed only the remaining 26 by name.
+
+21.6. **Footer filters and matching.** Added independent desktop and mobile criteria for all 13 footer attributes in shared filtering, the responsive Footer group, CLI and MCP. Landing previews and comparisons expose both views. Current v3 and compatible v2 evidence use the same freshness rules. Missing options are deferred. Optional v1 profile preferences split up to four points across both widths, grouping related legal, copyright and action fields.
+
 ## Verification and limitations
+
+- Stage 21.6 passed all 93 tests, type checking and the production build. Ordered results agreed across core, web, CLI and MCP. Desktop multi-column returned 18, mobile wrapped legal links 7, four legal links plus no CTA and a centered mobile logo 3, combined store badge, social, copyright, header and Privacy criteria 21, social links 7 and mobile contact with centered legal links and copyright 27.
+- Two profiles gave identical top-ten names, scores and coverage across core, CLI and MCP. Eventqela and evenhorizon ranked first respectively. CLI and MCP inspection and comparison matched saved v2 and v3 evidence. Checked missing, stale, null and false evidence and correlated scoring weights.
+- Chromium checked mobile chips, reset, resizing and comparison at 320–1440 px. All 80 production select values matched catalogue counts under a subpath. Desktop panel bounds passed from 701 to 1920 px with one dropdown open at a time. On narrow layouts an open dropdown can cover lower controls until dismissed. Physical devices remain untested. Catalogue SHA-256 and the combined content and timestamp hash of all 1,456 WebPs were unchanged.
+
+- Stage 21.5 checked saved images and rendered links. Megacorezen has a left desktop and centered mobile wordmark. Joy-royal-mania, agency-locu and codemo use empty address or hours links. All four now have no navigation. Agency-locu's desktop contact details and legal links form parallel columns. Eventqela retains vertical navigation at both widths and no functional social links. Stillcorner, coregamehub and webflowio confirmed wrapped navigation, mixed real and placeholder links, and genuine social destinations respectively.
+- Desktop/mobile navigation counts are none 274/275, horizontal 6/1, vertical 15/17, wrapped 1/3 and unknown 0/0. Dry run queued zero. Only 13 measured fields changed across five projects. Unrelated metadata and all 1,456 WebP contents and timestamps were unchanged. All 91 tests passed, with the eight footer tests rerun after refining contact geometry. Type checking and the production build passed.
+
+- Stage 21.4 compared all 520 original pilot attributes with v1. Only the version changed. All 15 Stage 21.3 pairs were unchanged. Removing footer metadata reproduced the Git catalogue data. All 1,456 WebPs retained the Stage 21.3 combined content and timestamp hash.
+- Counts below cover 296 projects per width. Navigation accounts for all six null values across 7,696 measurements.
+
+| Footer attribute and category order | Desktop | Mobile |
+|---|---|---|
+| Composition (single-row, stacked, multi-row, multi-column) | 71 / 70 / 138 / 17 | 0 / 268 / 23 / 5 |
+| Navigation (horizontal, vertical, wrapped, none, unknown) | 6 / 15 / 2 / 270 / 3 | 1 / 17 / 4 / 271 / 3 |
+| Legal layout (horizontal, vertical, wrapped) | 233 / 63 / 0 | 113 / 176 / 7 |
+| Legal count (2, 3, 4) | 103 / 190 / 3 | 103 / 190 / 3 |
+| Legal alignment (left, center, right, distributed) | 16 / 87 / 154 / 39 | 56 / 216 / 10 / 14 |
+| Logo (left, center, right, none) | 40 / 10 / 0 / 246 | 20 / 29 / 0 / 247 |
+| Copyright (inline, top, middle, bottom, none) | 91 / 5 / 1 / 199 / 0 | 2 / 7 / 8 / 279 / 0 |
+| Copyright alignment (left, center, right) | 64 / 200 / 32 | 31 / 251 / 14 |
+| Present (contact, social, store badge, CTA) | 44 / 7 / 21 / 25 | 44 / 7 / 21 / 25 |
+| Background (solid, transparent, translucent, gradient, image) | 234 / 32 / 10 / 7 / 13 | 236 / 32 / 10 / 7 / 11 |
+
+- Screenshot and DOM spot checks found one navigation candidate per width on megacorezen (home title), joy-royal-mania and agency-locu (empty-href address links). Direction is unresolved. Eventqela's three empty-href social labels count toward wrapped navigation and lack social destinations. Claruno hides its logo on mobile. Truepathway places copyright above its bottom mark. Epic-merge wraps mobile legal links below copyright. No right logo or absent copyright was detected. Spot checks do not establish catalogue-wide accuracy.
+
+- Stage 21.3 compared 30 saved views with rendered geometry, destinations and CSS. Initial agreement was 381/390. Composition was 28/30, legal alignment 29/30, CTA 26/30 and background 28/30. Logo position, navigation, legal layout, legal count, copyright placement, copyright alignment, contact, social links and store badge each scored 30/30. After refinement all 13 fields agreed on 30/30 with no unresolved values. This second comparison reused the calibration sample.
+- Webflowio and match-luna-nune had social destinations that made CTA evidence uncertain. Logicvia paints a short gradient behind legal links. On mobile, eco-byte-io's centered logo sits above an offset contact group and autobase-it distributes legal links with flex spacing. Three mobile legal groups wrapped, five projects had social links and econestgen had translucent paint. Clearhollow and econestgen put copyright in the middle on mobile. No right-hand logo or absent copyright appeared in the new live sample. Right branding is fixture-tested.
+- All 90 tests, type checking and production build passed. Offline sync fixtures verified legal deferral, retention across classification and sync, failed mobile replacement, independent retry and cache reuse. Hosted Actions remain unverified.
+- Dry runs queued zero of the 15 new projects and 281 overall (261 missing, 20 v1), with zero legal refreshes required. All 20 original records remain unchanged. Their stored fields cannot establish v2 equivalence without the underlying DOM and CSS. No bulk run or screenshot recapture. Removing the 35 footer objects reproduced the Git catalogue data. The combined content and modification-time hash for all 1,456 WebPs stayed unchanged.
+
+- Stage 21.2 compared 20 saved desktop/mobile pairs with rendered text and link geometry, destinations and CSS. Each field has 40 observations. These are calibration results on the same projects used to refine the rules.
+
+| Footer field | First pass | Final |
+|---|---:|---:|
+| Composition | 35/40 | 40/40 |
+| Logo position | 38/40 | 40/40 |
+| Navigation | 40/40 | 40/40 |
+| Legal layout | 40/40 | 40/40 |
+| Legal alignment | 39/40 | 40/40 |
+| Legal link count | 40/40 | 40/40 |
+| Copyright placement | 40/40 | 40/40 |
+| Copyright alignment | 40/40 | 40/40 |
+| Contact | 40/40 | 40/40 |
+| Social links | 40/40 | 40/40 |
+| Store badge | 40/40 | 40/40 |
+| CTA | 38/40 | 40/40 |
+| Background | 40/40 | 40/40 |
+
+- Mobile alignment changes in northgrove, digitalsector and ironmeadow no longer split stacks. Brightobject's mobile legal pair spans 78% and stays centered. Coregamehub's nested wrapper duplicated the logo and its empty navigation hrefs made CTA evidence ambiguous at both widths. These also affected mobile composition. All ten discrepancies were resolved. No unknown pilot values remain.
+- Desktop had 7 single-row, 4 stacked, 5 multi-row and 4 multi-column footers. Mobile had 17 stacked, 2 multi-row and 1 multi-column (softmotionway). Midledger paints an image over a gradient. Five projects have transparent footer CSS over page paint. Neonjack links to the store through a text CTA. Only clarero supplied social links. Wrapped legal lists, right logos, absent or top/middle copyright and translucent backgrounds lack live pilot coverage.
+- All 87 tests passed. After a test-only DOM typing fix, all five footer tests, type checking and the production build passed. The named repeat queued zero. Removing only the 20 new objects reproduced the prior catalogue data. All 1,456 WebP contents and modification times retained their combined hash. Rebuilt entries can lose pilot fields until retention is implemented.
 
 - Stage 20.7 passed 82 tests, type checking and the production subpath build. Core, web, CLI and MCP returned identical ordered project names for stacked desktop (6), floating mobile (22), mobile blur plus fullscreen menu (14), combined navigation, CTA and logo (23), and scroll, blur, CTA and Privacy criteria (9). CLI and MCP ranking agreed with core on a two-viewport profile. Tested stale, missing and false evidence.
 - Chromium checked chips, reset, selections across resizing and panel bounds at widths from 320 to 1440 px. Physical devices remain untested. Catalogue SHA-256 and the combined hash of all 1,456 WebP contents and timestamps stayed unchanged.
@@ -196,6 +260,8 @@
 - Review found no evidence for adding two more projects to reach the expected 298. The catalogue remains at 296.
 
 ## Proposed next stage
+
+Evaluate footer weights with independent design profiles and verify the Footer group on physical touch devices.
 
 Evaluate header preferences with independent design profiles and check the Header group on physical touch devices.
 

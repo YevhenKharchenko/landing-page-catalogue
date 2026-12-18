@@ -3,7 +3,8 @@ import { cataloguePath, configPath, inputs, save, saveCatalogue } from './files.
 import { readFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { currentHeaderAnalysis } from '../core/header.ts'
-import { headerFields } from '../core/search-input.ts'
+import { headerFields, footerFields } from '../core/search-input.ts'
+import { currentFooterAnalysis } from '../core/footer.ts'
 import { z } from 'zod'
 import { checkSectionRange, legalFields, structuralFields } from '../core/search-input.ts'
 import { currentPrivacyShot, isCatalogue, legalFacts } from '../core/catalogue.ts'
@@ -30,13 +31,14 @@ function section(value: string) {
   return row
 }
 
-function header(value?: string) {
+function criteria(value?: string) {
   if (value === undefined) return
-  const fields: Record<string, string | boolean> = Object.create(null)
+  const fields: Record<string, string | boolean | number> = Object.create(null)
   for (const part of value.trim().split(/\s+/)) {
     const [key, raw, ...extra] = part.split('=')
-    if (!key || !raw || extra.length || key in fields) throw new Error('Invalid or repeated header criterion: ' + part)
-    fields[key] = raw === 'true' || raw === 'false' ? raw === 'true' : raw
+    if (!key || !raw || extra.length || key in fields) throw new Error('Invalid or repeated criterion: ' + part)
+    fields[key] = key === 'legalLinkCount' ? integer(raw, key)
+      : raw === 'true' || raw === 'false' ? raw === 'true' : raw
   }
   return fields
 }
@@ -47,6 +49,7 @@ function searchArgs(args: string[]) {
     section: { ...string, multiple: true }, 'min-sections': string, 'max-sections': string,
     'legal-format': string, 'privacy-format': string, 'privacy-navigation': string,
     'desktop-header': string, 'mobile-header': string,
+    'desktop-footer': string, 'mobile-footer': string,
     'mobile-menu-type': string, 'mobile-menu-direction': string,
     'mobile-menu-backdrop': string, 'mobile-menu-header-visible': string,
   } })
@@ -60,13 +63,15 @@ function searchArgs(args: string[]) {
     ...structuralFields,
     ...legalFields,
     ...headerFields,
+    ...footerFields,
     mobileMenuType: z.enum(mobileMenuTypes).optional(),
     mobileMenuDirection: z.enum(directions).optional(),
     mobileMenuBackdrop: z.enum([...backdropStatuses, 'true', 'false']).optional(),
     mobileMenuHeaderVisible: z.enum(['true', 'false']).optional(),
   }).safeParse({
     sectionConstraints: values.section?.map(section),
-    desktopHeader: header(values['desktop-header']), mobileHeader: header(values['mobile-header']),
+    desktopHeader: criteria(values['desktop-header']), mobileHeader: criteria(values['mobile-header']),
+    desktopFooter: criteria(values['desktop-footer']), mobileFooter: criteria(values['mobile-footer']),
     legalFormat: values['legal-format'], privacyFormat: values['privacy-format'], privacyNavigation: values['privacy-navigation'],
     minSectionCount: values['min-sections'] === undefined ? undefined : integer(values['min-sections'], '--min-sections'),
     maxSectionCount: values['max-sections'] === undefined ? undefined : integer(values['max-sections'], '--max-sections'),
@@ -114,6 +119,7 @@ async function query(action: string, args: string[]) {
     const records = projects.map(p => ({
       ...p, analysis: currentAnalysis(p) ?? null, ...(p.legalAnalysis ? legalFacts(p) : {}),
       headerAnalysis: currentHeaderAnalysis(p),
+      footerAnalysis: currentFooterAnalysis(p),
       privacyScreenshots: currentPrivacyShot(p) ? p.privacyScreenshots : undefined,
     }))
     console.log(JSON.stringify(action === 'inspect' ? records[0] : records, null, 2))
@@ -121,7 +127,7 @@ async function query(action: string, args: string[]) {
     for (const p of projects) {
       const row = summary(p)
       console.log(p.fullName, '—', row.Layout, '· Menu', row.Menu,
-        '· Legal', row.Legal, '· Privacy', row.Privacy, '· Terms', row.Terms, '· Headers', row.Headers)
+        '· Legal', row.Legal, '· Privacy', row.Privacy, '· Terms', row.Terms, '· Headers', row.Headers, '· Footers', row.Footers)
     }
     console.log(projects.length, 'matches')
   } else {

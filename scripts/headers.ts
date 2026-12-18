@@ -1,57 +1,20 @@
-import { chromium } from 'playwright'
 import type { Catalogue, Project } from '../core/catalogue.ts'
 import { needsHeaderAnalysis, headerVersion } from '../core/header.ts'
 import { resolveProject } from '../core/search.ts'
 import { saveCatalogue, settings } from './files.ts'
-import { mobileOptions } from './capture.ts'
+import { measureLandingViews } from './landing-views.ts'
 import { measureHeader } from './header-view.ts'
 
 export async function analyseHeaders(catalogue: Catalogue, selected: Project[], force = false, dryRun = false) {
   const jobs = force ? selected : selected.filter(needsHeaderAnalysis)
   console.log('Header projects queued:', jobs.length)
   if (!jobs.length || dryRun) return 0
-  let failures = 0
-  let completed = 0
-  const browser = await chromium.launch()
-  const queue = jobs.values()
-  async function inspect(url: string, mobile: boolean) {
-    const page = await browser.newPage(mobile ? mobileOptions : {
-      ...mobileOptions, viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false,
-    })
-    try {
-      const response = await page.goto(url, { timeout: 25000 })
-      if (!response?.ok() || !response.headers()['content-type']?.includes('text/html')) throw new Error('Expected HTML')
-      await page.evaluate(() => document.fonts.ready.then(() => undefined))
-      await page.waitForTimeout(550)
-      return await measureHeader(page)
-    } finally {
-      await page.close()
-    }
-  }
-  async function worker() {
-    for (const p of queue) {
-      try {
-        const { deployedUrl: url, lastIndexedRevision: revision } = p
-        if (!url || !revision) throw new Error('Missing deployment or revision')
-        const desktop = await inspect(url, false)
-        const mobile = await inspect(url, true)
-        p.headerAnalysis = { version: headerVersion, revision, url, desktop, mobile }
-        delete p.headerAnalysisPending
-        console.log(++completed + '/' + jobs.length, p.fullName)
-      } catch (error) {
-        p.headerAnalysisPending = true
-        failures++
-        console.error(++completed + '/' + jobs.length, p.fullName, String(error).split('\n')[0])
-      }
-    }
-  }
-  try {
-    await Promise.all([worker(), worker(), worker()])
-    await saveCatalogue(catalogue)
-    return failures
-  } finally {
-    await browser.close()
-  }
+  const failures = await measureLandingViews(jobs, measureHeader, (p, pair) => {
+    p.headerAnalysis = { version: headerVersion, ...pair }
+    delete p.headerAnalysisPending
+  }, p => { p.headerAnalysisPending = true })
+  await saveCatalogue(catalogue)
+  return failures
 }
 
 async function main() {
