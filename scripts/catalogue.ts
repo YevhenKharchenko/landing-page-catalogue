@@ -3,7 +3,7 @@ import { cataloguePath, configPath, inputs, save, saveCatalogue } from './files.
 import { readFile } from 'node:fs/promises'
 import { isCatalogue } from '../core/catalogue.ts'
 import { filterProjects } from '../core/browse.ts'
-import { currentAnalysis, directions, mobileMenuTypes } from '../core/analysis.ts'
+import { backdropStatuses, currentAnalysis, directions, mobileMenuTypes } from '../core/analysis.ts'
 import { parseProfile } from '../core/profile.ts'
 import { rankProjects } from '../core/match.ts'
 import { resolveProject, searchMetadata, summary } from '../core/search.ts'
@@ -11,21 +11,23 @@ import { resolveProject, searchMetadata, summary } from '../core/search.ts'
 async function query(action: string, args: string[]) {
   const json = args.includes('--json')
   const names = args.filter(arg => arg !== '--json')
-  function option(flag: string, values: readonly string[]) {
+  function option<const T extends string>(flag: string, values: readonly T[]) {
     const index = action === 'search' ? names.indexOf(flag) : -1
     if (index < 0) return
     const value = names.splice(index, 2)[1]
-    if (!values.includes(value) || names.includes(flag)) throw new Error('Expected ' + flag + ' ' + values.join('|'))
-    return value
+    const match = values.find(v => v === value)
+    if (match === undefined || names.includes(flag)) throw new Error('Expected ' + flag + ' ' + values.join('|'))
+    return match
   }
   function booleanOption(flag: string) {
     const value = option(flag, ['true', 'false'])
     return value === undefined ? undefined : value === 'true'
   }
+  const backdrop = option('--mobile-menu-backdrop', [...backdropStatuses, 'true', 'false'])
   const filters = {
     mobileMenuType: option('--mobile-menu-type', mobileMenuTypes),
     mobileMenuDirection: option('--mobile-menu-direction', directions),
-    mobileMenuBackdrop: booleanOption('--mobile-menu-backdrop'),
+    mobileMenuBackdrop: backdrop === 'true' ? true : backdrop === 'false' ? false : backdrop,
     mobileMenuHeaderVisible: booleanOption('--mobile-menu-header-visible'),
   }
   if ((!names.length && Object.values(filters).every(v => v === undefined)) || (['inspect', 'match'].includes(action) && names.length !== 1)

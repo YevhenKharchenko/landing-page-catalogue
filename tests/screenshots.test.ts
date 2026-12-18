@@ -97,7 +97,9 @@ test('rendered panels distinguish motion, separate backdrops and hidden origins'
       <nav><a href="#one">One</a> <a href="#two">Two</a></nav>`)
     let result
     await openMenu(page, menu => { result = menu })
-    assert.deepEqual(result, { type, direction, overlay, backdrop: overlay, headerVisible: null })
+    const backdropStatus = type === 'fullscreen' ? 'not-applicable' : type === 'unknown' ? 'unknown'
+      : overlay ? 'present' : 'absent'
+    assert.deepEqual(result, { type, direction, overlay, backdrop: overlay, backdropStatus, headerVisible: null })
   }
 })
 
@@ -115,6 +117,29 @@ test('detached menus retain header evidence and transparent viewport layers are 
     let result
     await openMenu(page, menu => { result = menu })
     assert.deepEqual(result, { type: covered ? 'modal' : 'popover', direction: null,
-      backdrop: covered, overlay: covered, headerVisible: !covered })
+      backdrop: covered, backdropStatus: covered ? 'present' : 'absent', overlay: covered, headerVisible: !covered })
+  }
+})
+
+test('backdrops require separate paint and evidence outside the panel', async t => {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  for (const [css, expected] of [
+    ['nav {background:#3338;backdrop-filter:blur(8px)}', 'absent'],
+    ['aside {position:fixed;inset:0;pointer-events:none;background:#1119}', 'absent'],
+    ['aside {position:fixed;inset:0;pointer-events:none} .open aside {background:#0006}', 'present'],
+    ['.open aside {position:fixed;inset:55px 0 0;backdrop-filter:blur(3px)}', 'present'],
+    ['.open body::before {content:"";position:fixed;inset:0;background:#0006}', 'present'],
+    ['.open aside {position:fixed;inset:0}', 'unknown'],
+    ['.open aside {position:fixed;inset:0 0 45%;background:#2229}', 'unknown'],
+  ]) {
+    await page.setContent(`<style>nav {display:none;position:fixed;inset:0 0 0 35%;z-index:3}
+      .open nav {display:block} ${css}</style>
+      <button class="burger" onclick="document.documentElement.classList.add('open')">Menu</button>
+      <aside></aside><nav><a href="#a">One</a> <a href="#b">Two</a></nav>`)
+    let status
+    await openMenu(page, menu => { status = menu.backdropStatus })
+    assert.equal(status, expected, css)
   }
 })

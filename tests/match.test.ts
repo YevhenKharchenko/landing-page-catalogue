@@ -98,3 +98,16 @@ test('negative menu facts are explicit and distinct from missing measurements', 
   assert.throws(() => parseProfile({ schemaVersion: 1, mobileMenuBackdrop: 'false' }))
   assert.throws(() => parseProfile({ schemaVersion: 1, mobileMenuDirection: 'diagonal' }))
 })
+
+test('not applicable conflicts with absence and unknown remains unscored', () => {
+  const full = candidate('full')
+  full.analysis!.mobileMenu = { type: 'fullscreen', direction: null, overlay: null, backdropStatus: 'not-applicable' }
+  const absent = candidate('absent')
+  absent.analysis!.mobileMenu = { type: 'drawer', direction: 'left', overlay: false }
+  for (const mobileMenuBackdrop of ['absent', false, 'not-applicable']) {
+    const results = rankProjects([full, absent, candidate('missing')], parseProfile({ schemaVersion: 1, mobileMenuBackdrop }))
+    assert.equal(results.length, 2)
+    assert.equal(results[0].fullName, mobileMenuBackdrop === 'not-applicable' ? full.fullName : absent.fullName)
+    assert.equal(results[1].score, 0)
+  }
+})

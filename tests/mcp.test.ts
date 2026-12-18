@@ -85,6 +85,9 @@ test('remote stdio tools reuse one validated snapshot, preserve subpaths and rej
   assert.equal(drawers.total, 1)
   assert.ok(Array.isArray(drawers.projects) && drawers.projects[0].mobileMenuType === 'drawer')
   assert.equal((await call('search_projects', { mobileMenuBackdrop: true, mobileMenuDirection: 'left' })).total, 1)
+  for (const [status, count] of Object.entries({ present: 1, absent: 0, unknown: 11, 'not-applicable': 0 })) {
+    assert.equal((await call('search_projects', { mobileMenuBackdrop: status })).total, count)
+  }
   assert.equal((await call('search_projects', { mobileMenuHeaderVisible: false })).total, 0)
   const menuRank = await call('match_design', { profile: { schemaVersion: 1, mobileMenuType: 'drawer', mobileMenuBackdrop: true, mobileMenuDirection: 'left' } })
   assert.ok(Array.isArray(menuRank.projects) && menuRank.projects.length === 1 && menuRank.projects[0].score === 100)

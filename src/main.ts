@@ -1,7 +1,7 @@
 import { isCatalogue, legalFormats, type Project } from '../core/catalogue.ts'
 import { browse, formatOf, nameOf, yearOf } from '../core/browse.ts'
 import { openPreview, projectLinks } from './preview.ts'
-import { components, currentAnalysis, directions, layouts, mobileMenuTypes } from '../core/analysis.ts'
+import { backdropStatuses, components, currentAnalysis, directions, layouts, mobileMenuTypes } from '../core/analysis.ts'
 
 const form = document.querySelector('form')!
 const search = document.querySelector('input')!
@@ -10,6 +10,7 @@ const year = document.querySelector<HTMLSelectElement>('#year')!
 const sort = document.querySelector<HTMLSelectElement>('#sort')!
 const layout = document.querySelector<HTMLSelectElement>('#layout')!
 const mobileMenuType = document.querySelector<HTMLSelectElement>('#mobile-menu-type')!
+const menuBackdrop = document.querySelector<HTMLSelectElement>('#menu-backdrop')!
 const menuDirection = document.querySelector<HTMLSelectElement>('#menu-direction')!
 function booleanFilter(id: string) {
   const value = document.querySelector<HTMLSelectElement>(id)!.value
@@ -150,7 +151,7 @@ async function loadCatalogue() {
     component.textContent = required.length ? 'Components (' + required.length + ')' : 'All components'
     const { items, total, pages, current } = browse(projects, {
       query: search.value, legal: legal.value, year: year.value, sort: sort.value, page,
-      mobileMenuDirection: menuDirection.value, mobileMenuBackdrop: booleanFilter('#menu-backdrop'),
+      mobileMenuDirection: menuDirection.value, mobileMenuBackdrop: backdropStatuses.find(status => status === menuBackdrop.value),
       mobileMenuHeaderVisible: booleanFilter('#menu-header'),
       layout: layout.value, mobileMenuType: mobileMenuType.value, component: required,
     })

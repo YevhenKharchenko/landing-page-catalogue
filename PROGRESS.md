@@ -25,7 +25,20 @@
 
 13. **Component filter.** The web dropdown combines Carousel, FAQ and CTA buttons with AND logic. Its trigger shows the selected count. FAQ uses the accordion flag in filtering and previews. Burger menu and sticky header remain available through CLI and MCP. Catalogue SHA-256 stayed unchanged.
 
+14. **Backdrop pilot.** Compared paired saved views with live DOM layers for 20 named projects across all six menu types. Added optional backdropStatus with present, absent, unknown and not-applicable values. Detection compares paint and outside hit targets before and after opening. Web, CLI, MCP and matching support the new distinctions. Legacy booleans remain compatible.
+
+15. **Full backdrop verification.** Completed 127 missing measurements and preserved the 169 existing results. Only playhop and matching-mystery-dragonland needed a retry after image load failures. Both succeeded. All 296 records have explicit statuses, with 1 present, 136 absent, 1 unknown and 158 not applicable.
+
 ## Verification and limitations
+
+- Paired saved views and rendered DOM checks covered 16 projects across all six menu types and four statuses. Only line-puzzle has a confirmed separate backdrop. Logicvia changed from false to unknown because its tall dropdown covers the sampling grid. This is a completed result. One real positive limits accuracy estimates.
+- All four groups matched by project across the production web build under a subpath at 1440 and 375 px, CLI and local MCP. Checked all 296 MCP inspections, boolean aliases, pagination, reset, three profile rankings and omission of unknown preferences. All 42 tests, type checking and production build passed.
+- All 1,184 screenshot hashes and modification times matched the pre-verification snapshot. Image contents and unrelated catalogue metadata matched Git. All 169 previously classified records were unchanged.
+
+### Earlier checks
+
+- The detector agreed with all 20 reviewed examples. The 16 earlier negatives were accurate in this sample, including four panels with their own blur. Only line-puzzle had a separate layer. Brightcanvas, growlix and clickorizon had no outside region. One real positive and no live ambiguous examples limit generalization. Local fixtures cover uncertainty and pseudo-elements.
+- Only the 20 pilot records gained a status field. Filters include 1 present, 137 absent (121 legacy), 155 unknown (legacy nulls) and 3 not applicable. All four result sets matched across a production subpath in Chromium at 1440 and 375 px, CLI and local MCP. Verified reset, pagination, boolean aliases and three profile rankings. All 42 tests, type checking and production build passed.
 
 - All 40 tests, type checking and production build passed. Chromium verified all eight component combinations under a subpath at 1440 px and with touch emulation at 375 and 320 px. All three options returned 80 projects. Clearing them restored 296. Checked pagination, reset with the dropdown open, outside dismissal, keyboard focus, Tab, Space, Enter and Escape. CLI and local MCP counts matched for all five original components. Physical devices and screen readers were not tested.
 
@@ -60,4 +73,4 @@
 
 ## Proposed next stage
 
-Validate opening motion and backdrop behaviour separately on a small sample of uncertain cases. Verify the documented MCP registrations in both clients and calibrate rankings with independently authored profiles. Hosted workflow execution remains unverified.
+Evaluate adaptive sampling for narrow exposed regions such as logicvia. Verify the documented MCP registrations in both clients and calibrate rankings with independently authored profiles. Hosted workflow execution remains unverified.

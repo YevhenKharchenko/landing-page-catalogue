@@ -1,4 +1,4 @@
-import { currentAnalysis, describe, detected, layouts, placements, sectionKinds, sections } from './analysis.ts'
+import { backdropStatus, currentAnalysis, describe, detected, layouts, placements, sectionKinds, sections } from './analysis.ts'
 import type { Project } from './catalogue.ts'
 
 export function resolveProject(projects: Project[], name: string) {
@@ -58,7 +58,7 @@ export function summary(p: Project) {
     Project: p.fullName,
     Layout: a ? describe(a) : 'Unknown',
     Menu: a?.mobileMenu ? [a.mobileMenu.type, a.mobileMenu.direction && 'from ' + a.mobileMenu.direction,
-      a.mobileMenu.overlay == null ? null : a.mobileMenu.overlay ? 'backdrop' : 'no backdrop',
+      'backdrop ' + backdropStatus(a.mobileMenu),
       a.mobileMenu.headerVisible == null ? null : a.mobileMenu.headerVisible ? 'header visible' : 'header hidden'].filter(Boolean).join(', ') : 'Unknown',
     Visual: a?.heroVisualLayout ?? 'unknown',
     CTAs: a?.ctaCount?.toString() ?? 'Unknown',

@@ -1,4 +1,4 @@
-import { components, directions, layouts, mobileMenuTypes, placements, sectionKinds, sections, type SectionLayout } from './analysis.ts'
+import { backdropStatuses, type BackdropStatus, components, directions, layouts, mobileMenuTypes, placements, sectionKinds, sections, type SectionLayout } from './analysis.ts'
 import { legalFormats } from './catalogue.ts'
 
 export interface DesignSection {
@@ -13,7 +13,7 @@ export interface DesignProfile {
   sourceProject?: string
   mobileMenuType?: typeof mobileMenuTypes[number] | null
   mobileMenuDirection?: typeof directions[number] | null
-  mobileMenuBackdrop?: boolean | null
+  mobileMenuBackdrop?: boolean | BackdropStatus | null
   mobileMenuHeaderVisible?: boolean | null
   heroLayout?: typeof layouts[number] | null
   sections?: DesignSection[]
@@ -43,9 +43,9 @@ export function parseProfile(value: unknown): DesignProfile {
     && /^[^/\s]+\/[^/\s]+$/.test(p.sourceProject)), 'sourceProject')
   check(p.mobileMenuType == null || mobileMenuTypes.includes(p.mobileMenuType), 'mobileMenuType')
   check(p.mobileMenuDirection == null || directions.includes(p.mobileMenuDirection), 'mobileMenuDirection')
-  for (const key of ['mobileMenuBackdrop', 'mobileMenuHeaderVisible'] as const) {
-    check(p[key] == null || typeof p[key] === 'boolean', key)
-  }
+  check(p.mobileMenuBackdrop == null || typeof p.mobileMenuBackdrop === 'boolean'
+    || backdropStatuses.includes(p.mobileMenuBackdrop), 'mobileMenuBackdrop')
+  check(p.mobileMenuHeaderVisible == null || typeof p.mobileMenuHeaderVisible === 'boolean', 'mobileMenuHeaderVisible')
   check(p.heroLayout == null || layouts.includes(p.heroLayout), 'heroLayout')
   check(p.legalFormat == null || legalFormats.includes(p.legalFormat), 'legalFormat')
   check(p.components === undefined || (Array.isArray(p.components)

@@ -174,7 +174,8 @@ test('read-only CLI works with just public JSON and preserves comparison order',
   assert.throws(() => run('inspect', 'missing'))
   const mobileMenu = { type: 'drawer', direction: 'right', overlay: false } as const
   const drawer = { ...project, analysis: { ...project.analysis!, mobileMenu } }
-  for (const invalid of [{ type: 'bad' }, { direction: 'bad' }, { overlay: 1 }, { backdrop: true }, { headerVisible: 'yes' }]) {
+  for (const invalid of [{ type: 'bad' }, { direction: 'bad' }, { overlay: 1 }, { backdrop: true },
+    { backdropStatus: 'present' }, { backdropStatus: 'maybe' }, { headerVisible: 'yes' }]) {
     assert.ok(!isAnalysis({ ...drawer.analysis, mobileMenu: { ...mobileMenu, ...invalid } }))
   }
   assert.equal(browse([project, { ...drawer, lastIndexedRevision: 'old' }], { mobileMenuType: 'drawer' }).total, 0)
@@ -182,6 +183,9 @@ test('read-only CLI works with just public JSON and preserves comparison order',
   assert.deepEqual(run('search', '--mobile-menu-type', 'drawer'), [drawer])
   assert.deepEqual(run('search', '--mobile-menu-direction', 'right', '--mobile-menu-backdrop', 'false'), [drawer])
   assert.deepEqual(run('search', '--mobile-menu-header-visible', 'false'), [])
+  assert.deepEqual(run('search', '--mobile-menu-backdrop', 'absent'), [drawer])
+  assert.deepEqual(run('search', '--mobile-menu-backdrop', 'unknown'), [{ ...other, analysis: null }])
+  assert.deepEqual(run('search', '--mobile-menu-backdrop', 'not-applicable'), [])
   assert.throws(() => run('search', '--mobile-menu-backdrop', 'maybe'))
   assert.deepEqual(run('search', 'split hero', '--mobile-menu-type', 'dropdown'), [])
   assert.deepEqual(run('search', '--mobile-menu-type', 'unknown'), [{ ...other, analysis: null }])

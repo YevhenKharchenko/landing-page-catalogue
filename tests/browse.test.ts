@@ -59,7 +59,7 @@ test('Chromium browses under a subpath and requests only selected views', async 
   await page.selectOption('#mobile-menu-type', '')
   await page.selectOption('#menu-direction', 'right')
   await page.selectOption('#menu-header', 'true')
-  await page.selectOption('#menu-backdrop', 'false')
+  await page.selectOption('#menu-backdrop', 'absent')
   assert.equal(await page.innerText('#count'), String(browse(data.projects, {
     mobileMenuDirection: 'right', mobileMenuHeaderVisible: true, mobileMenuBackdrop: false,
   }).total))

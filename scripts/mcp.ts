@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { McpServer } from '@modelcontextprotocol/server'
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio'
 import { z } from 'zod'
-import { components, currentAnalysis, detected, directions, layouts, menuFacts, mobileMenuTypes, placements, sectionKinds, sections } from '../core/analysis.ts'
+import { backdropStatus, backdropStatuses, components, currentAnalysis, detected, directions, layouts, menuFacts, mobileMenuTypes, placements, sectionKinds, sections } from '../core/analysis.ts'
 import { filterProjects } from '../core/browse.ts'
 import { isCatalogue, legalFormats, shotKinds, type Project } from '../core/catalogue.ts'
 import { rankProjects } from '../core/match.ts'
@@ -29,12 +29,13 @@ async function loadCatalogue() {
 
 const name = z.string().trim().min(1).max(150).regex(/^(?:[\w-]+\/)?[\w.-]+$/)
 const limit = z.int().min(1).max(10).default(10)
+const backdrop = z.union([z.boolean(), z.enum(backdropStatuses)])
 const profile = z.strictObject({
   schemaVersion: z.literal(1),
   sourceProject: name.optional().describe('Full owner/name to exclude'),
   mobileMenuType: z.enum(mobileMenuTypes).nullish(),
   mobileMenuDirection: z.enum(directions).nullish(),
-  mobileMenuBackdrop: z.boolean().nullish(),
+  mobileMenuBackdrop: backdrop.nullish(),
   mobileMenuHeaderVisible: z.boolean().nullish(),
   heroLayout: z.enum(layouts).nullish(),
   legalFormat: z.enum(legalFormats).nullish(),
@@ -61,7 +62,7 @@ async function main() {
       const shot = p.screenshots?.[kind]
       if (shot?.status === 'success' && shot.path) screenshots[kind] = new URL(shot.path, base).href
     }
-    return { fullName: p.fullName, repositoryUrl: p.repositoryUrl, deployedUrl: p.deployedUrl, screenshots }
+    return { mobileMenuBackdropStatus: backdropStatus(currentAnalysis(p)?.mobileMenu), fullName: p.fullName, repositoryUrl: p.repositoryUrl, deployedUrl: p.deployedUrl, screenshots }
   }
 
   server.registerTool('search_projects', {
@@ -74,7 +75,7 @@ async function main() {
       heroLayout: z.enum([...layouts, 'unanalysed']).optional(),
       mobileMenuType: z.enum(mobileMenuTypes).optional(),
       mobileMenuDirection: z.enum(directions).optional(),
-      mobileMenuBackdrop: z.boolean().optional(),
+      mobileMenuBackdrop: backdrop.optional(),
       mobileMenuHeaderVisible: z.boolean().optional(),
       component: z.enum(components).optional(),
       sort: z.enum(['newest', 'oldest', 'az', 'za']).optional(),

@@ -1,5 +1,5 @@
 import { searchProjects, type Project } from './catalogue.ts'
-import { currentAnalysis, menuFacts, type Analysis } from './analysis.ts'
+import { backdropStatus, type BackdropStatus, currentAnalysis, menuFacts, type Analysis } from './analysis.ts'
 
 export const pageSize = 24
 export const nameOf = (project: Project) => project.fullName.split('/')[1]
@@ -15,7 +15,7 @@ interface Options {
   layout?: string
   mobileMenuType?: string
   mobileMenuDirection?: string
-  mobileMenuBackdrop?: boolean
+  mobileMenuBackdrop?: boolean | BackdropStatus
   mobileMenuHeaderVisible?: boolean
   component?: Component | readonly Component[]
   sort?: string
@@ -27,6 +27,8 @@ export function filterProjects(projects: readonly Project[], {
   component = [], sort = 'newest',
 }: Options = {}) {
   const required = typeof component === 'string' ? [component] : component
+  const status = typeof mobileMenuBackdrop === 'boolean'
+    ? (mobileMenuBackdrop ? 'present' : 'absent') : mobileMenuBackdrop
   const matches = searchProjects(projects, query).filter(project => {
     const a = currentAnalysis(project)
     const menu = menuFacts(a?.mobileMenu)
@@ -34,7 +36,7 @@ export function filterProjects(projects: readonly Project[], {
       && (!layout || (a?.heroLayout ?? 'unanalysed') === layout)
       && (!mobileMenuType || (menu.mobileMenuType ?? 'unknown') === mobileMenuType)
       && (!mobileMenuDirection || menu.mobileMenuDirection === mobileMenuDirection)
-      && (mobileMenuBackdrop == null || menu.mobileMenuBackdrop === mobileMenuBackdrop)
+      && (status == null || backdropStatus(a?.mobileMenu) === status)
       && (mobileMenuHeaderVisible == null || menu.mobileMenuHeaderVisible === mobileMenuHeaderVisible)
       && required.every(key => a?.components[key] === true)
   })

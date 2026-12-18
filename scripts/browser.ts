@@ -1,4 +1,4 @@
-import type { MobileMenu } from '../core/analysis.ts'
+import { backdropFlag, type BackdropStatus, type MobileMenu } from '../core/analysis.ts'
 import type { Page } from 'playwright'
 
 export async function prepare(page: Page, url: string) {
@@ -53,7 +53,37 @@ function snapshot(geometry: boolean) {
   }]))
   const header = [...boxes].find(([el, { rect, visible }]) => visible && rect.height > 0
     && rect.top < 100 && rect.bottom > 0 && el.matches('header, [role="banner"]'))?.[0]
-  return { links, boxes, header }
+  // Compare paint as well as geometry. A persistent transparent layer may
+  // acquire a tint or blur without moving when the menu opens.
+  const layers = new Map<Element, Map<string, string>>()
+  const samples = []
+  if (geometry) {
+    for (let y = 0.15; y < 1; y += 0.1) {
+      for (let x = 0.05; x < 1; x += 0.1) {
+        const px = x * innerWidth, py = y * innerHeight
+        samples.push({ index: samples.length, x: px, y: py, hit: document.elementFromPoint(px, py) })
+      }
+    }
+    for (const [el, { visible, rect }] of boxes) {
+      if (!visible) continue
+      for (const pseudo of ['', '::before', '::after', ...(el.matches('dialog:modal') ? ['::backdrop'] : [])]) {
+        const css = getComputedStyle(el, pseudo || null)
+        if (pseudo && pseudo !== '::backdrop' && css.content === 'none') continue
+        if (css.display === 'none' || css.visibility !== 'visible' || Number(css.opacity) === 0) continue
+        if (!['fixed', 'absolute'].includes(css.position) && pseudo !== '::backdrop') continue
+        if (css.backgroundColor === 'rgba(0, 0, 0, 0)' && css.backgroundImage === 'none'
+          && css.backdropFilter === 'none') continue
+        const width = pseudo ? parseFloat(css.width) : rect.width
+        const height = pseudo ? parseFloat(css.height) : rect.height
+        if (pseudo !== '::backdrop' && (width < innerWidth * 0.45 || height < innerHeight * 0.45)) continue
+        const paint = [css.backgroundColor, css.backgroundImage, css.backdropFilter, css.opacity,
+          css.transform, css.inset, css.zIndex, width, height, rect.left, rect.top].join('|')
+        if (!layers.has(el)) layers.set(el, new Map())
+        layers.get(el)!.set(pseudo, paint)
+      }
+    }
+  }
+  return { links, boxes, header, layers, samples }
 }
 
 export async function openMenu(page: Page, classify?: (menu: MobileMenu) => void) {
@@ -95,7 +125,11 @@ export async function openMenu(page: Page, classify?: (menu: MobileMenu) => void
     after = await page.evaluateHandle(snapshot, !!classify)
     const menu = await page.evaluate(measureMenu, { before, after })
     if (!menu) throw new Error('Toggle found but no visible navigation confirmed')
-    classify?.(menu)
+    if (classify) {
+      const { type, direction, headerVisible, backdropStatus } = menu
+      const backdrop = backdropFlag(backdropStatus)
+      classify({ type, direction, overlay: backdrop, backdrop, headerVisible, backdropStatus })
+    }
     return true
   } finally {
     await before.dispose()
@@ -105,11 +139,13 @@ export async function openMenu(page: Page, classify?: (menu: MobileMenu) => void
 
 type Snapshot = ReturnType<typeof snapshot>
 
-function measureMenu({ before, after }: { before: Snapshot, after: Snapshot }): MobileMenu | null {
+type Measurement = Pick<MobileMenu, 'type' | 'direction' | 'headerVisible'> & { backdropStatus: BackdropStatus }
+
+function measureMenu({ before, after }: { before: Snapshot, after: Snapshot }): Measurement | null {
   const added = after.links.filter(link => !before.links.some(old => old.key === link.key))
   if (added.length < 2) return null
 
-  if (!after.boxes.size) return { type: 'unknown', direction: null, overlay: null }
+  if (!after.boxes.size) return { type: 'unknown', direction: null, backdropStatus: 'unknown' }
 
   // Walk out from revealed links to the panel, stopping before a wrapping backdrop.
   let panel: Element | undefined
@@ -139,7 +175,7 @@ function measureMenu({ before, after }: { before: Snapshot, after: Snapshot }): 
     const content = exposed.some(el => el.closest('a, button, img, svg, [role="button"]'))
     headerVisible = !exposed.length ? false : content || exposed.length >= 5 ? true : null
   }
-  if (!panel) return { type: 'unknown', direction: null, overlay: null, backdrop: null, headerVisible }
+  if (!panel) return { type: 'unknown', direction: null, backdropStatus: 'unknown', headerVisible }
   const r = panel.getBoundingClientRect()
   const w = r.width / innerWidth
   const h = r.height / innerHeight
@@ -155,20 +191,41 @@ function measureMenu({ before, after }: { before: Snapshot, after: Snapshot }): 
     if (Math.abs(dy) > Math.max(40, 2 * Math.abs(dx))) direction = dy > 0 ? 'bottom' : 'top'
   }
 
-  // A backdrop must newly cover the viewport and paint a layer behind the panel.
+  // Only a separate layer can dim the page outside the panel. Ignore panel
+  // artwork, including translucent fills, images and backdrop-filter effects.
+  const outside = after.samples.filter(({ x, y }) =>
+    x < r.left || x >= r.right || y < r.top || y >= r.bottom)
+  let ambiguous = false
   let painted = false
-  for (const [el, { rect, visible }] of after.boxes) {
-    if (!visible || panel.contains(el) || rect.right < innerWidth * 0.95 || rect.bottom < innerHeight * 0.95
-      || rect.top > 4 || rect.left > 4) continue
-    const style = getComputedStyle(el)
-    if (!['fixed', 'absolute'].includes(style.position)) continue
-    const prior = before.boxes.get(el)
-    if (prior?.visible && prior.rect.left <= 4 && prior.rect.top <= 4
-      && prior.rect.right >= innerWidth * 0.95 && prior.rect.bottom >= innerHeight * 0.95) continue
-    if (style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.backgroundImage === 'none'
-      && style.backdropFilter === 'none') continue
-    painted = true
-    break
+  for (const [el, layers] of after.layers) {
+    for (const [pseudo, paint] of layers) {
+      if (before.layers.get(el)?.get(pseudo) === paint) continue
+      if (pseudo === '::backdrop') {
+        if (el.contains(panel)) painted = true
+        continue
+      }
+      const css = getComputedStyle(el, pseudo || null)
+      if (panel.contains(el) && !(pseudo && css.position === 'fixed')) continue
+      if (Number(css.zIndex) < 0 && !el.contains(panel)) {
+        ambiguous = true
+        continue
+      }
+      const box = el.getBoundingClientRect()
+      if (pseudo) {
+        // Computed pseudo styles have no client rect. Only accept an explicit
+        // viewport origin and size, otherwise avoid inferring absence.
+        if (css.position === 'fixed' && css.left === '0px' && css.top === '0px'
+          && parseFloat(css.width) >= innerWidth * 0.95 && parseFloat(css.height) >= innerHeight * 0.95
+          && css.transform === 'none') painted = true
+        else ambiguous = true
+        continue
+      }
+      const covered = outside.filter(({ x, y }) => x >= box.left && x < box.right && y >= box.top && y < box.bottom)
+      if (!covered.length) continue
+      if (covered.length >= outside.length * 0.85 && (el.contains(panel)
+        || covered.some(({ hit }) => el.contains(hit)) || css.pointerEvents === 'none')) painted = true
+      else ambiguous = true
+    }
   }
 
   const centered = Math.abs(r.left - (innerWidth - r.right)) < innerWidth * 0.1
@@ -179,6 +236,10 @@ function measureMenu({ before, after }: { before: Snapshot, after: Snapshot }): 
     : centered && r.bottom < innerHeight && (painted || top > 0.2) && w < 0.95 ? 'modal'
     : detached && centered && (direction === 'bottom' || w < 0.75) ? 'popover'
     : top >= -0.05 && top <= 0.2 && h < 0.88 ? 'dropdown' : 'unknown'
-  const backdrop = painted ? true : type === 'fullscreen' || type === 'unknown' ? null : false
-  return { type, direction, overlay: backdrop, backdrop, headerVisible }
+  const stable = outside.filter(point => point.hit && before.samples[point.index].hit === point.hit)
+  const backdropStatus: BackdropStatus = type === 'fullscreen' && !outside.length ? 'not-applicable'
+    : painted ? 'present'
+    : type === 'unknown' || ambiguous || outside.length < 3 || stable.length < outside.length * 0.8 ? 'unknown'
+    : 'absent'
+  return { type, direction, backdropStatus, headerVisible }
 }

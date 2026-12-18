@@ -6,11 +6,25 @@ export const components = ['carousel', 'accordion', 'burger menu', 'sticky heade
 export const technologies = ['HTML', 'CSS', 'JavaScript', 'ES modules', 'Swiper', 'Vite'] as const
 export const mobileMenuTypes = ['fullscreen', 'drawer', 'partial-drawer', 'dropdown', 'popover', 'modal', 'unknown'] as const
 export const directions = ['left', 'right', 'top', 'bottom'] as const
+export const backdropStatuses = ['present', 'absent', 'unknown', 'not-applicable'] as const
+export type BackdropStatus = typeof backdropStatuses[number]
+
+export function backdropFlag(status: BackdropStatus) {
+  return status === 'present' ? true : status === 'absent' ? false : null
+}
+
+export function backdropStatus(menu?: MobileMenu): BackdropStatus {
+  if (menu?.backdropStatus) return menu.backdropStatus
+  const flag = menu?.backdrop ?? menu?.overlay
+  return flag == null ? 'unknown' : flag ? 'present' : 'absent'
+}
+
 export interface MobileMenu {
   type: typeof mobileMenuTypes[number]
   direction: typeof directions[number] | null
   overlay: boolean | null
   backdrop?: boolean | null
+  backdropStatus?: BackdropStatus
   headerVisible?: boolean | null
 }
 
@@ -61,6 +75,8 @@ export function isAnalysis(value: unknown): value is Analysis {
       && (a.mobileMenu.direction === null || directions.includes(a.mobileMenu.direction))
       && (a.mobileMenu.headerVisible == null || typeof a.mobileMenu.headerVisible === 'boolean')
       && (a.mobileMenu.backdrop === undefined || a.mobileMenu.backdrop === a.mobileMenu.overlay)
+      && (a.mobileMenu.backdropStatus === undefined || (backdropStatuses.includes(a.mobileMenu.backdropStatus)
+        && backdropFlag(a.mobileMenu.backdropStatus) === a.mobileMenu.overlay))
       && (a.mobileMenu.overlay === null || typeof a.mobileMenu.overlay === 'boolean')))
     && layouts.includes(a.heroLayout)
     && Array.isArray(a.sections) && a.sections.every(k => sections.includes(k))

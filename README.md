@@ -152,7 +152,7 @@ Use a JSON object with the following exact keys and case-sensitive values. Only 
 | `sourceProject` | Optional `owner/name` to exclude, case-insensitive |
 | `mobileMenuType` | `fullscreen`, `drawer`, `partial-drawer`, `dropdown`, `popover`, `modal`, `unknown` |
 | `mobileMenuDirection` | Opening origin, one of `left`, `right`, `top`, `bottom` |
-| `mobileMenuBackdrop` | Boolean for a separate painted viewport layer |
+| `mobileMenuBackdrop` | `present`, `absent`, `not-applicable` or `unknown`. Booleans remain aliases for present and absent. |
 | `mobileMenuHeaderVisible` | Boolean for the original header remaining visible |
 | `heroLayout` | `centered`, `split`, `full-width`, `other`, `unknown` |
 | `sections` | Array of objects in desktop reading order, including repeated blocks |
@@ -307,7 +307,7 @@ Filter the grid by mobile menu type, opening edge, backdrop and original header 
 
 ```sh
 npm run catalogue -- search --mobile-menu-type partial-drawer --mobile-menu-direction right --json
-npm run catalogue -- search --mobile-menu-backdrop false --mobile-menu-header-visible true
+npm run catalogue -- search --mobile-menu-backdrop absent --mobile-menu-header-visible true
 npm run catalogue -- inspect line-puzzle
 ```
 
@@ -317,7 +317,7 @@ Restart the local MCP server after updating the code or catalogue. For `search_p
 {
   "mobileMenuType": "popover",
   "mobileMenuDirection": "bottom",
-  "mobileMenuBackdrop": false,
+  "mobileMenuBackdrop": "absent",
   "mobileMenuHeaderVisible": true
 }
 ```
@@ -326,7 +326,7 @@ Exact filters require evidence, including when requesting false. The type filter
 
 ### Storage and measurement
 
-Catalogue and profile versions remain 1. Current v2 analysis accepts an optional `mobileMenu`, for example `{"type":"modal","direction":null,"overlay":true,"backdrop":true,"headerVisible":false}`. The last two fields are optional for legacy data. New measurements mirror backdrop into the original overlay field. Older overlay values remain searchable. Null means inconclusive. Sync does not backfill menus. A desktop refresh retains them only for the same revision and URL.
+Catalogue and profile versions remain 1. Current v2 analysis accepts an optional `mobileMenu`, for example `{"type":"modal","direction":null,"overlay":true,"backdrop":true,"headerVisible":false,"backdropStatus":"present"}`. The last three fields are optional for legacy data. New measurements keep the original `overlay` and `backdrop` booleans in sync. Both are null for unknown and not applicable. Sync does not backfill menus. A desktop refresh retains them only for the same revision and URL.
 
 Run `npm run menus -- windledger marketingze line-puzzle` with 1 to 30 explicit names. The command remeasures every named project, including successful records. Select only missing or failed projects for retries. It uses three Chromium workers and requires current analysis and matching successful menu capture metadata. It reuses screenshot preparation, the 390 x 844 viewport and burger verification. It updates only catalogue metadata, preserves prior results on failure and takes no screenshots.
 
@@ -343,7 +343,22 @@ The classifier locates a positioned ancestor shared by newly revealed navigation
 
 Side panels must be narrower than 90% and within 4% of a horizontal edge. A modal label describes appearance only. Focus trapping and keyboard dismissal are untested. Unresolved geometry yields `unknown`.
 
-Backdrop detection checks for a newly visible painted viewport layer outside the panel. Fullscreen coverage without such evidence is inconclusive. Pseudo-elements, integrated tints, existing layers that change paint and complex nesting may evade detection. Header visibility samples nine points on the original header after opening, excluding menu descendants. A partly exposed header can count when controls or branding remain visible. A narrow ambiguous strip yields null. Hit testing can miss transparent or non-interactive layers.
+### Backdrop status
+
+A backdrop is a separate painted layer over the page outside the open panel. The panel's own solid color, artwork, translucent fill or blur does not count. Chromium compares visibility, geometry and computed paint before and after opening. It also checks a grid of hit targets outside the panel.
+
+| Filter value | Evidence for new measurements |
+| --- | --- |
+| `present` | A new or changed layer covers at least 85% of sampled outside points with supporting hit, wrapper or pointer-event evidence. A viewport-sized fixed pseudo-element or native modal backdrop can also qualify. |
+| `absent` | The panel leaves at least three outside samples, at least 80% retain their original hit targets, and no competing paint evidence was found. |
+| `unknown` | Missing or stale data, unresolved geometry, ambiguous layers or insufficient stable outside samples. |
+| `not-applicable` | A fullscreen menu leaves no sampled outside region. This is distinct from a confirmed absence. |
+
+Use these values in the web dropdown, CLI `--mobile-menu-backdrop` and MCP `search_projects.mobileMenuBackdrop`. MCP returns the resolved `mobileMenuBackdropStatus`. Search accepts true and false as aliases for present and absent. Profiles ignore unknown requests and score not applicable as a distinct value. A missing `backdropStatus` falls back to legacy backdrop or overlay evidence (true to present, false to absent, null to unknown). Legacy labels are not independently verified by this conversion.
+
+The detector samples a single viewport after settling. Animated backgrounds, stacking contexts, clipped layers, non-interactive elements and transformed pseudo-elements can make the result uncertain. Screenshots alone cannot prove the DOM structure.
+
+Header visibility samples nine points on the original header after opening, excluding menu descendants. A partly exposed header can count when controls or branding remain visible. A narrow ambiguous strip yields null. Hit testing can miss transparent or non-interactive layers.
 
 ### Expanded pilot results
 
@@ -367,7 +382,19 @@ All 296 current records have a known menu type. The snapshot contains 158 fullsc
 | Measurement | Recorded values | Unknown |
 | --- | --- | ---: |
 | Opening origin | 59 right, 4 bottom, 1 top, 0 left | 232 |
-| Separate backdrop | 1 detected, 137 undetected | 158 |
+| Separate backdrop | 1 present, 136 absent, 158 not applicable | 1 |
 | Original header | 224 visible, 67 hidden | 5 |
 
-All unresolved backdrop values occur on fullscreen menus. The only confirmed separate backdrop belongs to `line-puzzle`. A null attribute on a classified menu is valid and does not trigger a retry. Coverage counts describe the stored evidence. Static screenshots cannot establish the opening path or prove that a visual effect uses a separate DOM layer.
+### Backdrop pilot
+
+The pilot reviewed paired saved screenshots and rendered DOM layers for 20 projects across all six types. All 16 sampled negative records remained absent. Four of these used blur on the menu itself (openmeadow, megacorezen, autospoton and match-xise). Only line-puzzle had a separate painted wrapper. Brightcanvas, growlix and clickorizon covered the viewport, making an outside backdrop inapplicable.
+
+The other sampled negatives were goldenform, silentwindow, coregamehub, quietcrest, goldenframe, neonjack, windledger, softmotionway, fast-zoneer, mentaium, match-mania and marketingze.
+
+### Final backdrop verification
+
+All 296 projects have an explicit `backdropStatus`. The web, CLI and MCP filters agree on all four groups. Only `line-puzzle` has a separate painted backdrop. The 136 absent results include panels that blur their own backgrounds. All 158 fullscreen menus have no sampled outside region and are classified as not applicable.
+
+The remaining project, `logicvia`, has a 375 x 739 dropdown at (8, 75) in a 390 x 844 viewport. Every sampled point falls inside the panel. Its status changed from a legacy negative to unknown because there is insufficient evidence to confirm absence. Unknown is a completed result. Check for a missing status field when selecting projects to retry.
+
+Paired screenshot and rendered DOM checks covered 16 projects across all menu types and statuses. The verification established coverage and filter consistency. The small number of positive examples limits conclusions about accuracy on other sites.
