@@ -145,6 +145,17 @@ test('schema rejects invalid metadata and stale evidence cannot satisfy searches
   assert.throws(() => resolveProject([project, { ...other, fullName: 'other/alpha' }], 'alpha'))
 })
 
+test('component filters require every selected flag on current analysis', () => {
+  const missing = { ...project, analysis: undefined }
+  const stale = { ...project, lastIndexedRevision: 'old' }
+  const partial = { ...project, analysis: { ...project.analysis!, components: { ...project.analysis!.components, accordion: null } } }
+  const projects = [project, partial, missing, stale]
+  assert.equal(browse(projects, { component: [] }).total, 4)
+  assert.equal(browse(projects, { component: 'carousel' }).total, 2)
+  assert.deepEqual(browse(projects, { component: ['carousel', 'accordion'] }).items, [project])
+  assert.equal(browse(projects, { component: ['carousel', 'accordion', 'cta'] }).total, 0)
+})
+
 test('read-only CLI works with just public JSON and preserves comparison order', async t => {
   const cwd = await mkdtemp(join(tmpdir(), 'catalogue-query-'))
   t.after(() => rm(cwd, { recursive: true, force: true }))

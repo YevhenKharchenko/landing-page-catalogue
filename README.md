@@ -6,6 +6,8 @@ Page Index is a static catalogue built with Vite and vanilla TypeScript. Search 
 
 The grid shows 24 projects per page, newest first. Sort by creation time or repository name in either direction. Unknown dates sort last. Combine search with creation year and legal format. The count covers all matches. Changing a control returns to page one. Reset filters restores the initial search, filters and sort.
 
+Open **All components** to select **Carousel**, **FAQ** or **CTA buttons**. Each project must have every checked component. The trigger shows the number selected. Clear all three to remove the component restriction while keeping other filters. Use Enter or Space to open, Tab to move between options, Space to toggle and Escape to close. **FAQ** is the web label for the existing `accordion` component. CLI and MCP names are unchanged. A section labelled `faq` alone does not satisfy this filter.
+
 Open a thumbnail to inspect Desktop, Mobile or Mobile menu. Only the active view loads full screenshots. Full size opens the original WebP in a new tab. Close or press Escape to return to the same grid position.
 
 Check Compare on two or three projects, even across pages or filters. The selection bar lets you remove individual projects or clear all. Comparison switches all columns together. Scroll horizontally on narrow screens. Missing captures have placeholders. Search and selection live in memory and reset on reload.

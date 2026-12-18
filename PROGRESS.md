@@ -23,7 +23,11 @@
 
 12. **Full mobile menu verification.** All 296 records have current, known types. Counts are 158 fullscreen, 121 dropdown, 7 partial drawer, 5 drawer, 4 popover and 1 modal. Zero missing, stale, pending or failed classifications required a retry. No live project was reprocessed.
 
+13. **Component filter.** The web dropdown combines Carousel, FAQ and CTA buttons with AND logic. Its trigger shows the selected count. FAQ uses the accordion flag in filtering and previews. Burger menu and sticky header remain available through CLI and MCP. Catalogue SHA-256 stayed unchanged.
+
 ## Verification and limitations
+
+- All 40 tests, type checking and production build passed. Chromium verified all eight component combinations under a subpath at 1440 px and with touch emulation at 375 and 320 px. All three options returned 80 projects. Clearing them restored 296. Checked pagination, reset with the dropdown open, outside dismissal, keyboard focus, Tab, Space, Enter and Escape. CLI and local MCP counts matched for all five original components. Physical devices and screen readers were not tested.
 
 - Direction was recorded for 64 (59 right, 4 bottom, 1 top, 0 left) and unknown for 232. Backdrop detection found 1 positive, 137 negative and 158 unknown, all fullscreen. Overlay values agreed throughout. Original headers were visible on 224, hidden on 67 and unresolved on 5. Paired saved views for 24 projects covered all six types and all five unresolved headers. This checks appearance only. Motion and DOM layers cannot be independently verified from stills.
 - All 18 filter cases returned identical project sets across the built web app under a subpath, CLI and local MCP. All five MCP tools passed, including inspection of 296 records. Nine profiles gave matching CLI/MCP rankings and independently checked scores and coverage. All 39 tests, type checking and production build passed.

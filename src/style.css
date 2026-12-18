@@ -44,7 +44,43 @@ h2, h3 { letter-spacing: -.025em; overflow-wrap: anywhere; }
   padding: 0;
   margin: 0 0 22px;
 }
-.toolbar label { grid-column: span 2; }
+.toolbar > label { grid-column: span 2; }
+.component-filter { position: relative; min-width: 0; }
+#component {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  font-weight: 400;
+}
+#component::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#component[aria-expanded=true] { border-color: #bc4118; }
+#component[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+#component-options {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 5px);
+  right: 0;
+  width: 100%;
+  min-width: 152px;
+  padding: 5px;
+  background: white;
+  border: 1px solid #d9d8d2;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px #25252020;
+}
+#component-options.above { top: auto; bottom: calc(100% + 5px); }
+#component-options label { min-height: 44px; padding: 0 10px; border-radius: 6px; }
+#component-options label:is(:hover, :focus-within) { background: #f8f8f5; }
+#component-options label:has(:checked) { background: #ffe6d9; color: #a73a12; }
 label { position: relative; }
 label svg { position: absolute; left: 14px; }
 input, select, button { font-family: inherit; font-size: inherit; color: inherit; }

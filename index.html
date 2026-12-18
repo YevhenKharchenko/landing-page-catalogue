@@ -45,7 +45,14 @@
         <select id="menu-header" aria-label="Header with menu open">
           <option value="">Any header</option><option value="true">Header visible</option><option value="false">Header hidden</option>
         </select>
-        <select id="component" aria-label="Component"><option value="">All components</option></select>
+        <div class="component-filter">
+          <button type="button" id="component" aria-expanded="false" aria-controls="component-options">All components</button>
+          <div id="component-options" role="group" aria-label="Required components" hidden>
+            <label><input type="checkbox" value="carousel">Carousel</label>
+            <label><input type="checkbox" value="accordion">FAQ</label>
+            <label><input type="checkbox" value="cta">CTA buttons</label>
+          </div>
+        </div>
         <select id="sort" aria-label="Sort projects">
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>

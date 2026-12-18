@@ -38,7 +38,7 @@ function column(project: Project, view: View) {
   ].filter(Boolean).join('  /  ')
   details.title = project.lastIndexedRevision ?? ''
   const analysis = currentAnalysis(project)
-  if (analysis) details.append(document.createElement('br'), describe(analysis))
+  if (analysis) details.append(document.createElement('br'), describe(analysis).replace('accordion', 'FAQ'))
   const links = projectLinks(project)
   const shot = project.screenshots?.[view]
   const frame = document.createElement('div')
