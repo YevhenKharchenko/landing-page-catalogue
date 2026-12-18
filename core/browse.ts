@@ -1,5 +1,5 @@
 import { searchProjects, type Project } from './catalogue.ts'
-import { backdropStatus, type BackdropStatus, currentAnalysis, menuFacts, type Analysis } from './analysis.ts'
+import { backdropStatus, type BackdropStatus, currentAnalysis, menuFacts, type Analysis, type SectionLayout } from './analysis.ts'
 
 export const pageSize = 24
 export const nameOf = (project: Project) => project.fullName.split('/')[1]
@@ -7,8 +7,22 @@ export const yearOf = (project: Project) => project.createdAt?.slice(0, 4) ?? 'U
 export const formatOf = (project: Project) => project.legalFormat ?? 'Unknown'
 
 type Component = keyof Analysis['components']
+type Purpose = Analysis['sections'][number]
 
-interface Options {
+export interface SectionConstraint {
+  layouts?: readonly SectionLayout['layout'][]
+  gridColumns?: readonly number[]
+  imagePlacements?: readonly NonNullable<SectionLayout['imagePlacement']>[]
+  purposes?: readonly Purpose[]
+}
+
+export interface StructuralFilters {
+  sectionConstraints?: readonly SectionConstraint[]
+  minSectionCount?: number
+  maxSectionCount?: number
+}
+
+interface Options extends StructuralFilters {
   query?: string
   legal?: string
   year?: string
@@ -22,11 +36,44 @@ interface Options {
   page?: number
 }
 
+function matchesSection(row: SectionLayout, purpose: Purpose, constraint: SectionConstraint) {
+  const { layouts, gridColumns, imagePlacements, purposes } = constraint
+  return purpose !== 'footer'
+    && (!purposes?.length || purposes.includes(purpose))
+    && (!layouts?.length || layouts.includes(row.layout))
+    && (!gridColumns?.length || (row.layout === 'card-grid' && row.columns != null && gridColumns.includes(row.columns)))
+    && (!imagePlacements?.length || (row.imagePlacement != null && imagePlacements.includes(row.imagePlacement)))
+}
+
+function matchesSections(a: Analysis, constraints: readonly SectionConstraint[]) {
+  const rows = a.sectionLayouts
+  if (!rows || rows.length !== a.sections.length || constraints.length > rows.length) return false
+
+  // Find an augmenting path for each constraint. A broad match can move to
+  // another section when a narrower constraint needs its current section.
+  const assigned = new Map<number, SectionConstraint>()
+  const assign = (constraint: SectionConstraint, visited: Set<number>): boolean => {
+    for (const [i, row] of rows.entries()) {
+      if (visited.has(i) || !matchesSection(row, a.sections[i], constraint)) continue
+      visited.add(i)
+      const previous = assigned.get(i)
+      if (!previous || assign(previous, visited)) {
+        assigned.set(i, constraint)
+        return true
+      }
+    }
+    return false
+  }
+  return constraints.every(constraint => assign(constraint, new Set()))
+}
+
 export function filterProjects(projects: readonly Project[], {
   query = '', legal, year, layout, mobileMenuType, mobileMenuDirection, mobileMenuBackdrop, mobileMenuHeaderVisible,
-  component = [], sort = 'newest',
+  component = [], sort = 'newest', sectionConstraints = [], minSectionCount, maxSectionCount,
 }: Options = {}) {
   const required = typeof component === 'string' ? [component] : component
+  const constraints = sectionConstraints.filter(c =>
+    c.layouts?.length || c.gridColumns?.length || c.imagePlacements?.length || c.purposes?.length)
   const status = typeof mobileMenuBackdrop === 'boolean'
     ? (mobileMenuBackdrop ? 'present' : 'absent') : mobileMenuBackdrop
   const matches = searchProjects(projects, query).filter(project => {
@@ -39,6 +86,9 @@ export function filterProjects(projects: readonly Project[], {
       && (status == null || backdropStatus(a?.mobileMenu) === status)
       && (mobileMenuHeaderVisible == null || menu.mobileMenuHeaderVisible === mobileMenuHeaderVisible)
       && required.every(key => a?.components[key] === true)
+      && (minSectionCount === undefined || (a?.sectionCount != null && a.sectionCount >= minSectionCount))
+      && (maxSectionCount === undefined || (a?.sectionCount != null && a.sectionCount <= maxSectionCount))
+      && (!constraints.length || (!!a && matchesSections(a, constraints)))
   })
   matches.sort((a, b) => {
     const name = nameOf(a).localeCompare(nameOf(b), 'en', { sensitivity: 'base' })

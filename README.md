@@ -6,7 +6,21 @@ Page Index is a static catalogue built with Vite and vanilla TypeScript. Search 
 
 The grid shows 24 projects per page, newest first. Sort by creation time or repository name in either direction. Unknown dates sort last. Combine search with creation year and legal format. The count covers all matches. Changing a control returns to page one. Reset filters restores the initial search, filters and sort.
 
-Open **All components** to select **Carousel**, **FAQ** or **CTA buttons**. Each project must have every checked component. The trigger shows the number selected. Clear all three to remove the component restriction while keeping other filters. Use Enter or Space to open, Tab to move between options, Space to toggle and Escape to close. **FAQ** is the web label for the existing `accordion` component. CLI and MCP names are unchanged. A section labelled `faq` alone does not satisfy this filter.
+On desktop, use the hero selector and the grouped controls beside search. **Components** requires every checked component (Carousel, Accordion or CTA buttons). Accordion uses the existing `accordion` evidence. A section labelled `faq` alone does not qualify. **Mobile menu** groups type, opening edge, backdrop and header visibility. **More filters** contains legal format and creation year. Use Enter or Space to open a group, Tab to move between controls and Space to toggle a checkbox. Escape returns focus to the group button. Clicking or moving focus outside closes the dropdown.
+
+At 700px and below, **Filters** opens a full-screen dialog with collapsible General, Hero, Components, Structure and Mobile menu groups. Changes apply immediately. **Show N projects** returns to the grid. Closing with × or Escape also keeps changes. The reset and result buttons stay visible while the groups scroll.
+
+Group buttons show active selection counts. Remove individual filters using the chips below the toolbar. **Clear all** and **Reset filters** restore the default search, filters and sorting while preserving comparison selections. Resizing preserves the current filters.
+
+### Filter by page structure
+
+Open **Structure** below the desktop toolbar or inside **Filters** on mobile. Choose a layout, grid column count, image placement or section purpose. Selections in one field are alternatives. All populated fields in a requirement must match the same section. **Add requirement** asks for another distinct section, in any order. Blank requirements have no effect.
+
+For example, select **3** under Grid columns and **Features** under Section purpose. Add a requirement and select **Split text/image** and **Right** for an additional split section with its image on the right. Grid columns come from measured card grids and imply Card grid automatically. Clear columns before choosing other layouts, or clear non-grid layouts to enable columns. The interface offers known values only.
+
+Min and Max are inclusive whole-page section counts, including the hero and excluding the footer. Leave either blank for an open bound. Negative, fractional or reversed ranges show an error and are ignored until corrected. Other filters stay active.
+
+Each populated requirement and the range contribute one chip and one count. Chips summarize selections, such as **6–9 sections** or **Features · 3-column grid**. Alternatives use “or”. Repeated requirements have separate, individually removable chips and need distinct sections. Requirement numbers appear only in the expanded panel. **Clear structure** leaves search, other filters, sorting and comparisons intact. Escape closes an open checkbox list before closing the surrounding panel or dialog.
 
 Open a thumbnail to inspect Desktop, Mobile or Mobile menu. Only the active view loads full screenshots. Full size opens the original WebP in a new tab. Close or press Escape to return to the same grid position.
 
@@ -30,7 +44,8 @@ npm run dev
 | `npm run screenshots -- repo-name` | Capture or retry one project, or supply several names separated by spaces |
 | `npm run screenshots -- --force repo-name` | Refresh all four views for one project |
 | `npm run screenshots` | Process all accepted projects incrementally |
-| `npm run sync` | Discover repositories, inspect changes and retry outstanding screenshots locally |
+| `npm run sync` | Discover repositories, inspect changes and refresh screenshots, structural analysis and mobile menus incrementally |
+| `npm run menus -- repo-name` | Remeasure menus for 1–30 named projects, including current results |
 | `npm run analyse -- repo-name another-name` | Analyse selected deployments with Chromium, skipping current records |
 | `npm run catalogue -- search "split hero faq"` | Find projects matching every word |
 | `npm run catalogue -- match design-profile.json --json` | Rank up to ten reusable projects against a design |
@@ -108,6 +123,8 @@ Use direct Node invocation for clients. For manual stdio testing from the checko
 
 Each result includes repository, deployed website and screenshot URLs for each returned project. Missing websites are null. Failed and unavailable shots are omitted. Names accept `owner/name` or an unambiguous short name. Search and match default to 10 results and accept limits of 1–10. Search accepts an empty object or any combination of `query` (CLI terms), `year` (four-digit string or `Unknown`), `legalFormat`, `heroLayout`, `mobileMenuType`, `mobileMenuDirection`, `mobileMenuBackdrop`, `mobileMenuHeaderVisible`, `component`, `sort` (`newest`, `oldest`, `az`, `za`) and a zero-based `offset`. Match takes the [v1 design profile](#design-profile-schema-v1) inline with at most 50 blocks. No tool accepts a local path or data source override. The server exposes no modification tools.
 
+For structural search, see [section constraints and count bounds](#structural-search-in-cli-and-mcp). The optional `components` array requires every listed component. If both `component` and `components` are present, all requirements apply.
+
 ## Deterministic metadata and search
 
 Search, inspect and compare read only `public/data/catalogue.json`. Use an unambiguous short name or `owner/name`. Add `--json` for an array of records (search and compare) or one record (inspect). Use npm's silent flag to suppress its command banner when piping to tools.
@@ -120,7 +137,9 @@ npm run --silent catalogue -- compare fieldvista openmeadow --json
 
 CLI search matches all case-insensitive words across repository names, section labels, layout, detected components, technologies, partials and legal format. Punctuation separates words. An empty result is valid. Web search retains repository substring matching. Combine the hero layout and component selectors to narrow the grid. Unanalysed projects remain visible by default.
 
-The optional `analysis` object is cached in the catalogue by extractor version, indexed tree revision and deployed URL. The read-only CLI returns `analysis: null` for missing or stale results. The grid also ignores stale data. Sync analyses new or changed accepted entries, retries failures marked `analysisPending` and refreshes outdated analyses. It leaves untouched pre-pilot entries alone. To backfill explicitly use `npm run analyse -- --all`. Add `--force` to refresh selected records after deployment-only changes. Failed loads preserve earlier evidence and exit with code 2.
+The optional `analysis` object is cached by extractor version, indexed tree revision and deployed URL. The read-only CLI returns `analysis: null` for missing or stale results. The grid also ignores stale data. Sync fills missing analyses even for unchanged accepted projects, refreshes stale analyses and retries `analysisPending` failures. Use `npm run analyse -- --all` for a desktop-only pass. Add `--force` to refresh selected records after deployment-only changes. Failed loads preserve earlier evidence and exit with code 2.
+
+When the local inspection cache lacks a matching tree, desktop analysis retains structure and Vite evidence from the same source revision. It measures browser technologies afresh. Without either source of tree evidence, structure remains null and Vite cannot be confirmed. Analysis makes no additional GitHub requests.
 
 - `sections` records visible top-level sections, section-like blocks and the site footer in order. IDs, class names, accessible labels and headings provide evidence. Unknown blocks retain their position. `sectionCount` excludes the footer, nested sections, dialogs and cookie banners. It is null when no blocks are recognised.
 - Extractor v2 aligns `sectionLayouts` one-to-one with `sections`, including the footer. Each entry has a primary `layout` (carousel, accordion, card-grid, split-text-image, centered-text, full-width-image or unknown), `imagePlacement` and `columns`. Layout detection uses desktop geometry and controls independently of section names. Mixed sections favour interactive components, then grids, splits, centered text and full-width imagery. Variable-width grids can have null columns. Null placement means the main image position is uncertain or unavailable.
@@ -130,6 +149,69 @@ The optional `analysis` object is cached in the catalogue by extractor version, 
 - `structure` contains index paths and the HTML partial count from revision-matched local inspection evidence, or null. `technologies` lists observed HTML, CSS, script, ES module and Swiper evidence. Fresh tree inspections also check for Vite configuration. Older caches may omit build tools. The separate `legalFormat` field remains authoritative.
 
 For a single block, combine a layout phrase, placement, column count and optional section label. For example, `card grid 3 columns` and `three-column card grids` require one three-column grid. `features split text image right` requires the image on the right in the features split. Standalone carousel and accordion terms remain project-wide component searches. Use a profile for constraints across multiple blocks.
+
+### Structural search in CLI and MCP
+
+Use one quoted `--section` argument per required section. Separate attributes with spaces and alternatives with commas. Repeat the flag to require another distinct section. PowerShell examples use `npm.cmd` and single quotes to keep each argument intact.
+
+```powershell
+npm.cmd run --silent catalogue -- search --section 'purposes=features gridColumns=3' --json
+npm.cmd run --silent catalogue -- search --section 'purposes=features,about gridColumns=3,4' --section 'layouts=split-text-image imagePlacements=left,right' --min-sections 6 --max-sections 9 --json
+npm.cmd run --silent catalogue -- search carousel --mobile-menu-type fullscreen --section 'gridColumns=3' --min-sections 7 --max-sections 7 --json
+```
+
+The second query requires a three- or four-column grid in Features or About, plus a separate split section with an image on either side. The last query combines project-wide metadata text and menu filters with a grid and exactly seven non-footer sections. Text terms do not bind to a particular structured constraint. Put attributes that must occur together in one `--section`.
+
+For MCP `search_projects`, pass `sectionConstraints` as an array of objects. This example adds two required components to the second CLI query.
+
+```json
+{
+  "sectionConstraints": [
+    { "purposes": ["features", "about"], "gridColumns": [3, 4] },
+    { "layouts": ["split-text-image"], "imagePlacements": ["left", "right"] }
+  ],
+  "minSectionCount": 6,
+  "maxSectionCount": 9,
+  "components": ["carousel", "accordion"],
+  "limit": 10,
+  "offset": 0
+}
+```
+
+| Section attribute | Accepted values |
+| --- | --- |
+| `layouts` | `card-grid`, `split-text-image`, `centered-text`, `full-width-image`, `carousel`, `accordion`, `unknown` |
+| `gridColumns` | Positive integers. Only card grids qualify. If specifying layouts, include `card-grid`. |
+| `imagePlacements` | `left`, `right`, `above`, `below`, `alternating`, `both-sides`, `background`, `full-width` |
+| `purposes` | `hero`, `about`, `features`, `gallery`, `faq`, `testimonials`, `contact`, `unknown` |
+
+Use nonempty arrays of distinct values in MCP and at least one attribute per constraint. Repeating a whole constraint is valid. Both interfaces include heroes, exclude footers and allow sections in any order. Unknown labels match only explicit `unknown` selections or unrestricted attributes. Missing or stale analysis cannot establish a match.
+
+`--min-sections` / `minSectionCount` and `--max-sections` / `maxSectionCount` are optional inclusive nonnegative integers. The minimum cannot exceed the maximum. MCP `components` accepts `carousel`, `accordion`, `burger menu`, `sticky header` and `cta`. To collect all MCP results, keep the filters fixed and advance `offset` by the number of returned projects until it reaches `total`.
+
+### Structural filters in TypeScript
+
+`filterProjects` and `browse` in [core/browse.ts](core/browse.ts) accept `StructuralFilters` alongside existing options. This example finds projects with 5–9 sections, a three- or four-column Features grid and a separate split section with an image on the right.
+
+```ts
+import { filterProjects, type StructuralFilters } from './core/browse.ts'
+
+const filters: StructuralFilters = {
+  minSectionCount: 5,
+  maxSectionCount: 9,
+  sectionConstraints: [
+    { purposes: ['features'], gridColumns: [3, 4] },
+    { layouts: ['split-text-image'], imagePlacements: ['right'] },
+  ],
+}
+const matches = filterProjects(catalogue.projects, filters)
+```
+
+Each `SectionConstraint` accepts arrays of `layouts`, `purposes`, `gridColumns` and `imagePlacements`. Any selected value within an array can match. All populated attributes must match the same section. Each nonempty constraint needs a distinct section, in any order. Repeating a constraint requires another matching section. Empty arrays and blank constraints have no effect.
+
+Heroes qualify and footers are excluded. Grid columns require a card grid even when no layout is selected. The optional count bounds are inclusive and apply to the project's full non-footer count. Explicit filters require current analysis and positive evidence for the requested values. A missing or unknown attribute cannot confirm a known value.
+
+CLI and MCP validate constraints before calling the shared filters. Web controls, text search and ordered design-profile ranking retain their existing behavior.
 
 ### Matching a design
 
@@ -206,9 +288,11 @@ After local setup, set `sourceAccount`, supply a read-only `GITHUB_TOKEN` or sig
 
 Every run lists all pages of public repositories. The tracked `sync-state.json` keeps successful checks outside the public site so clean CI runners can skip unchanged candidates, including rejected ones. Keep it with the generated catalogue. A missing state file rebuilds decisions from available inspection evidence. The sync checks push time, default branch, deployment URL, manual inclusion, indexed revision and status. A push can cause reinspection even when the default tree is identical. Only missing, failed or outdated views need capture. If a deployment changes independently of its URL and source revision, use `npm run screenshots -- --force repo-name`.
 
+Local and scheduled/manual Actions sync run screenshots, desktop analysis and mobile menu measurement in that order for eligible accepted projects. Each stage checks its own cache. A fully current repeat launches no browser. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. Changes to the source revision or deployed URL invalidate all three stages. For changes at the same revision and URL, force the affected screenshots and analysis, then explicitly remeasure the menu.
+
 Explicit exclusions apply even during discovery outages. Successful rejections remove entries. Missing repositories, unavailable deployments, incomplete inspections and uncertain decisions retain existing entries for review. Use an exclusion to retire a stale entry. Existing image files remain on disk and may still be accessible by URL. New manual inclusions need an accessible Pages deployment and successful inspection. The homepage inspector currently accepts only the owner's HTTPS GitHub Pages host.
 
-The last changed batch and its reasons are in `discovery/sync-inspections.json`. Identical discovery snapshots keep their original timestamp. Exit code 2 reports partial progress, including failed captures. Successful work is saved, failed checks remain eligible for retry and previous images survive. Check the printed failures and retry after any rate limit resets. Exit code 1 indicates a fatal error.
+The last changed batch and its reasons are in `discovery/sync-inspections.json`. Identical discovery snapshots keep their original timestamp. Exit code 2 reports partial progress. The summary counts `captureFailures`, `analysisFailures` and `menuFailures` separately. Successful work is saved, failed checks remain eligible for retry and previous images survive. Check the printed failures and retry after any rate limit resets. Exit code 1 indicates a fatal error.
 
 ## Repository discovery
 
@@ -258,6 +342,8 @@ The site reads `public/data/catalogue.json` at runtime. It contains `schemaVersi
 | `lastIndexedRevision` | Inspected Git tree SHA or null when unavailable |
 | `indexingStatus` | `unknown`, `pending`, `indexed`, or `failed` |
 | `screenshots` (optional) | Map of attempted views to capture records, described below |
+| `analysis` (optional) | Desktop evidence and optional mobile menu measurement, version and retry state |
+| `analysisPending` (optional) | True when desktop analysis needs a retry or initial pass |
 | `legalFormat` (optional) | Detected legal document format |
 
 Classification also writes optional `legalFormat` from detected legal links and source files. Values are `HTML`, `PDF`, `Mixed` (both detected) and `Unknown` (also used in the UI for absent fields). This describes observed file extensions. It cannot confirm completeness, document content or availability. Older records and manual additions can lack this field until classification runs.
@@ -326,7 +412,11 @@ Exact filters require evidence, including when requesting false. The type filter
 
 ### Storage and measurement
 
-Catalogue and profile versions remain 1. Current v2 analysis accepts an optional `mobileMenu`, for example `{"type":"modal","direction":null,"overlay":true,"backdrop":true,"headerVisible":false,"backdropStatus":"present"}`. The last three fields are optional for legacy data. New measurements keep the original `overlay` and `backdrop` booleans in sync. Both are null for unknown and not applicable. Sync does not backfill menus. A desktop refresh retains them only for the same revision and URL.
+Catalogue and profile versions remain 1. Current v2 analysis accepts an optional `mobileMenu`, for example `{"type":"modal","direction":null,"overlay":true,"backdrop":true,"headerVisible":false,"backdropStatus":"present"}`. The last three fields are optional for legacy data. New measurements keep the original `overlay` and `backdrop` booleans in sync. Both are null for unknown and not applicable.
+
+Sync measures missing or incomplete menus, version mismatches and pending retries when analysis and a successful open-menu capture match the project revision and URL. A missing `backdrop`, `headerVisible` or `backdropStatus` needs backfill. Explicit null direction or header visibility, false flags, unknown results and a `not-applicable` backdrop are completed observations.
+
+New measurements set `analysis.mobileMenuVersion` to 1. Complete unversioned measurements count as version 1 without a rewrite. Increasing the menu version invalidates both groups independently of desktop analysis. A desktop refresh retains menu evidence and retry state only for the same revision and URL. Measurement failure keeps the previous matching result, sets `analysis.mobileMenuPending` to true and reports partial success. The next successful measurement clears the flag.
 
 Run `npm run menus -- windledger marketingze line-puzzle` with 1 to 30 explicit names. The command remeasures every named project, including successful records. Select only missing or failed projects for retries. It uses three Chromium workers and requires current analysis and matching successful menu capture metadata. It reuses screenshot preparation, the 390 x 844 viewport and burger verification. It updates only catalogue metadata, preserves prior results on failure and takes no screenshots.
 

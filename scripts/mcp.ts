@@ -4,6 +4,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/server/stdio'
 import { z } from 'zod'
 import { backdropStatus, backdropStatuses, components, currentAnalysis, detected, directions, layouts, menuFacts, mobileMenuTypes, placements, sectionKinds, sections } from '../core/analysis.ts'
 import { filterProjects } from '../core/browse.ts'
+import { checkSectionRange, requiredComponents, structuralFields } from '../core/search-input.ts'
 import { isCatalogue, legalFormats, shotKinds, type Project } from '../core/catalogue.ts'
 import { rankProjects } from '../core/match.ts'
 import { parseProfile } from '../core/profile.ts'
@@ -78,12 +79,15 @@ async function main() {
       mobileMenuBackdrop: backdrop.optional(),
       mobileMenuHeaderVisible: z.boolean().optional(),
       component: z.enum(components).optional(),
+      components: requiredComponents,
+      ...structuralFields,
       sort: z.enum(['newest', 'oldest', 'az', 'za']).optional(),
       offset: z.int().nonnegative().default(0), limit,
     }),
-  }, ({ query, legalFormat, heroLayout, offset, limit, ...filters }) => {
+  }, ({ query, legalFormat, heroLayout, offset, limit, component, components = [], ...filters }) => {
+    checkSectionRange(filters)
     const matches = filterProjects(query ? searchMetadata(projects, query) : projects,
-      { legal: legalFormat, layout: heroLayout, ...filters })
+      { legal: legalFormat, layout: heroLayout, component: component ? [component, ...components] : components, ...filters })
     return result({ total: matches.length, offset, projects: matches.slice(offset, offset + limit).map(p => {
       const a = currentAnalysis(p)
       return { ...links(p), createdAt: p.createdAt, legalFormat: p.legalFormat ?? null,

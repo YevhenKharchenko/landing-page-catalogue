@@ -29,7 +29,54 @@
 
 15. **Full backdrop verification.** Completed 127 missing measurements and preserved the 169 existing results. Only playhop and matching-mystery-dragonland needed a retry after image load failures. Both succeeded. All 296 records have explicit statuses, with 1 present, 136 absent, 1 unknown and 158 not applicable.
 
+16. **Complete incremental synchronization.** Sync now fills missing desktop analyses and measures eligible mobile menus after screenshots and analysis. Menu version and retry state are independent of desktop extraction. Complete unversioned menus count as v1 without migration. Matching menu evidence survives desktop upgrades and failed remeasurement. Clean runners retain same-revision structure and Vite evidence. The named menus CLI still forces remeasurement.
+
+17.1. **Shared structural filtering.** Added typed section constraints and inclusive project section count limits to `filterProjects` and `browse`. Each constraint matches one distinct non-footer section, including heroes. Matching can reassign overlapping candidates in any order. Grid columns require card grids. Existing text search and design ranking are unchanged.
+
+17.2. **CLI and MCP structural search.** CLI search accepts repeated `--section` arguments and inclusive section count bounds. MCP `search_projects` accepts structured constraints, count bounds and an all-required `components` array alongside `component`. Both validate input with shared schemas and use the Stage 17.1 engine. Existing text, menu and ranking behavior is unchanged.
+
+17.3a. **Responsive web filters.** Consolidated desktop controls into grouped dropdowns with counts, removable chips and Clear all. Renamed the FAQ component label to Accordion. At 700px and below the same controls move into a full-screen native dialog with collapsible groups and persistent reset and live result actions. The shared browse logic and comparison selection remain unchanged.
+
+17.3b. **Web structural filtering.** The desktop inline panel and mobile dialog share dynamic section requirements, inclusive count bounds and the existing browse engine. Each populated requirement and the range have independent chips. Columns imply a card grid. Invalid ranges display feedback and leave other filters active.
+
+17.3c. **Structural chip summaries and final verification.** Chips show the selected criteria without numbering. The expanded panel retains numbered requirements. Repeated requirements stay independently removable. Shortened the guidance on matching, inclusive counts and implied grids.
+
 ## Verification and limitations
+
+- Stage 17.3c passed 57 tests, type checking and the production subpath build. Across 296 projects the last three Stage 17.2 queries returned identical full-name sets in web, CLI, MCP and core (4 web pages and 8 MCP pages). The Features/About 3- or 4-column grid plus separate left/right split with 6–9 sections returned 16. Carousel and fullscreen menu with a three-column grid and exactly 7 sections returned 8. Carousel and fullscreen menu with separate grid and accordion layouts returned 45.
+- Together with earlier checks, all ten Stage 17.2 queries agree across the four paths. Chromium verified single, multiple, duplicate and complex chips at 1440, 375 and 320px. At each phone width, 45 controls and options scrolled into reach above the fixed actions. Catalogue and sync-state SHA-256 hashes remained unchanged.
+
+### Stage 17.3b verification
+
+- Stage 17.3b passed 57 tests, type checking and the production build under `/landing-page-catalogue/`. Playwright Chromium checked 1440, 1024, 768, 375 and 320px. Seven controls fit one row at 1440px. The first card remained at 243px on both phone widths. Verified overflow, dropdown switching, scrolling, keyboard focus, chip removal, range errors, zero matches, reset, pagination, selection retention and resizing. Saved 27 screenshots outside the repository.
+- All 19 result pages across nine production queries matched the shared engine in order. Three-column grids returned 112 projects, including 19 Features, 6 About, 24 Testimonials, 1 Gallery and 2 Hero matches. Two distinct grids including a three-column grid returned 82, then 63 with 6–9 sections and 32 with Carousel also required.
+- Catalogue and sync-state hashes were unchanged. Grid column options reflect measured card grids in the loaded catalogue. Browser checks used simulated Chromium viewports.
+
+### Stage 17.3a verification
+
+- Stage 17.3a passed all 56 tests, type checking and the production build under `/landing-page-catalogue/`. Playwright Chromium verified 1440, 1024, 768, 375 and 320px with no horizontal page overflow. At 1440px all six toolbar controls aligned in one row. The first card started at 243px on both phone widths.
+- Checked individual and combined filters against shared counts, chip removal, reset, sort, pagination, comparison, focus, keyboard dismissal, scroll locking and resizing with active filters. Saved 25 screenshots outside the repository. Verification used Chromium viewport sizes. Structural filters remain outside the web UI.
+
+### Stage 17.2 verification
+
+- Stage 17.2 passed 56 tests, type checking and the production build. Compared complete project names across core, CLI JSON and 37 MCP result pages for 10 queries on 296 projects. All six reference counts matched (112, 19, 6, 24, 1, 2). Two distinct grids including a three-column grid returned 82. A bounded Features/About grid plus split returned 16. Two combined carousel and fullscreen-menu queries returned 8 and 45.
+- Verified the PowerShell example, invalid inputs and compatibility of both MCP component parameters. Catalogue and sync-state hashes were unchanged. Existing MCP sessions need a restart to load the new schema. The web interface remains unchanged.
+
+### Stage 17.1 verification
+
+- Stage 17.1 passed all 54 tests, type checking and the production build. A separate in-memory check matched exhaustive enumeration for all 65,536 four-constraint, four-section candidate patterns.
+- Read-only checks across 296 current projects confirmed 112 three-column card grids by project. Requiring the purpose on the same grid yielded 19 Features, 6 About, 24 Testimonials, 1 Gallery and 2 Hero projects. Project sets agreed with a direct section scan. Catalogue and sync-state hashes were unchanged.
+- Unconfirmed section labels, placement or column evidence cannot establish a known value.
+
+### Stage 16 verification
+
+- Stage 16 passed 47 tests, type checking and the production build. Offline fixtures covered revision and URL changes, legacy data, missing analysis, clean runners, capture and measurement retries, explicit CLI remeasurement and zero browser launches on a current repeat.
+- Two live local syncs on 2026-12-18 each discovered 358 repositories (332 Pages, 26 without Pages), with 296 accepted, 25 rejected, 10 excluded and 1 needing review. Both exited 0 with no failures, retries, captures, analyses or menu measurements.
+- Run 1 skipped 321 candidates and inspected only the newly Pages-enabled catalogue itself. It lacked landing-page evidence, so sync added a needs-review check to `sync-state.json` and updated three discovery files. Run 2 skipped all 322 candidates and preserved every monitored SHA-256 and modification time, including sync state and discovery files.
+- Both runs preserved all 296 project records, the catalogue file and 1,184 WebPs. All views, structural analyses and applicable menus were current. Complete unversioned v1 measurements retained 232 null directions, 5 null header visibility values, 158 not-applicable backdrops and the unknown backdrop for logicvia.
+- Hosted execution remains unverified. Without matching tree evidence or prior same-revision analysis, source facts remain unavailable. Deployment-only changes at the same URL and revision still need explicit refreshes.
+
+### Stage 15 verification
 
 - Paired saved views and rendered DOM checks covered 16 projects across all six menu types and four statuses. Only line-puzzle has a confirmed separate backdrop. Logicvia changed from false to unknown because its tall dropdown covers the sampling grid. This is a completed result. One real positive limits accuracy estimates.
 - All four groups matched by project across the production web build under a subpath at 1440 and 375 px, CLI and local MCP. Checked all 296 MCP inspections, boolean aliases, pagination, reset, three profile rankings and omission of unknown preferences. All 42 tests, type checking and production build passed.
@@ -72,5 +119,7 @@
 - Review found no evidence for adding two more projects to reach the expected 298. The catalogue remains at 296.
 
 ## Proposed next stage
+
+Check the structural controls on physical touch devices and in additional browsers.
 
 Evaluate adaptive sampling for narrow exposed regions such as logicvia. Verify the documented MCP registrations in both clients and calibrate rankings with independently authored profiles. Hosted workflow execution remains unverified.

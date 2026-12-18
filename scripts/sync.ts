@@ -6,6 +6,7 @@ import { readOptional, save, saveCatalogue, settings } from './files.ts'
 import { github, inspect } from './inspect.ts'
 import { screenshots } from './screenshots.ts'
 import { analyse } from './analyse.ts'
+import { menus } from './menus.ts'
 
 interface Check {
   pushedAt: string | null
@@ -106,10 +107,11 @@ async function main() {
   await save(statePath, { schemaVersion: 1, sourceAccount: account, checks })
   const eligible = catalogue.projects.filter(p => ready.has(p.fullName.toLowerCase()))
   const captureFailures = await screenshots(catalogue, eligible)
-  const analysisFailures = await analyse(catalogue, eligible.filter(p => p.analysis || p.analysisPending))
+  const analysisFailures = await analyse(catalogue, eligible)
+  const menuFailures = await menus(catalogue, eligible)
   console.log(JSON.stringify({ ...report.summary, inspected: changed.length, skipped, failed,
-    captureFailures, analysisFailures, published: projects.size }))
-  if (partial || failed || captureFailures || analysisFailures) process.exitCode = 2
+    captureFailures, analysisFailures, menuFailures, published: projects.size }))
+  if (partial || failed || captureFailures || analysisFailures || menuFailures) process.exitCode = 2
 }
 
 main().catch(error => {

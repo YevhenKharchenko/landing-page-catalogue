@@ -2,7 +2,7 @@ import type { Project } from '../core/catalogue.ts'
 import { formatOf } from '../core/browse.ts'
 import { currentAnalysis, describe } from '../core/analysis.ts'
 
-const dialog = document.querySelector('dialog')!
+const dialog = document.querySelector<HTMLDialogElement>('#preview-dialog')!
 const columns = document.querySelector('#columns')!
 const views = document.querySelector('#views')!
 const labels = { desktop: 'Desktop', mobile: 'Mobile', 'mobile-menu': 'Mobile menu' }
@@ -38,7 +38,7 @@ function column(project: Project, view: View) {
   ].filter(Boolean).join('  /  ')
   details.title = project.lastIndexedRevision ?? ''
   const analysis = currentAnalysis(project)
-  if (analysis) details.append(document.createElement('br'), describe(analysis).replace('accordion', 'FAQ'))
+  if (analysis) details.append(document.createElement('br'), describe(analysis).replace('accordion', 'Accordion'))
   const links = projectLinks(project)
   const shot = project.screenshots?.[view]
   const frame = document.createElement('div')

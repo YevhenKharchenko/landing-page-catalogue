@@ -128,7 +128,7 @@ export async function openMenu(page: Page, classify?: (menu: MobileMenu) => void
     if (classify) {
       const { type, direction, headerVisible, backdropStatus } = menu
       const backdrop = backdropFlag(backdropStatus)
-      classify({ type, direction, overlay: backdrop, backdrop, headerVisible, backdropStatus })
+      classify({ type, direction, overlay: backdrop, backdrop, headerVisible: headerVisible ?? null, backdropStatus })
     }
     return true
   } finally {

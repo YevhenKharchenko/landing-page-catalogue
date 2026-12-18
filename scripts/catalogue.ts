@@ -1,6 +1,9 @@
 import { project, setOverride } from '../core/classification.ts'
 import { cataloguePath, configPath, inputs, save, saveCatalogue } from './files.ts'
 import { readFile } from 'node:fs/promises'
+import { parseArgs } from 'node:util'
+import { z } from 'zod'
+import { checkSectionRange, structuralFields } from '../core/search-input.ts'
 import { isCatalogue } from '../core/catalogue.ts'
 import { filterProjects } from '../core/browse.ts'
 import { backdropStatuses, currentAnalysis, directions, mobileMenuTypes } from '../core/analysis.ts'
@@ -8,28 +11,63 @@ import { parseProfile } from '../core/profile.ts'
 import { rankProjects } from '../core/match.ts'
 import { resolveProject, searchMetadata, summary } from '../core/search.ts'
 
+function integer(value: string, flag: string) {
+  if (!/^\d+$/.test(value)) throw new Error('Expected a nonnegative integer for ' + flag)
+  return Number(value)
+}
+
+function section(value: string) {
+  const row: Record<string, unknown> = Object.create(null)
+  for (const part of value.trim().split(/\s+/)) {
+    const [key, list, ...extra] = part.split('=')
+    if (!key || !list || extra.length) throw new Error('Expected --section "purposes=features gridColumns=3,4"')
+    if (key in row) throw new Error('Repeated --section field ' + key + '. Separate alternatives with commas.')
+    const values = list.split(',')
+    row[key] = key === 'gridColumns' ? values.map(v => integer(v, 'gridColumns')) : values
+  }
+  return row
+}
+
+function searchArgs(args: string[]) {
+  const string = { type: 'string' } as const
+  const { values, positionals, tokens } = parseArgs({ args, allowPositionals: true, tokens: true, options: {
+    section: { ...string, multiple: true }, 'min-sections': string, 'max-sections': string,
+    'mobile-menu-type': string, 'mobile-menu-direction': string,
+    'mobile-menu-backdrop': string, 'mobile-menu-header-visible': string,
+  } })
+  const seen = new Set<string>()
+  for (const token of tokens) {
+    if (token.kind !== 'option' || token.name === 'section') continue
+    if (seen.has(token.name)) throw new Error('Use --' + token.name + ' only once')
+    seen.add(token.name)
+  }
+  const result = z.strictObject({
+    ...structuralFields,
+    mobileMenuType: z.enum(mobileMenuTypes).optional(),
+    mobileMenuDirection: z.enum(directions).optional(),
+    mobileMenuBackdrop: z.enum([...backdropStatuses, 'true', 'false']).optional(),
+    mobileMenuHeaderVisible: z.enum(['true', 'false']).optional(),
+  }).safeParse({
+    sectionConstraints: values.section?.map(section),
+    minSectionCount: values['min-sections'] === undefined ? undefined : integer(values['min-sections'], '--min-sections'),
+    maxSectionCount: values['max-sections'] === undefined ? undefined : integer(values['max-sections'], '--max-sections'),
+    mobileMenuType: values['mobile-menu-type'], mobileMenuDirection: values['mobile-menu-direction'],
+    mobileMenuBackdrop: values['mobile-menu-backdrop'], mobileMenuHeaderVisible: values['mobile-menu-header-visible'],
+  })
+  if (!result.success) throw new Error(z.prettifyError(result.error))
+  checkSectionRange(result.data)
+  const { mobileMenuBackdrop, mobileMenuHeaderVisible, ...rest } = result.data
+  return { names: positionals, filters: {
+    ...rest,
+    mobileMenuBackdrop: mobileMenuBackdrop === 'true' ? true : mobileMenuBackdrop === 'false' ? false : mobileMenuBackdrop,
+    mobileMenuHeaderVisible: mobileMenuHeaderVisible === undefined ? undefined : mobileMenuHeaderVisible === 'true',
+  } }
+}
+
 async function query(action: string, args: string[]) {
   const json = args.includes('--json')
-  const names = args.filter(arg => arg !== '--json')
-  function option<const T extends string>(flag: string, values: readonly T[]) {
-    const index = action === 'search' ? names.indexOf(flag) : -1
-    if (index < 0) return
-    const value = names.splice(index, 2)[1]
-    const match = values.find(v => v === value)
-    if (match === undefined || names.includes(flag)) throw new Error('Expected ' + flag + ' ' + values.join('|'))
-    return match
-  }
-  function booleanOption(flag: string) {
-    const value = option(flag, ['true', 'false'])
-    return value === undefined ? undefined : value === 'true'
-  }
-  const backdrop = option('--mobile-menu-backdrop', [...backdropStatuses, 'true', 'false'])
-  const filters = {
-    mobileMenuType: option('--mobile-menu-type', mobileMenuTypes),
-    mobileMenuDirection: option('--mobile-menu-direction', directions),
-    mobileMenuBackdrop: backdrop === 'true' ? true : backdrop === 'false' ? false : backdrop,
-    mobileMenuHeaderVisible: booleanOption('--mobile-menu-header-visible'),
-  }
+  const input = args.filter(arg => arg !== '--json')
+  const { names, filters } = action === 'search' ? searchArgs(input) : { names: input, filters: {} }
   if ((!names.length && Object.values(filters).every(v => v === undefined)) || (['inspect', 'match'].includes(action) && names.length !== 1)
     || (action === 'compare' && (names.length < 2 || names.length > 3))) {
     throw new Error('Usage: match profile.json | search "terms" | inspect name | compare name name [name] [--json]')

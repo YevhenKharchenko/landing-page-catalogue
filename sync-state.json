@@ -2569,6 +2569,14 @@
       "revision": "8d7006129b7e68cfd884e0af060abca3abb14886",
       "included": false,
       "decision": "rejected"
+    },
+    "yevhenkharchenko/landing-page-catalogue": {
+      "pushedAt": "2026-12-18T11:10:24Z",
+      "branch": "main",
+      "url": "https://yevhenkharchenko.github.io/landing-page-catalogue/",
+      "revision": "706dc1992e439fa6f1fdf3a8ded0971b740b0e5f",
+      "included": false,
+      "decision": "needs review"
     }
   }
 }

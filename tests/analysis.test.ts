@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { chromium } from 'playwright'
 import { isCatalogue, type Project } from '../core/catalogue.ts'
-import { currentAnalysis, isAnalysis } from '../core/analysis.ts'
+import { completeMenu, currentAnalysis, isAnalysis, needsMenu } from '../core/analysis.ts'
 import { browse } from '../core/browse.ts'
 import { resolveProject, searchMetadata } from '../core/search.ts'
 import { measure } from '../scripts/measure.ts'
@@ -30,6 +30,37 @@ const project: Project = {
   },
 }
 const other = { ...project, fullName: 'other/beta', repositoryUrl: 'https://github.com/other/beta', analysis: undefined }
+
+test('menu completion distinguishes absent fields from measured unknowns and pins legacy data to v1', () => {
+  const mobileMenu = { type: 'unknown', direction: null, backdropStatus: 'unknown',
+    overlay: null, backdrop: null, headerVisible: null } as const
+  const a = { ...project.analysis!, mobileMenu }
+  assert.ok(isAnalysis(a))
+  assert.ok(completeMenu(a, 1))
+  assert.ok(!completeMenu(a, 2))
+  assert.ok(!completeMenu({ ...a, mobileMenuVersion: 1 }, 2))
+  assert.ok(completeMenu({ ...a, mobileMenuVersion: 2 }, 2))
+  assert.ok(!completeMenu({ ...a, mobileMenuPending: true }, 1))
+  for (const key of ['backdrop', 'backdropStatus', 'headerVisible']) {
+    assert.ok(!completeMenu({ ...a, mobileMenu: { ...mobileMenu, [key]: undefined } }, 1))
+  }
+  for (const mobileMenuVersion of [0, -1, 1.5, null, '1']) assert.ok(!isAnalysis({ ...a, mobileMenuVersion }))
+  assert.ok(!isAnalysis({ ...a, mobileMenuPending: false }))
+})
+
+test('menu jobs require matching analysis and a successful open-menu view', () => {
+  const shot = { revision: 'v1', url: project.deployedUrl, status: 'success', path: 'screenshots/fixture/Alpha/mobile-menu.webp' } as const
+  const ready = { ...project, screenshots: { 'mobile-menu': shot } }
+  assert.ok(needsMenu(ready))
+  assert.ok(!needsMenu(project))
+  assert.ok(!needsMenu({ ...ready, analysis: undefined }))
+  assert.ok(!needsMenu({ ...ready, analysis: { ...project.analysis!, url: 'https://example.org/' } }))
+  assert.ok(!needsMenu({ ...ready, analysis: { ...project.analysis!, revision: 'old' } }))
+  for (const change of [{ revision: 'old' }, { url: 'https://example.org/' },
+    { status: 'not-applicable', path: null }, { status: 'failed' }] as const) {
+    assert.ok(!needsMenu({ ...project, screenshots: { 'mobile-menu': { ...shot, ...change } } }))
+  }
+})
 
 test('ordered blocks, split layout, component evidence and uncertain values', async t => {
   const browser = await chromium.launch()

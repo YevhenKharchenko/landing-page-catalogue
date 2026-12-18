@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { once } from 'node:events'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
@@ -7,7 +8,9 @@ import { resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { Client } from '@modelcontextprotocol/client'
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
-import type { Project } from '../core/catalogue.ts'
+import { isCatalogue, type Project } from '../core/catalogue.ts'
+import { filterProjects, type StructuralFilters } from '../core/browse.ts'
+import { searchMetadata } from '../core/search.ts'
 
 const script = resolve('scripts/mcp.ts')
 
@@ -41,10 +44,92 @@ function fixture(i: number): Project {
       sections: ['features'], sectionCount: 1, heroLayout: 'split', heroVisualLayout: 'unknown',
       heroBackground: null, ctaCount: null, technologies: ['HTML'], structure: null,
       sectionLayouts: [{ layout: 'card-grid', columns: 3, imagePlacement: null }],
-      components: { accordion: true, carousel: null, 'burger menu': null, 'sticky header': null, cta: null },
+      components: { accordion: true, carousel: null, 'burger menu': null, 'sticky header': i === 0 ? true : null, cta: null },
     },
   }
 }
+
+function cli(...args: string[]) {
+  return spawnSync(process.execPath, [resolve('scripts/catalogue.ts'), 'search', ...args, '--json'],
+    { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+}
+
+test('shared filters, CLI and all MCP pages return the same projects', async t => {
+  const client = await connect(t)
+  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
+  assert.ok(isCatalogue(data))
+  const { projects } = data
+  const names = (items: { fullName: string }[]) => items.map(p => p.fullName).sort()
+  async function compare(filters: StructuralFilters, args: string[], combined = false) {
+    const query = combined ? 'carousel' : undefined
+    const mobileMenuType = combined ? 'fullscreen' : undefined
+    const expected = names(filterProjects(query ? searchMetadata(projects, query) : projects,
+      { ...filters, mobileMenuType }))
+    const output = cli(...args, ...(combined ? ['carousel', '--mobile-menu-type', 'fullscreen'] : []))
+    assert.equal(output.status, 0, output.stderr)
+    assert.deepEqual(names(JSON.parse(output.stdout)), expected)
+    const found: string[] = []
+    do {
+      const response = await client.callTool({ name: 'search_projects', arguments: {
+        ...filters, query, mobileMenuType, offset: found.length, limit: 10,
+      } })
+      assert.ok(!response.isError, JSON.stringify(response.content))
+      const page = response.structuredContent
+      assertObject(page)
+      assert.equal(page.total, expected.length)
+      assert.equal(page.offset, found.length)
+      assert.ok(Array.isArray(page.projects))
+      assert.equal(page.projects.length, Math.min(10, expected.length - found.length))
+      found.push(...names(page.projects))
+    } while (found.length < expected.length)
+    assert.deepEqual(found.sort(), expected)
+  }
+  for (const purpose of [undefined, 'features', 'about', 'testimonials', 'gallery', 'hero'] as const) {
+    await compare({ sectionConstraints: [{ gridColumns: [3], purposes: purpose ? [purpose] : undefined }] },
+      ['--section', 'gridColumns=3' + (purpose ? ' purposes=' + purpose : '')])
+  }
+  await compare({ sectionConstraints: [{ layouts: ['card-grid'] }, { gridColumns: [3] }] },
+    ['--section', 'layouts=card-grid', '--section', 'gridColumns=3'])
+  await compare({ sectionConstraints: [
+    { purposes: ['features', 'about'], gridColumns: [3, 4] },
+    { layouts: ['split-text-image'], imagePlacements: ['left', 'right'] },
+  ], minSectionCount: 6, maxSectionCount: 9 }, [
+    '--section', 'purposes=features,about gridColumns=3,4', '--section', 'layouts=split-text-image imagePlacements=left,right',
+    '--min-sections', '6', '--max-sections', '9',
+  ])
+  await compare({ sectionConstraints: [{ gridColumns: [3] }], minSectionCount: 7, maxSectionCount: 7 },
+    ['--section', 'gridColumns=3', '--min-sections', '7', '--max-sections', '7'], true)
+  await compare({ sectionConstraints: [{ layouts: ['card-grid'] }, { layouts: ['accordion'] }] },
+    ['--section', 'layouts=card-grid', '--section', 'layouts=accordion'], true)
+})
+
+test('search rejects malformed sections, invalid numbers, and ambiguous options', async t => {
+  const client = await connect(t)
+  for (const args of [
+    { sectionConstraints: '[]' }, { sectionConstraints: [] }, { sectionConstraints: [{}] },
+    { sectionConstraints: [{ layout: 'card-grid' }] }, { sectionConstraints: [{ gridColumns: ['3'] }] },
+    { sectionConstraints: [{ imagePlacements: [] }] }, { sectionConstraints: [{ purposes: ['footer'] }] },
+    { sectionConstraints: [{ layouts: ['carousel'], gridColumns: [3] }] },
+    { minSectionCount: -1 }, { maxSectionCount: 1.5 }, { minSectionCount: 8, maxSectionCount: 7 },
+    { components: [] }, { components: ['carousel', 'carousel'] }, { components: ['invalid'] },
+  ]) {
+    const response = await client.callTool({ name: 'search_projects', arguments: args })
+    assert.equal(response.isError, true, JSON.stringify(args))
+    assert.match(JSON.stringify(response.content), /sectionConstraints|SectionCount|components/)
+  }
+  for (const args of [
+    ['--section', 'layouts'], ['--section', 'layout=grid'], ['--section', 'purposes=footer'],
+    ['--section', 'gridColumns=0'], ['--section', 'gridColumns=3.5'], ['--section', 'layouts=carousel gridColumns=2'],
+    ['--section', 'layouts=carousel layouts=accordion'], ['--section', 'imagePlacements=left,'],
+    ['--min-sections', '8', '--max-sections', '7'], ['--min-sections', '1e2'],
+    ['--max-sections', '3', '--max-sections', '4'], ['--section'], ['--sections', 'features'],
+  ]) {
+    const result = cli(...args)
+    assert.equal(result.status, 1, args.join(' '))
+    assert.match(result.stderr, /section|SectionCount|gridColumns/i)
+    assert.equal(result.stdout, '')
+  }
+})
 
 test('stdio initializes outside the repository with exactly five read-only tools', async t => {
   const client = await connect(t)
@@ -96,6 +181,15 @@ test('remote stdio tools reuse one validated snapshot, preserve subpaths and rej
   const filtered = await call('search_projects', { query: 'three-column card grids', legalFormat: 'PDF',
     component: 'accordion', year: '2025', heroLayout: 'split', limit: 1 })
   assert.equal(filtered.total, 1)
+  assert.equal((await call('search_projects', { components: ['accordion'] })).total, 11)
+  assert.equal((await call('search_projects', { component: 'accordion' })).total, 11)
+  const combined = await call('search_projects', { components: ['accordion', 'sticky header'],
+    sectionConstraints: [{ purposes: ['features'], gridColumns: [3] }], minSectionCount: 1, maxSectionCount: 1 })
+  assert.equal(combined.total, 1)
+  assert.ok(Array.isArray(combined.projects) && combined.projects[0].fullName === 'fixture/site0')
+  assert.equal((await call('search_projects', { components: ['accordion', 'carousel'] })).total, 0)
+  assert.equal((await call('search_projects', { component: 'carousel', components: ['accordion'] })).total, 0)
+  assert.equal((await call('search_projects', { component: 'accordion', components: ['carousel'] })).total, 0)
   const links = await call('get_screenshots', { name: 'SITE0' })
   assert.deepEqual(links.screenshots, { desktop: base + 'screenshots/fixture/site0/desktop.webp' })
   assert.equal(links.repositoryUrl, fixture(0).repositoryUrl)

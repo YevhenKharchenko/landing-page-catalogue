@@ -38,6 +38,7 @@ export function menuFacts(menu?: MobileMenu) {
 }
 
 export const analysisVersion = 2
+export const mobileMenuVersion = 1
 export const sectionKinds = ['split-text-image', 'card-grid', 'centered-text', 'full-width-image', 'carousel', 'accordion', 'unknown'] as const
 export const placements = ['left', 'right', 'above', 'below', 'alternating', 'both-sides', 'background', 'full-width'] as const
 
@@ -54,6 +55,8 @@ export interface Analysis {
   sections: (typeof sections[number])[]
   sectionCount: number | null
   mobileMenu?: MobileMenu
+  mobileMenuVersion?: number
+  mobileMenuPending?: true
   heroLayout: typeof layouts[number]
   // Version 1 records remain readable until their next successful refresh.
   sectionLayouts?: SectionLayout[]
@@ -71,6 +74,8 @@ export function isAnalysis(value: unknown): value is Analysis {
   const s = a.structure
   return (a.version === 1 || (a.version === analysisVersion && validStructure(a)))
     && typeof a.revision === 'string' && !!a.revision && typeof a.url === 'string' && /^https?:\/\//i.test(a.url)
+    && (a.mobileMenuVersion === undefined || (Number.isSafeInteger(a.mobileMenuVersion) && a.mobileMenuVersion > 0))
+    && (a.mobileMenuPending === undefined || a.mobileMenuPending === true)
     && (a.mobileMenu === undefined || (!!a.mobileMenu && mobileMenuTypes.includes(a.mobileMenu.type)
       && (a.mobileMenu.direction === null || directions.includes(a.mobileMenu.direction))
       && (a.mobileMenu.headerVisible == null || typeof a.mobileMenu.headerVisible === 'boolean')
@@ -104,6 +109,28 @@ export function currentAnalysis(project: Project) {
   const a = project.analysis
   return a && a.version === analysisVersion && a.revision === project.lastIndexedRevision
     && a.url === project.deployedUrl ? a : undefined
+}
+
+export function needsAnalysis(project: Project) {
+  return !currentAnalysis(project) || project.analysisPending === true
+}
+
+export function hasMenuCapture(project: Project) {
+  const shot = project.screenshots?.['mobile-menu']
+  return shot?.status === 'success' && shot.revision === project.lastIndexedRevision && shot.url === project.deployedUrl
+}
+
+export function completeMenu(a: Analysis, version = mobileMenuVersion) {
+  const menu = a.mobileMenu
+  // Unversioned measurements are always v1, even after the extractor advances.
+  return (a.mobileMenuVersion ?? 1) === version && !a.mobileMenuPending
+    && menu !== undefined && menu.direction !== undefined && menu.headerVisible !== undefined
+    && menu.backdrop !== undefined && menu.backdropStatus !== undefined
+}
+
+export function needsMenu(project: Project) {
+  const a = currentAnalysis(project)
+  return !!a && hasMenuCapture(project) && !completeMenu(a)
 }
 
 export function detected(a: Analysis) {

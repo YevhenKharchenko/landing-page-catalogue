@@ -1,5 +1,5 @@
 import { chromium } from 'playwright'
-import { analysisVersion, currentAnalysis, isAnalysis } from '../core/analysis.ts'
+import { analysisVersion, currentAnalysis, hasMenuCapture, isAnalysis, needsAnalysis } from '../core/analysis.ts'
 import type { Catalogue, Project } from '../core/catalogue.ts'
 import type { Evidence } from '../core/evidence.ts'
 import { readOptional, saveCatalogue, settings } from './files.ts'
@@ -10,14 +10,12 @@ export async function analyse(catalogue: Catalogue, selected: Project[], force =
   // A previously failed mobile capture may have succeeded since desktop analysis.
   for (const p of selected) {
     const cached = currentAnalysis(p)
-    const menu = p.screenshots?.['mobile-menu']
-    if (cached && !cached.components['burger menu'] && menu?.status === 'success'
-      && menu.revision === cached.revision && menu.url === cached.url) {
+    if (cached && !cached.components['burger menu'] && hasMenuCapture(p)) {
       cached.components['burger menu'] = true
       await saveCatalogue(catalogue)
     }
   }
-  const jobs = selected.filter(p => force || !currentAnalysis(p) || p.analysisPending)
+  const jobs = selected.filter(p => force || needsAnalysis(p))
   console.log('Projects requiring analysis:', jobs.length)
   if (!jobs.length) return 0
   const raw = await readOptional('discovery/inspections.json')
@@ -39,15 +37,17 @@ export async function analyse(catalogue: Catalogue, selected: Project[], force =
         const result = await page.evaluate(measure)
         const tree = cache[p.fullName]?.tree
         const source = tree?.revision === revision ? tree : undefined
-        const menu = p.screenshots?.['mobile-menu']
-        const burger = menu?.status === 'success' && menu.revision === revision && menu.url === url
-        if (source?.vite) result.technologies.push('Vite')
+        const previous = p.analysis?.revision === revision ? p.analysis : undefined
+        const sameSite = previous?.url === url ? previous : undefined
+        if (source?.vite ?? previous?.technologies.includes('Vite')) result.technologies.push('Vite')
         const analysis = {
           version: analysisVersion, revision, url, ...result,
-          mobileMenu: currentAnalysis(p)?.mobileMenu,
-          components: { ...result.components, 'burger menu': burger || null },
+          mobileMenu: sameSite?.mobileMenu,
+          mobileMenuVersion: sameSite?.mobileMenuVersion,
+          mobileMenuPending: sameSite?.mobileMenuPending,
+          components: { ...result.components, 'burger menu': hasMenuCapture(p) || null },
           structure: source ? { entries: source.entries, partials: source.partials }
-            : p.analysis?.revision === revision ? p.analysis.structure : null,
+            : previous?.structure ?? null,
         }
         if (!isAnalysis(analysis)) throw new Error('Invalid analysis')
         p.analysis = analysis

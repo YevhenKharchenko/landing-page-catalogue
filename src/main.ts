@@ -1,6 +1,7 @@
 import { isCatalogue, legalFormats, type Project } from '../core/catalogue.ts'
 import { browse, formatOf, nameOf, yearOf } from '../core/browse.ts'
 import { openPreview, projectLinks } from './preview.ts'
+import { setupFilters } from './filters.ts'
 import { backdropStatuses, components, currentAnalysis, directions, layouts, mobileMenuTypes } from '../core/analysis.ts'
 
 const form = document.querySelector('form')!
@@ -16,35 +17,7 @@ function booleanFilter(id: string) {
   const value = document.querySelector<HTMLSelectElement>(id)!.value
   return value ? value === 'true' : undefined
 }
-const component = document.querySelector<HTMLButtonElement>('#component')!
 const options = document.querySelector<HTMLElement>('#component-options')!
-const componentFilter = component.parentElement!
-
-function toggleComponents(open: boolean) {
-  component.setAttribute('aria-expanded', String(open))
-  options.hidden = !open
-  if (open) {
-    const box = component.getBoundingClientRect()
-    const below = innerHeight - box.bottom
-    const needed = options.offsetHeight + 6
-    // Keep the next row of controls reachable on two-column screens.
-    const preferAbove = matchMedia('(max-width: 850px)').matches && box.top >= needed
-    options.classList.toggle('above', preferAbove || (below < needed && box.top > below))
-  }
-}
-
-component.onclick = () => toggleComponents(options.hidden === true)
-componentFilter.onkeydown = event => {
-  if (event.key === 'Escape' && !options.hidden) {
-    toggleComponents(false)
-    component.focus()
-  }
-}
-function dismissComponents(event: Event) {
-  if (!options.hidden && !componentFilter.contains(event.target as Node)) toggleComponents(false)
-}
-document.addEventListener('pointerdown', dismissComponents)
-document.addEventListener('focusin', dismissComponents)
 
 const grid = document.querySelector('ul')!
 const message = document.querySelector('section')!
@@ -145,17 +118,19 @@ async function loadCatalogue() {
   }
   for (const value of [...new Set(projects.map(yearOf))].sort().reverse()) year.add(new Option(value))
 
+  const filters = setupFilters(form, projects, () => render())
   function render(page = 1) {
     const checked = [...options.querySelectorAll<HTMLInputElement>('input:checked')]
     const required = components.filter(key => checked.some(input => input.value === key))
-    component.textContent = required.length ? 'Components (' + required.length + ')' : 'All components'
     const { items, total, pages, current } = browse(projects, {
+      ...filters.structure(),
       query: search.value, legal: legal.value, year: year.value, sort: sort.value, page,
       mobileMenuDirection: menuDirection.value, mobileMenuBackdrop: backdropStatuses.find(status => status === menuBackdrop.value),
       mobileMenuHeaderVisible: booleanFilter('#menu-header'),
       layout: layout.value, mobileMenuType: mobileMenuType.value, component: required,
     })
     document.querySelector('#count')!.textContent = String(total)
+    filters.update(total)
     grid.replaceChildren(...items.map(projectCard))
     updateSelection()
     message.hidden = true
@@ -181,12 +156,6 @@ async function loadCatalogue() {
   }
 
   document.querySelector('fieldset')!.disabled = false
-  form.onsubmit = event => event.preventDefault()
-  form.oninput = () => render()
-  form.onreset = () => {
-    toggleComponents(false)
-    setTimeout(() => render(), 0)
-  }
   render()
 }
 
