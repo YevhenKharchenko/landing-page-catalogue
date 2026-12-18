@@ -103,6 +103,13 @@
             "src/index.html"
           ],
           "partials": 10
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -213,6 +220,13 @@
             "src/index.html"
           ],
           "partials": 12
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -979,6 +993,13 @@
             "src/index.html"
           ],
           "partials": 14
+        },
+        "mobileMenu": {
+          "type": "fullscreen",
+          "direction": null,
+          "overlay": null,
+          "backdrop": null,
+          "headerVisible": true
         }
       }
     },
@@ -2454,6 +2475,13 @@
             "src/index.html"
           ],
           "partials": 12
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -4716,6 +4744,13 @@
             "src/index.html"
           ],
           "partials": 11
+        },
+        "mobileMenu": {
+          "type": "fullscreen",
+          "direction": "right",
+          "overlay": null,
+          "backdrop": null,
+          "headerVisible": false
         }
       }
     },
@@ -4851,6 +4886,13 @@
             "src/index.html"
           ],
           "partials": 16
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -8842,6 +8884,13 @@
             "src/index.html"
           ],
           "partials": 15
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -9735,6 +9784,13 @@
             "src/index.html"
           ],
           "partials": 11
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -10484,6 +10540,13 @@
             "src/index.html"
           ],
           "partials": 31
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -14598,6 +14661,13 @@
             "src/index.html"
           ],
           "partials": 15
+        },
+        "mobileMenu": {
+          "type": "drawer",
+          "direction": "right",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": null
         }
       }
     },
@@ -15965,6 +16035,13 @@
             "src/index.html"
           ],
           "partials": 16
+        },
+        "mobileMenu": {
+          "type": "drawer",
+          "direction": "right",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -17174,6 +17251,13 @@
             "src/index.html"
           ],
           "partials": 14
+        },
+        "mobileMenu": {
+          "type": "fullscreen",
+          "direction": null,
+          "overlay": null,
+          "backdrop": null,
+          "headerVisible": true
         }
       }
     },
@@ -19399,6 +19483,13 @@
             "src/index.html"
           ],
           "partials": 15
+        },
+        "mobileMenu": {
+          "type": "fullscreen",
+          "direction": null,
+          "overlay": null,
+          "backdrop": null,
+          "headerVisible": true
         }
       }
     },
@@ -19879,6 +19970,13 @@
             "src/index.html"
           ],
           "partials": 16
+        },
+        "mobileMenu": {
+          "type": "drawer",
+          "direction": "right",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": null
         }
       }
     },
@@ -20635,6 +20733,13 @@
             "src/index.html"
           ],
           "partials": 16
+        },
+        "mobileMenu": {
+          "type": "fullscreen",
+          "direction": null,
+          "overlay": null,
+          "backdrop": null,
+          "headerVisible": true
         }
       }
     },
@@ -23530,6 +23635,13 @@
             "src/index.html"
           ],
           "partials": 13
+        },
+        "mobileMenu": {
+          "type": "fullscreen",
+          "direction": null,
+          "overlay": null,
+          "backdrop": null,
+          "headerVisible": true
         }
       }
     },
@@ -26426,6 +26538,13 @@
             "src/index.html"
           ],
           "partials": 15
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -27150,6 +27269,13 @@
             "src/index.html"
           ],
           "partials": 16
+        },
+        "mobileMenu": {
+          "type": "partial-drawer",
+          "direction": "right",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -27279,6 +27405,13 @@
             "src/index.html"
           ],
           "partials": 16
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -27652,6 +27785,13 @@
             "src/index.html"
           ],
           "partials": 17
+        },
+        "mobileMenu": {
+          "type": "drawer",
+          "direction": "right",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": null
         }
       }
     },
@@ -27780,6 +27920,13 @@
             "src/index.html"
           ],
           "partials": 17
+        },
+        "mobileMenu": {
+          "type": "partial-drawer",
+          "direction": "right",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -29618,6 +29765,13 @@
             "src/index.html"
           ],
           "partials": 16
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -30137,6 +30291,13 @@
             "src/index.html"
           ],
           "partials": 13
+        },
+        "mobileMenu": {
+          "type": "partial-drawer",
+          "direction": "right",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -30364,6 +30525,13 @@
             "src/index.html"
           ],
           "partials": 11
+        },
+        "mobileMenu": {
+          "type": "popover",
+          "direction": "bottom",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -30487,6 +30655,13 @@
             "src/index.html"
           ],
           "partials": 12
+        },
+        "mobileMenu": {
+          "type": "popover",
+          "direction": "bottom",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -30861,6 +31036,13 @@
             "src/index.html"
           ],
           "partials": 16
+        },
+        "mobileMenu": {
+          "type": "partial-drawer",
+          "direction": "right",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": null
         }
       }
     },
@@ -31229,6 +31411,13 @@
             "src/index.html"
           ],
           "partials": 15
+        },
+        "mobileMenu": {
+          "type": "partial-drawer",
+          "direction": "right",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -32439,6 +32628,13 @@
             "src/index.html"
           ],
           "partials": 19
+        },
+        "mobileMenu": {
+          "type": "dropdown",
+          "direction": null,
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -33847,6 +34043,13 @@
             "src/index.html"
           ],
           "partials": 16
+        },
+        "mobileMenu": {
+          "type": "partial-drawer",
+          "direction": "right",
+          "overlay": false,
+          "backdrop": false,
+          "headerVisible": true
         }
       }
     },
@@ -34992,6 +35195,13 @@
             "src/index.html"
           ],
           "partials": 13
+        },
+        "mobileMenu": {
+          "type": "modal",
+          "direction": null,
+          "overlay": true,
+          "backdrop": true,
+          "headerVisible": false
         }
       }
     }

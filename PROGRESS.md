@@ -17,7 +17,15 @@
 
 9. **Read-only MCP server.** The official TypeScript SDK v2 serves search, inspection, comparison, design matching and screenshot URLs over stdio. Shared filters, CLI metadata and ranking functions operate on one validated local or remote snapshot. Remote installations can omit all images. README includes user-level Codex and Claude Code setup.
 
+10. **Mobile menu pilot.** Added optional menu geometry to current v2 analysis, a named-project Playwright command, web/CLI/MCP filters and profile scoring (weight 5). Only ten records changed. Existing screenshots and the remaining 286 records are untouched. No automatic backfill.
+
+11. **Expanded mobile menu pilot.** Reviewed the existing 296-project contact sheet and measured 20 additional deployments plus the original ten. Added partial drawers and popovers, retained overlay compatibility and added backdrop and original header visibility. All four menu fields support web, CLI, MCP and profile queries. The named pilot command allows up to 30 projects. No automatic backfill.
+
 ## Verification and limitations
+
+- Saved views agreed with 30/30 type labels (11 dropdowns, 6 fullscreen, 4 drawers, 6 partial drawers, 2 popovers, 1 modal). This is a calibration sample. Direction was measurable for 13, backdrop for 24 and header visibility for 26. Paired review led to four uncertain header results. Static captures cannot verify motion or DOM layers. All 39 tests, type checking and the production build passed. The other 266 records and all screenshots remain unchanged.
+
+- Mobile menu type agreed with saved open-menu views on 10/10 projects (6 dropdowns, 3 fullscreen, 1 drawer). Two right-side origins were measurable. Seven partial panels had no detected backdrop, three fullscreen overlays were unknown. Motion and layering lack independent accuracy labels. Modal and positive backdrop coverage comes from fixtures. All 37 tests, type checking and production build passed.
 
 - Stage 9 passed 35 tests, type checking and the production build. SDK client tests initialized from an unrelated directory, checked the five-tool allowlist, input errors, pagination, stale analysis, subpath links and stderr-only startup errors. The HTTP fixture recorded one JSON request and no image requests.
 - Live stdio checks against the deployed 296-project catalogue exercised every tool. Three-column grid search returned 10 of 112, fieldvista matching returned 10 with digitalharvest first, and separate HEAD checks returned HTTP 200 for all four fieldvista screenshot URLs.
@@ -42,4 +50,4 @@
 
 ## Proposed next stage
 
-Verify the documented MCP registrations in both clients and calibrate rankings with independently authored profiles. Hosted workflow execution remains unverified.
+After expanded pilot approval, validate a separate sample and extend menu coverage to the remaining projects. Verify the documented MCP registrations in both clients and calibrate rankings with independently authored profiles. Hosted workflow execution remains unverified.

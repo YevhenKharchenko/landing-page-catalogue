@@ -1,4 +1,4 @@
-import { components, layouts, placements, sectionKinds, sections, type SectionLayout } from './analysis.ts'
+import { components, directions, layouts, mobileMenuTypes, placements, sectionKinds, sections, type SectionLayout } from './analysis.ts'
 import { legalFormats } from './catalogue.ts'
 
 export interface DesignSection {
@@ -11,6 +11,10 @@ export interface DesignSection {
 export interface DesignProfile {
   schemaVersion: 1
   sourceProject?: string
+  mobileMenuType?: typeof mobileMenuTypes[number] | null
+  mobileMenuDirection?: typeof directions[number] | null
+  mobileMenuBackdrop?: boolean | null
+  mobileMenuHeaderVisible?: boolean | null
   heroLayout?: typeof layouts[number] | null
   sections?: DesignSection[]
   components?: (typeof components[number])[]
@@ -31,11 +35,17 @@ function fields(value: unknown, keys: string[], path: string) {
 }
 
 export function parseProfile(value: unknown): DesignProfile {
-  fields(value, ['schemaVersion', 'sourceProject', 'heroLayout', 'sections', 'components', 'legalFormat'], 'profile')
+  fields(value, ['schemaVersion', 'sourceProject', 'heroLayout', 'mobileMenuType',
+    'mobileMenuDirection', 'mobileMenuBackdrop', 'mobileMenuHeaderVisible', 'sections', 'components', 'legalFormat'], 'profile')
   const p = value as DesignProfile
   check(p.schemaVersion === 1, 'schemaVersion')
   check(p.sourceProject === undefined || (typeof p.sourceProject === 'string'
     && /^[^/\s]+\/[^/\s]+$/.test(p.sourceProject)), 'sourceProject')
+  check(p.mobileMenuType == null || mobileMenuTypes.includes(p.mobileMenuType), 'mobileMenuType')
+  check(p.mobileMenuDirection == null || directions.includes(p.mobileMenuDirection), 'mobileMenuDirection')
+  for (const key of ['mobileMenuBackdrop', 'mobileMenuHeaderVisible'] as const) {
+    check(p[key] == null || typeof p[key] === 'boolean', key)
+  }
   check(p.heroLayout == null || layouts.includes(p.heroLayout), 'heroLayout')
   check(p.legalFormat == null || legalFormats.includes(p.legalFormat), 'legalFormat')
   check(p.components === undefined || (Array.isArray(p.components)
@@ -49,7 +59,8 @@ export function parseProfile(value: unknown): DesignProfile {
     check(row.columns == null || (Number.isSafeInteger(row.columns) && row.columns > 0), path + '.columns')
     check(row.imagePlacement == null || placements.includes(row.imagePlacement), path + '.imagePlacement')
   }
-  check(known(p.heroLayout) || known(p.legalFormat) || p.components?.length
+  check(known(p.mobileMenuDirection) || known(p.mobileMenuBackdrop) || known(p.mobileMenuHeaderVisible)
+    || known(p.mobileMenuType) || known(p.heroLayout) || known(p.legalFormat) || p.components?.length
     || p.sections?.some(row => Object.values(row).some(known)), 'provide at least one known characteristic')
   return p
 }

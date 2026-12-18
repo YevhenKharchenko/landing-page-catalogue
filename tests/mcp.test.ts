@@ -36,6 +36,7 @@ function fixture(i: number): Project {
       mobile: { status: 'failed', path: null, revision: 'a', url: deployedUrl },
     },
     analysis: {
+      ...(i === 0 ? { mobileMenu: { type: 'drawer' as const, direction: 'left' as const, overlay: true } } : {}),
       version: 2, url: deployedUrl, revision: i === 11 ? 'stale' : 'a',
       sections: ['features'], sectionCount: 1, heroLayout: 'split', heroVisualLayout: 'unknown',
       heroBackground: null, ctaCount: null, technologies: ['HTML'], structure: null,
@@ -80,6 +81,13 @@ test('remote stdio tools reuse one validated snapshot, preserve subpaths and rej
   const first = await call('search_projects', {})
   assert.equal(first.total, 12)
   assert.ok(Array.isArray(first.projects) && first.projects.length === 10)
+  const drawers = await call('search_projects', { mobileMenuType: 'drawer' })
+  assert.equal(drawers.total, 1)
+  assert.ok(Array.isArray(drawers.projects) && drawers.projects[0].mobileMenuType === 'drawer')
+  assert.equal((await call('search_projects', { mobileMenuBackdrop: true, mobileMenuDirection: 'left' })).total, 1)
+  assert.equal((await call('search_projects', { mobileMenuHeaderVisible: false })).total, 0)
+  const menuRank = await call('match_design', { profile: { schemaVersion: 1, mobileMenuType: 'drawer', mobileMenuBackdrop: true, mobileMenuDirection: 'left' } })
+  assert.ok(Array.isArray(menuRank.projects) && menuRank.projects.length === 1 && menuRank.projects[0].score === 100)
   const more = await call('search_projects', { offset: 10 })
   assert.ok(Array.isArray(more.projects) && more.projects.length === 2)
   const filtered = await call('search_projects', { query: 'three-column card grids', legalFormat: 'PDF',

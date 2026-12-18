@@ -4,6 +4,25 @@ export const layouts = ['centered', 'split', 'full-width', 'other', 'unknown'] a
 export const sections = ['hero', 'about', 'features', 'gallery', 'faq', 'testimonials', 'contact', 'footer', 'unknown'] as const
 export const components = ['carousel', 'accordion', 'burger menu', 'sticky header', 'cta'] as const
 export const technologies = ['HTML', 'CSS', 'JavaScript', 'ES modules', 'Swiper', 'Vite'] as const
+export const mobileMenuTypes = ['fullscreen', 'drawer', 'partial-drawer', 'dropdown', 'popover', 'modal', 'unknown'] as const
+export const directions = ['left', 'right', 'top', 'bottom'] as const
+export interface MobileMenu {
+  type: typeof mobileMenuTypes[number]
+  direction: typeof directions[number] | null
+  overlay: boolean | null
+  backdrop?: boolean | null
+  headerVisible?: boolean | null
+}
+
+export function menuFacts(menu?: MobileMenu) {
+  return {
+    mobileMenuType: menu?.type ?? null,
+    mobileMenuDirection: menu?.direction ?? null,
+    mobileMenuBackdrop: menu?.backdrop ?? menu?.overlay ?? null,
+    mobileMenuHeaderVisible: menu?.headerVisible ?? null,
+  }
+}
+
 export const analysisVersion = 2
 export const sectionKinds = ['split-text-image', 'card-grid', 'centered-text', 'full-width-image', 'carousel', 'accordion', 'unknown'] as const
 export const placements = ['left', 'right', 'above', 'below', 'alternating', 'both-sides', 'background', 'full-width'] as const
@@ -20,6 +39,7 @@ export interface Analysis {
   url: string
   sections: (typeof sections[number])[]
   sectionCount: number | null
+  mobileMenu?: MobileMenu
   heroLayout: typeof layouts[number]
   // Version 1 records remain readable until their next successful refresh.
   sectionLayouts?: SectionLayout[]
@@ -37,6 +57,11 @@ export function isAnalysis(value: unknown): value is Analysis {
   const s = a.structure
   return (a.version === 1 || (a.version === analysisVersion && validStructure(a)))
     && typeof a.revision === 'string' && !!a.revision && typeof a.url === 'string' && /^https?:\/\//i.test(a.url)
+    && (a.mobileMenu === undefined || (!!a.mobileMenu && mobileMenuTypes.includes(a.mobileMenu.type)
+      && (a.mobileMenu.direction === null || directions.includes(a.mobileMenu.direction))
+      && (a.mobileMenu.headerVisible == null || typeof a.mobileMenu.headerVisible === 'boolean')
+      && (a.mobileMenu.backdrop === undefined || a.mobileMenu.backdrop === a.mobileMenu.overlay)
+      && (a.mobileMenu.overlay === null || typeof a.mobileMenu.overlay === 'boolean')))
     && layouts.includes(a.heroLayout)
     && Array.isArray(a.sections) && a.sections.every(k => sections.includes(k))
     && (a.sectionCount ?? 0) === a.sections.filter(k => k !== 'footer').length

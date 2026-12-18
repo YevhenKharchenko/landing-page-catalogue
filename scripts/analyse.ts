@@ -44,6 +44,7 @@ export async function analyse(catalogue: Catalogue, selected: Project[], force =
         if (source?.vite) result.technologies.push('Vite')
         const analysis = {
           version: analysisVersion, revision, url, ...result,
+          mobileMenu: currentAnalysis(p)?.mobileMenu,
           components: { ...result.components, 'burger menu': burger || null },
           structure: source ? { entries: source.entries, partials: source.partials }
             : p.analysis?.revision === revision ? p.analysis.structure : null,

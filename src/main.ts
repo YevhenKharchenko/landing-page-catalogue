@@ -1,7 +1,7 @@
 import { isCatalogue, legalFormats, type Project } from '../core/catalogue.ts'
 import { browse, formatOf, nameOf, yearOf } from '../core/browse.ts'
 import { openPreview, projectLinks } from './preview.ts'
-import { components, currentAnalysis, layouts } from '../core/analysis.ts'
+import { components, currentAnalysis, directions, layouts, mobileMenuTypes } from '../core/analysis.ts'
 
 const form = document.querySelector('form')!
 const search = document.querySelector('input')!
@@ -9,6 +9,12 @@ const legal = document.querySelector<HTMLSelectElement>('#legal')!
 const year = document.querySelector<HTMLSelectElement>('#year')!
 const sort = document.querySelector<HTMLSelectElement>('#sort')!
 const layout = document.querySelector<HTMLSelectElement>('#layout')!
+const mobileMenuType = document.querySelector<HTMLSelectElement>('#mobile-menu-type')!
+const menuDirection = document.querySelector<HTMLSelectElement>('#menu-direction')!
+function booleanFilter(id: string) {
+  const value = document.querySelector<HTMLSelectElement>(id)!.value
+  return value ? value === 'true' : undefined
+}
 const component = document.querySelector<HTMLSelectElement>('#component')!
 const grid = document.querySelector('ul')!
 const message = document.querySelector('section')!
@@ -72,6 +78,7 @@ function projectCard(project: Project) {
   const details = document.createElement('p')
   const analysis = currentAnalysis(project)
   details.textContent = (project.createdAt?.slice(0, 10) ?? 'Date unknown') + ' · Legal ' + formatOf(project)
+  if (analysis?.mobileMenu) details.append(' · ' + analysis.mobileMenu.type + ' menu')
   if (analysis) details.append(' · ' + analysis.heroLayout + ' hero')
   const label = document.createElement('label')
   const box = document.createElement('input')
@@ -99,6 +106,10 @@ async function loadCatalogue() {
   for (const key of [...layouts, 'unanalysed']) {
     layout.add(new Option(key[0].toUpperCase() + key.slice(1), key))
   }
+  for (const edge of directions) menuDirection.add(new Option('From ' + edge, edge))
+  for (const key of mobileMenuTypes) {
+    mobileMenuType.add(new Option(key[0].toUpperCase() + key.slice(1), key))
+  }
   for (const key of components) {
     component.add(new Option(key === 'cta' ? 'CTA buttons' : key[0].toUpperCase() + key.slice(1), key))
   }
@@ -110,7 +121,9 @@ async function loadCatalogue() {
   function render(page = 1) {
     const { items, total, pages, current } = browse(projects, {
       query: search.value, legal: legal.value, year: year.value, sort: sort.value, page,
-      layout: layout.value, component: component.value,
+      mobileMenuDirection: menuDirection.value, mobileMenuBackdrop: booleanFilter('#menu-backdrop'),
+      mobileMenuHeaderVisible: booleanFilter('#menu-header'),
+      layout: layout.value, mobileMenuType: mobileMenuType.value, component: component.value,
     })
     document.querySelector('#count')!.textContent = String(total)
     grid.replaceChildren(...items.map(projectCard))

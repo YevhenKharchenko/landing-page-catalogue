@@ -54,6 +54,17 @@ test('Chromium browses under a subpath and requests only selected views', async 
   await page.waitForSelector('li img')
   assert.equal(await page.locator('li').count(), 24)
   assert.ok(requests.every(url => url.endsWith('/thumbnail.webp')))
+  await page.selectOption('#mobile-menu-type', 'drawer')
+  assert.equal(await page.innerText('#count'), String(browse(data.projects, { mobileMenuType: 'drawer' }).total))
+  await page.selectOption('#mobile-menu-type', '')
+  await page.selectOption('#menu-direction', 'right')
+  await page.selectOption('#menu-header', 'true')
+  await page.selectOption('#menu-backdrop', 'false')
+  assert.equal(await page.innerText('#count'), String(browse(data.projects, {
+    mobileMenuDirection: 'right', mobileMenuHeaderVisible: true, mobileMenuBackdrop: false,
+  }).total))
+  await page.click('[type=reset]')
+  await page.waitForSelector('nav select')
   await page.selectOption('#layout', 'split')
   await page.selectOption('#component', 'accordion')
   assert.equal(await page.innerText('#count'), String(browse(data.projects, { layout: 'split', component: 'accordion' }).total))

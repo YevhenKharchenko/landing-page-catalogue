@@ -161,4 +161,18 @@ test('read-only CLI works with just public JSON and preserves comparison order',
   assert.equal(results[0].score, 100)
   assert.throws(() => run('match', 'public/data/catalogue.json'))
   assert.throws(() => run('inspect', 'missing'))
+  const mobileMenu = { type: 'drawer', direction: 'right', overlay: false } as const
+  const drawer = { ...project, analysis: { ...project.analysis!, mobileMenu } }
+  for (const invalid of [{ type: 'bad' }, { direction: 'bad' }, { overlay: 1 }, { backdrop: true }, { headerVisible: 'yes' }]) {
+    assert.ok(!isAnalysis({ ...drawer.analysis, mobileMenu: { ...mobileMenu, ...invalid } }))
+  }
+  assert.equal(browse([project, { ...drawer, lastIndexedRevision: 'old' }], { mobileMenuType: 'drawer' }).total, 0)
+  await writeFile(join(cwd, 'public/data/catalogue.json'), JSON.stringify({ schemaVersion: 1, projects: [drawer, other] }))
+  assert.deepEqual(run('search', '--mobile-menu-type', 'drawer'), [drawer])
+  assert.deepEqual(run('search', '--mobile-menu-direction', 'right', '--mobile-menu-backdrop', 'false'), [drawer])
+  assert.deepEqual(run('search', '--mobile-menu-header-visible', 'false'), [])
+  assert.throws(() => run('search', '--mobile-menu-backdrop', 'maybe'))
+  assert.deepEqual(run('search', 'split hero', '--mobile-menu-type', 'dropdown'), [])
+  assert.deepEqual(run('search', '--mobile-menu-type', 'unknown'), [{ ...other, analysis: null }])
+  assert.throws(() => run('search', '--mobile-menu-type', 'bad'))
 })

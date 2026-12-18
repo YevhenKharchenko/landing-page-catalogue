@@ -2,7 +2,8 @@ import { project, setOverride } from '../core/classification.ts'
 import { cataloguePath, configPath, inputs, save, saveCatalogue } from './files.ts'
 import { readFile } from 'node:fs/promises'
 import { isCatalogue } from '../core/catalogue.ts'
-import { currentAnalysis } from '../core/analysis.ts'
+import { filterProjects } from '../core/browse.ts'
+import { currentAnalysis, directions, mobileMenuTypes } from '../core/analysis.ts'
 import { parseProfile } from '../core/profile.ts'
 import { rankProjects } from '../core/match.ts'
 import { resolveProject, searchMetadata, summary } from '../core/search.ts'
@@ -10,7 +11,24 @@ import { resolveProject, searchMetadata, summary } from '../core/search.ts'
 async function query(action: string, args: string[]) {
   const json = args.includes('--json')
   const names = args.filter(arg => arg !== '--json')
-  if (!names.length || (['inspect', 'match'].includes(action) && names.length !== 1)
+  function option(flag: string, values: readonly string[]) {
+    const index = action === 'search' ? names.indexOf(flag) : -1
+    if (index < 0) return
+    const value = names.splice(index, 2)[1]
+    if (!values.includes(value) || names.includes(flag)) throw new Error('Expected ' + flag + ' ' + values.join('|'))
+    return value
+  }
+  function booleanOption(flag: string) {
+    const value = option(flag, ['true', 'false'])
+    return value === undefined ? undefined : value === 'true'
+  }
+  const filters = {
+    mobileMenuType: option('--mobile-menu-type', mobileMenuTypes),
+    mobileMenuDirection: option('--mobile-menu-direction', directions),
+    mobileMenuBackdrop: booleanOption('--mobile-menu-backdrop'),
+    mobileMenuHeaderVisible: booleanOption('--mobile-menu-header-visible'),
+  }
+  if ((!names.length && Object.values(filters).every(v => v === undefined)) || (['inspect', 'match'].includes(action) && names.length !== 1)
     || (action === 'compare' && (names.length < 2 || names.length > 3))) {
     throw new Error('Usage: match profile.json | search "terms" | inspect name | compare name name [name] [--json]')
   }
@@ -29,13 +47,17 @@ async function query(action: string, args: string[]) {
     }
     return
   }
-  const projects = action === 'search' ? searchMetadata(data.projects, names.join(' '))
+  const projects = action === 'search'
+    ? filterProjects(names.length ? searchMetadata(data.projects, names.join(' ')) : data.projects, filters)
     : names.map(name => resolveProject(data.projects, name))
   if (json) {
     const records = projects.map(p => ({ ...p, analysis: currentAnalysis(p) ?? null }))
     console.log(JSON.stringify(action === 'inspect' ? records[0] : records, null, 2))
   } else if (action === 'search') {
-    for (const p of projects) console.log(p.fullName, '—', summary(p).Layout)
+    for (const p of projects) {
+      const row = summary(p)
+      console.log(p.fullName, '—', row.Layout, '· Menu', row.Menu)
+    }
     console.log(projects.length, 'matches')
   } else {
     const rows = projects.map(summary)

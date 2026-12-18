@@ -1,5 +1,5 @@
 import { searchProjects, type Project } from './catalogue.ts'
-import { currentAnalysis, detected } from './analysis.ts'
+import { currentAnalysis, detected, menuFacts } from './analysis.ts'
 
 export const pageSize = 24
 export const nameOf = (project: Project) => project.fullName.split('/')[1]
@@ -11,18 +11,28 @@ interface Options {
   legal?: string
   year?: string
   layout?: string
+  mobileMenuType?: string
+  mobileMenuDirection?: string
+  mobileMenuBackdrop?: boolean
+  mobileMenuHeaderVisible?: boolean
   component?: string
   sort?: string
   page?: number
 }
 
 export function filterProjects(projects: readonly Project[], {
-  query = '', legal, year, layout, component, sort = 'newest',
+  query = '', legal, year, layout, mobileMenuType, mobileMenuDirection, mobileMenuBackdrop, mobileMenuHeaderVisible,
+  component, sort = 'newest',
 }: Options = {}) {
   const matches = searchProjects(projects, query).filter(project => {
     const a = currentAnalysis(project)
+    const menu = menuFacts(a?.mobileMenu)
     return (!legal || formatOf(project) === legal) && (!year || yearOf(project) === year)
       && (!layout || (a?.heroLayout ?? 'unanalysed') === layout)
+      && (!mobileMenuType || (menu.mobileMenuType ?? 'unknown') === mobileMenuType)
+      && (!mobileMenuDirection || menu.mobileMenuDirection === mobileMenuDirection)
+      && (mobileMenuBackdrop == null || menu.mobileMenuBackdrop === mobileMenuBackdrop)
+      && (mobileMenuHeaderVisible == null || menu.mobileMenuHeaderVisible === mobileMenuHeaderVisible)
       && (!component || (a && detected(a).some(k => k === component)))
   })
   matches.sort((a, b) => {

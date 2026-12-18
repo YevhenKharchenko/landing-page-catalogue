@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { McpServer } from '@modelcontextprotocol/server'
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio'
 import { z } from 'zod'
-import { components, currentAnalysis, detected, layouts, placements, sectionKinds, sections } from '../core/analysis.ts'
+import { components, currentAnalysis, detected, directions, layouts, menuFacts, mobileMenuTypes, placements, sectionKinds, sections } from '../core/analysis.ts'
 import { filterProjects } from '../core/browse.ts'
 import { isCatalogue, legalFormats, shotKinds, type Project } from '../core/catalogue.ts'
 import { rankProjects } from '../core/match.ts'
@@ -32,6 +32,10 @@ const limit = z.int().min(1).max(10).default(10)
 const profile = z.strictObject({
   schemaVersion: z.literal(1),
   sourceProject: name.optional().describe('Full owner/name to exclude'),
+  mobileMenuType: z.enum(mobileMenuTypes).nullish(),
+  mobileMenuDirection: z.enum(directions).nullish(),
+  mobileMenuBackdrop: z.boolean().nullish(),
+  mobileMenuHeaderVisible: z.boolean().nullish(),
   heroLayout: z.enum(layouts).nullish(),
   legalFormat: z.enum(legalFormats).nullish(),
   components: z.array(z.enum(components)).max(components.length).optional(),
@@ -68,16 +72,21 @@ async function main() {
       legalFormat: z.enum(legalFormats).optional(),
       year: z.string().regex(/^(\d{4}|Unknown)$/).optional(),
       heroLayout: z.enum([...layouts, 'unanalysed']).optional(),
+      mobileMenuType: z.enum(mobileMenuTypes).optional(),
+      mobileMenuDirection: z.enum(directions).optional(),
+      mobileMenuBackdrop: z.boolean().optional(),
+      mobileMenuHeaderVisible: z.boolean().optional(),
       component: z.enum(components).optional(),
       sort: z.enum(['newest', 'oldest', 'az', 'za']).optional(),
       offset: z.int().nonnegative().default(0), limit,
     }),
-  }, ({ query, legalFormat, heroLayout, year, component, sort, offset, limit }) => {
+  }, ({ query, legalFormat, heroLayout, offset, limit, ...filters }) => {
     const matches = filterProjects(query ? searchMetadata(projects, query) : projects,
-      { legal: legalFormat, layout: heroLayout, year, component, sort })
+      { legal: legalFormat, layout: heroLayout, ...filters })
     return result({ total: matches.length, offset, projects: matches.slice(offset, offset + limit).map(p => {
       const a = currentAnalysis(p)
       return { ...links(p), createdAt: p.createdAt, legalFormat: p.legalFormat ?? null,
+        ...menuFacts(a?.mobileMenu), mobileMenu: a?.mobileMenu ?? null,
         heroLayout: a?.heroLayout ?? null, components: a ? detected(a) : null }
     }) })
   })
@@ -97,8 +106,8 @@ async function main() {
     const selected = names.map(n => resolveProject(projects, n))
     if (new Set(selected).size !== selected.length) throw new Error('Select distinct projects')
     return result({ projects: selected.map(p => {
-      const { Layout, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal } = summary(p)
-      return { ...links(p), Layout, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal }
+      const { Layout, Menu, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal } = summary(p)
+      return { ...links(p), ...menuFacts(currentAnalysis(p)?.mobileMenu), Layout, Menu, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal }
     }) })
   })
 

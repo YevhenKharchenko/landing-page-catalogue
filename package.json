@@ -9,6 +9,7 @@
     "dev": "vite",
     "discover": "node scripts/discover.ts",
     "sync": "node scripts/sync.ts",
+    "menus": "node scripts/menus.ts",
     "analyse": "node scripts/analyse.ts",
     "classify": "node scripts/classify.ts",
     "catalogue": "node scripts/catalogue.ts",

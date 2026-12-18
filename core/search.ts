@@ -37,6 +37,7 @@ export function searchMetadata(projects: Project[], query: string) {
       && (!columns || row.columns === Number(columns)) && (!purpose || a.sections[i] === purpose))) return false
     const fields = [p.fullName, p.legalFormat]
     if (a) {
+      if (a.mobileMenu) fields.push('mobile menu', a.mobileMenu.type)
       fields.push(...a.sections, a.heroLayout, ...detected(a), ...a.technologies)
       for (const row of a.sectionLayouts ?? []) {
         fields.push(row.layout)
@@ -56,6 +57,9 @@ export function summary(p: Project) {
   return {
     Project: p.fullName,
     Layout: a ? describe(a) : 'Unknown',
+    Menu: a?.mobileMenu ? [a.mobileMenu.type, a.mobileMenu.direction && 'from ' + a.mobileMenu.direction,
+      a.mobileMenu.overlay == null ? null : a.mobileMenu.overlay ? 'backdrop' : 'no backdrop',
+      a.mobileMenu.headerVisible == null ? null : a.mobileMenu.headerVisible ? 'header visible' : 'header hidden'].filter(Boolean).join(', ') : 'Unknown',
     Visual: a?.heroVisualLayout ?? 'unknown',
     CTAs: a?.ctaCount?.toString() ?? 'Unknown',
     Blocks: a?.sectionLayouts?.map(row => [row.layout, row.imagePlacement,

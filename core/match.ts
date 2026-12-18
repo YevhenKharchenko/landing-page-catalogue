@@ -1,4 +1,4 @@
-import { currentAnalysis, type Analysis } from './analysis.ts'
+import { currentAnalysis, menuFacts, type Analysis } from './analysis.ts'
 import type { Project } from './catalogue.ts'
 import { known, type DesignProfile, type DesignSection } from './profile.ts'
 
@@ -55,6 +55,11 @@ function align(request: DesignSection[], analysis?: Analysis): Evidence[] {
 function evaluate(p: Project, profile: DesignProfile) {
   const a = currentAnalysis(p)
   const evidence = align(profile.sections ?? [], a)
+  const menu = menuFacts(a?.mobileMenu)
+  for (const field of Object.keys(menu) as (keyof typeof menu)[]) {
+    if (known(profile[field])) evidence.push({ field, expected: profile[field]!,
+      actual: menu[field], weight: field === 'mobileMenuType' ? 5 : 2 })
+  }
   if (known(profile.heroLayout)) {
     evidence.push({ field: 'heroLayout', expected: profile.heroLayout!, actual: a?.heroLayout ?? null, weight: 8 })
   }

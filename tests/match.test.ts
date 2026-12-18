@@ -73,3 +73,28 @@ test('top ten ties are stable and profiles require valid, actionable evidence', 
   }
   assert.throws(() => parseProfile({ schemaVersion: 1, sections: [unknown] }))
 })
+
+test('menu profiles distinguish matches, conflicts and absent metadata', () => {
+  const good = candidate('good')
+  const other = candidate('other')
+  good.analysis!.mobileMenu = { type: 'drawer', direction: 'left', overlay: true }
+  other.analysis!.mobileMenu = { type: 'dropdown', direction: null, overlay: false }
+  const profile = parseProfile({ schemaVersion: 1, mobileMenuType: 'drawer', heroLayout: 'split' })
+  const results = rankProjects([other, candidate('legacy'), good], profile)
+  assert.equal(results[0].score, 100)
+  assert.equal(results[1].unknown[0].field, 'mobileMenuType')
+  assert.equal(results[2].differences[0].actual, 'dropdown')
+  assert.throws(() => parseProfile({ schemaVersion: 1, mobileMenuType: 'sideways' }))
+})
+
+test('negative menu facts are explicit and distinct from missing measurements', () => {
+  const p = candidate('measured')
+  p.analysis!.mobileMenu = { type: 'partial-drawer', direction: 'right', overlay: false, backdrop: false, headerVisible: false }
+  const profile = parseProfile({ schemaVersion: 1, mobileMenuHeaderVisible: false, mobileMenuBackdrop: false })
+  const results = rankProjects([candidate('legacy'), p], profile)
+  assert.equal(results.length, 1)
+  assert.equal(results[0].score, 100)
+  assert.equal(results[0].matches.length, 2)
+  assert.throws(() => parseProfile({ schemaVersion: 1, mobileMenuBackdrop: 'false' }))
+  assert.throws(() => parseProfile({ schemaVersion: 1, mobileMenuDirection: 'diagonal' }))
+})

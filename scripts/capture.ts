@@ -6,6 +6,11 @@ import sharp from 'sharp'
 import { shotKinds, type Project, type ShotKind } from '../core/catalogue.ts'
 import { openMenu, prepare } from './browser.ts'
 
+export const mobileOptions = {
+  viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+  deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', acceptDownloads: false,
+} as const
+
 export function pending(project: Project, force: boolean) {
   return shotKinds.filter(kind => {
     const shot = project.screenshots?.[kind]
@@ -28,9 +33,9 @@ export async function capture(browser: Browser, project: Project, kinds: ShotKin
   for (const mobile of [false, true]) {
     const needed = kinds.filter(kind => kind.startsWith('mobile') === mobile)
     if (!needed.length) continue
-    const viewport = mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 }
-    const page = await browser.newPage({ viewport, isMobile: mobile, hasTouch: mobile,
-      deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', acceptDownloads: false })
+    const page = await browser.newPage(mobile ? mobileOptions : {
+      ...mobileOptions, viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false,
+    })
     page.setDefaultTimeout(12000)
     const timer = setTimeout(() => void page.close().catch(() => {}), 60000)
     try {

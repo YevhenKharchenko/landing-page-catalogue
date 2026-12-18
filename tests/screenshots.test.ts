@@ -75,3 +75,46 @@ test('mobile controls need newly visible links, not only a changed ARIA state', 
     <nav hidden><a href="#one">One</a><a href="#two">Two</a></nav>`)
   assert.equal(await openMenu(page), true)
 })
+
+test('rendered panels distinguish motion, separate backdrops and hidden origins', async t => {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  for (const [type, style, transform, direction, overlay] of [
+    ['drawer', 'inset:0 auto 0 0;width:70%', 'translateX(-100%)', 'left', true],
+    ['drawer', 'inset:0 0 0 auto;width:70%', 'translateX(100%)', 'right', false],
+    ['partial-drawer', 'inset:0 0 auto auto;width:65%;height:50%', 'translateX(100%)', 'right', false],
+    ['fullscreen', 'inset:0', 'translateY(100%)', 'bottom', null],
+    ['dropdown', 'inset:60px 0 auto;height:220px', 'translateY(-150%)', 'top', false],
+    ['modal', 'inset:25%', '', null, true],
+    ['unknown', 'bottom:0;left:0;height:100px;width:100%', '', null, null],
+  ] as const) {
+    await page.setContent(`<button class="burger" onclick="document.body.className='open'">Menu</button>
+      <style>nav {position:fixed;${style};${transform ? 'transform:' + transform : 'display:none'}}
+      .open nav {display:block;transform:none}
+      .open aside {position:fixed;inset:0;background:#0005}</style>
+      ${overlay ? '<aside></aside>' : ''}
+      <nav><a href="#one">One</a> <a href="#two">Two</a></nav>`)
+    let result
+    await openMenu(page, menu => { result = menu })
+    assert.deepEqual(result, { type, direction, overlay, backdrop: overlay, headerVisible: null })
+  }
+})
+
+test('detached menus retain header evidence and transparent viewport layers are not backdrops', async t => {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  for (const covered of [false, true]) {
+    await page.setContent(`<style>
+      header {position:fixed;inset:0 0 auto;height:50px}
+      aside {display:none;position:fixed;inset:0;background:${covered ? '#0008' : 'transparent'};pointer-events:${covered ? 'auto' : 'none'}}
+      nav {position:fixed;top:80px;left:20%;width:60%;height:250px;background:white;pointer-events:auto}
+      </style><header><button class="burger" onclick="document.querySelector('aside').style.display='block'">Menu</button></header>
+      <aside><nav><a href="#a">A</a> <a href="#b">B</a></nav></aside>`)
+    let result
+    await openMenu(page, menu => { result = menu })
+    assert.deepEqual(result, { type: covered ? 'modal' : 'popover', direction: null,
+      backdrop: covered, overlay: covered, headerVisible: !covered })
+  }
+})
