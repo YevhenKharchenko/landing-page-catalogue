@@ -8,7 +8,7 @@ The grid shows 24 projects per page, newest first. Sort by creation time or repo
 
 On desktop, use the hero selector and the grouped controls beside search. **Components** requires every checked component (Carousel, Accordion or CTA buttons). Accordion uses the existing `accordion` evidence. A section labelled `faq` alone does not qualify. **Mobile menu** groups type, opening edge, backdrop and header visibility. Open **More filters** (General on mobile) for **Legal pages** and creation year. Legal format, Privacy Policy format and Privacy Policy navigation have separate removable chips. Use Enter or Space to open a group, Tab to move between controls and Space to toggle a checkbox. Escape returns focus to the group button. Clicking or moving focus outside closes the dropdown.
 
-At 700px and below, **Filters** opens a full-screen dialog with collapsible General, Hero, Components, Structure and Mobile menu groups. Changes apply immediately. **Show N projects** returns to the grid. Closing with × or Escape also keeps changes. The reset and result buttons stay visible while the groups scroll.
+At 700px and below, **Filters** opens a full-screen dialog with collapsible General, Hero, Components, Carousel, Structure, Mobile menu, Header and Footer groups. Changes apply immediately. **Show N projects** returns to the grid. Closing with × or Escape also keeps changes. The reset and result buttons stay visible while the groups scroll.
 
 Group buttons show active selection counts. Remove individual filters using the chips below the toolbar. **Clear all** and **Reset filters** restore the default search, filters and sorting while preserving comparison selections. Resizing preserves the current filters.
 
@@ -381,6 +381,44 @@ Options without catalogue examples are deferred. The web form also hides choices
 
 Design matching shares up to four points across both footer widths. Each requested feature group receives an equal share capped at two points, split equally across its requested fields and widths. Legal layout, alignment and count form one group. Copyright placement and alignment form another. CTA and store badge share a third. Each remaining attribute forms its own group. Missing evidence receives 35% credit and reduces coverage. Omit unspecified preferences. Profiles without footer criteria retain their previous weights and scores.
 
+## Carousel filters and design preferences
+
+Open **Carousel** to select an exact project count or describe an instance. Start with role, content and the desktop and mobile layouts. Expand **Advanced controls and behavior** for each width to refine navigation, pagination and gestures. The choices come from current measurements for that width. Blank rows have no effect. Remove a requirement with its chip or reset the form. Expand **Carousels** in a landing preview or comparison to read each instance's paired measurements.
+
+Every condition in one requirement must hold on the same instance, including both widths. **Add carousel requirement** requires another distinct instance. Order is irrelevant. For example, the following query needs a carousel hidden on desktop with mobile dots and a separate pricing carousel.
+
+```powershell
+npm.cmd run --silent catalogue -- search --carousel "desktop.state=hidden mobile.pagination=dots" --carousel "role=pricing" --json
+npm.cmd run --silent catalogue -- search --carousel-count 0 --json
+```
+
+Use the same field names in shared `filterProjects` options and MCP `search_projects`. This example also requires exactly two instances.
+
+```json
+{
+  "carouselCount": 2,
+  "carousels": [
+    { "desktop": { "state": "hidden" }, "mobile": { "pagination": "dots" } },
+    { "role": "pricing" }
+  ]
+}
+```
+
+| Scope | Criteria |
+| --- | --- |
+| Project | `carouselCount` is an exact nonnegative integer. Use `--carousel-count` in the CLI |
+| Instance | `role` is a section hint such as `gallery` or `testimonials`. `content` accepts `images`, `text` or `mixed` |
+| Desktop or mobile | `state` (interactive, static, hidden), `visibleSlides` (fully visible count), `partialSlides` (none, left, right, both), `centered` |
+| Arrows | `arrows`, `functional`, `arrowPosition` (above, middle, below), `arrangement` (grouped-center, grouped-right, opposite-sides), `surroundPagination` |
+| Pagination | `pagination` (none, dots, bars, custom), `position` (below), `alignment` (center, distributed), `indicatorCount`, `activeStyle` (one observed effect among color, scale, size, opacity, custom), `represents` (slide, group, progress), `windowed`, `clickable` |
+| Observed behavior | `loop`, `autoplay`, `swipe`, `drag` |
+
+Use boolean values for flags. CLI paths are case-sensitive and space-separated within each repeated `--carousel` argument. Controls and behavior belong inside `desktop` or `mobile`. The raw `carouselAnalysis` in CLI JSON and MCP inspection and comparison retains nested controls and separate source declarations.
+
+Missing, pending, stale, failed or inconclusive evidence cannot satisfy a filter, including a negative condition. A partial record can prove a matching instance. Only complete analyses establish exact counts, including zero. Static and hidden layouts do not imply disabled gestures. **Components → Carousel**, free-text search and the legacy MCP component filters still use independent desktop evidence.
+
+For CLI `match` and MCP `match_design`, add `"schemaVersion": 1` to the example or include either optional field in an existing profile. Each distinct requirement contributes one combined preference. The count and requirements share at most four points, at most two per item, with a combined cap of two extra points when the profile also requests the legacy carousel component. Unknown evidence uses the existing coverage and scoring rules. Profiles omitting both fields retain their previous ranking.
+
 ## Stage 22.1 — Carousel source analysis
 
 After `npm ci`, supply 1–14 catalogue names or owner/name identifiers. The command prints a JSON array of `{ fullName, carouselAnalysis }` and leaves the public catalogue unchanged. No token or browser is needed. For example, run the 14-project source pilot with
@@ -467,7 +505,7 @@ This updates `public/data/catalogue.json` locally. The Stage 22.4 dry run queued
 ### Freshness and interpretation
 
 - The writer and sync share the same queue. Only indexed projects with missing, stale, failed or pending v2 evidence run. Version, tree revision and deployment URL must match. The named `--force` option covers deployment-only changes. Classification and sync preserve existing records and retry flags. A failed page, script request or measurement retains prior data, marks `carouselAnalysisPending: true` and causes exit code 2. Run the same command again to retry. Sync reports `carouselFailures` separately.
-- The v2 shape retains v1 source and viewport fields. Each matched instance requires both viewport records. `carouselPresence` returns true for a current match, false for a complete empty result and null for unresolved empty results, stale, missing or pending evidence. Absence covers supported patterns. Dynamically imported or unsupported widgets can escape the source scan. A conflicting cached desktop detection makes an empty scan partial. The existing `analysis.components.carousel` and all search behavior remain independent.
+- The v2 shape retains v1 source and viewport fields. Each matched instance requires both viewport records. `carouselPresence` returns true for a current match, false for a complete empty result and null for unresolved empty results, stale, missing or pending evidence. Absence covers supported patterns. Dynamically imported or unsupported widgets can escape the source scan. A conflicting cached desktop detection makes an empty scan partial. The existing `analysis.components.carousel` and legacy component searches remain independent of the dedicated Carousel filters.
 - Persistent ambiguity is recorded with `status: "partial"` and `issues`. It does not schedule endless retries. Within a measured view, false means negative evidence. Null is inapplicable for absent controls and static or hidden behavior, and unknown for unresolved applicable fields. For example, a clickable pager may have an unknown destination mapping. `progress` means the active marker tracks start, interior and end positions. Its click handler may still target an individual index.
 - Four source workers feed a workload-ordered browser queue. Empty source scans skip Chromium. Three workers share one browser and use fresh desktop and mobile contexts. Geometry and behavior share each visit. Only interactive views receive input. Indexing skips the timer wait when the Swiper autoplay module is missing and temporarily sets manual transition speed to zero after idle observation. It restores the instance settings and isolates neighboring timers. This is a Swiper check and cannot rule out unrelated custom timers. See `PROGRESS.md` for the validation results.
 

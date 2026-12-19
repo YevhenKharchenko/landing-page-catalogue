@@ -93,7 +93,46 @@
 
 22.4. **Carousel validation and incremental sync.** Added v2 paired indexing, CLI dry runs and named refreshes, sync failure counts and independent retries that retain prior evidence. Four source workers skip browser visits for clean empty scans. Three browser workers share Chromium and collect geometry and behavior in one visit per viewport. Runtime module evidence limits autoplay waits. Manual transitions are shortened after checking automatic movement. No filter changes.
 
+22.5. **Carousel backfill verification.** Audited saved records and retried only 19 pending projects. No extractor or filter changes.
+
+22.6. **Carousel filters and design matching.** Shared exact count and distinct carousel requirements across web, CLI, MCP and design profiles. Added responsive controls with measured options, advanced disclosures, removable chips and paired details in preview, inspection and comparison. Legacy desktop component evidence remains independent.
+
 ## Verification and limitations
+
+### Stage 22.6
+
+Both widths and all criteria bind to one instance. An augmenting path can reassign a broad requirement to free a specific match. Only current complete evidence establishes an exact count. Partial records can still prove individual matches. Unknowns never prove negative criteria. Each design requirement scores as a unit, sharing a four-point budget with count, reduced to two extra points alongside the legacy component. Profiles without carousel preferences retain their scoring.
+
+The initial suite passed 108/109. Restored omission of unavailable carousel metadata in CLI JSON. All 19 affected and new tests then passed, covering the failed regression and three new tests (112 distinct tests across runs). Verified same-instance and distinct matching, stale and partial evidence, CLI and MCP ranking parity, cross-interface result names, keyboard focus, advanced controls, resize to 320px and reset in Chromium. Type checking, production build and whitespace checks passed. The existing 296 projects and 322 instances remain intact. Prior metadata matched Git after excluding backfilled additions. Screenshots were unchanged. No new measurements or physical device tests.
+
+### Stage 22.5
+
+All 19 retries succeeded (18 complete, progrider partial). All 296 records pass schema validation and match version, revision and deployed URL. 285 complete, 11 partial, zero missing, stale, pending, failed or queued. Four projects have unresolved initializers, four have unmatched controls and three have uncertain pager mappings. These partial records all contain positive evidence.
+
+192 projects have 322 Swipers. 104 have confirmed absence. Projects by instance count (0/1/2/3/4/5/6/7) total 104/111/48/22/8/2/0/1. Logicvia has seven. Content is mixed in 125, images in 113 and text in 84. Gallery (101), testimonials (63), features (36) and gameplay (27) lead. 49 roles are unknown.
+
+Desktop component detection agrees on 190 positives and 104 negatives. Joy-royal-mania samples and pricing and evil-rush gallery are hidden on desktop and interactive on mobile, explaining both additional positives. Across instances, 130 are interactive at both widths, 174 change from static to interactive and 14 from hidden to interactive. Four desktop interactions become static (upunitex, candy-quest) or hidden (idlekime, oink-games) on mobile.
+
+| Instance counts | Desktop | Mobile |
+| --- | --- | --- |
+| Interactive / static / hidden | 134 / 174 / 14 | 318 / 2 / 2 |
+| Full slides (slides × views) | 1×14, 2×24, 3×91, 4×101, 5×41, 6×34, 8×2, 9×1 | 1×317, 2×1, 5×2 |
+| Partial none / both / left / right | 195 / 64 / 17 / 32 | 151 / 165 / 0 / 4 |
+| Centered / autoplay observed / loop observed | 30 / 8 / 2 | 315 / 10 / 7 |
+| Swipe / drag successful | 120 / 120 | 317 / 318 |
+| Functional arrows / absent | 101 / 207 | 87 / 233 |
+| Below / middle / above | 57 / 38 / 6 | 77 / 10 / 0 |
+| Grouped center / opposite / grouped right / unknown | 52 / 43 / 5 / 1 | 72 / 12 / 3 / 0 |
+| Arrows flank pager / both present | 5 / 6 | 46 / 46 |
+| No pager / dots / bars / custom | 300 / 5 / 3 / 0 | 234 / 71 / 10 / 5 |
+| Center / distributed (all below and clickable) | 8 / 0 | 85 / 1 |
+| Indicators (count × views) | 2×1, 3×4, 4×1, 5×1, 6×1 | 3×25, 4×20, 5×26, 6×12, 7×1, 8×1, 10×1 |
+| Active color / scale / size / opacity / custom (overlap) | 7 / 0 / 2 / 0 / 2 | 67 / 50 / 13 / 3 / 2 |
+| Slide / group / progress / unknown | 5 / 1 / 2 / 0 | 80 / 1 / 0 / 5 |
+
+Hidden layouts exclude geometry and controls. Behavior and active centering apply to interactive views only. Stillcorner desktop reviews have unknown loop behavior (declared group size six for six slides). Widezone desktop gallery has unknown swipe and drag. Logicvia desktop process has unknown arrow arrangement but two groups for five slides at three per group. Outerprotocolway mobile locations has three groups of two. Line-puzzle play is the only confirmed moving window (three dots for eight slides). Five mobile mappings and window states remain unknown across acheckabout, agency-locu and midoutline. Webspotix FAQ has the sole distributed pager. Both desktop loops are in runes-master. Groovy-galaxy mobile gallery accepts drag but did not swipe.
+
+Removing only newly added analyses reproduced the entire HEAD catalogue by deep comparison, including the 29 earlier records. Git reported no screenshot changes across 1,456 tracked WebPs. Reused Stage 22.4 verification. No bulk rerun or new independent browser audit.
 
 ### Stage 22.4
 
@@ -349,7 +388,7 @@ Desktop had 7 interactive, 23 static and 3 hidden instances. All 33 mobile insta
 
 ## Proposed next stage
 
-Stage 22.5 (proposed) — Run the incremental backfill, review remaining ambiguities and retries, and verify an empty repeat queue before adding filters.
+Stage 22.7 (proposed) — Calibrate carousel preferences with additional design profiles and review unresolved interaction evidence.
 
 Evaluate footer weights with independent design profiles and verify the Footer group on physical touch devices.
 

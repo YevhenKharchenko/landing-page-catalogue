@@ -1,6 +1,7 @@
 import { backdropStatus, currentAnalysis, menuFacts, type Analysis } from './analysis.ts'
 import { legalFacts, type Project } from './catalogue.ts'
 import { headerEvidence } from './header.ts'
+import { carouselEvidence } from './carousel-filter.ts'
 import { footerEvidence } from './footer.ts'
 import { known, type DesignProfile, type DesignSection } from './profile.ts'
 
@@ -73,6 +74,9 @@ function evaluate(p: Project, profile: DesignProfile) {
     const weight = Math.min(2, 4 / groups.size) / group.length
     for (const f of group) evidence.push({ field: f.field, expected: f.expected, actual: f.actual(p), weight })
   }
+  const requests = carouselEvidence(p, profile)
+  const budget = profile.components?.includes('carousel') ? 2 : 4
+  for (const item of requests) evidence.push({ ...item, weight: Math.min(2, budget / requests.length) })
   const menu = menuFacts(a?.mobileMenu)
   for (const field of Object.keys(menu) as (keyof typeof menu)[]) {
     if (!known(profile[field])) continue

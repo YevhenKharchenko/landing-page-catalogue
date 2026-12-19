@@ -32,6 +32,38 @@ const desktopFooter = z.strictObject({
   hasStoreBadge: z.boolean().optional(), hasCTA: z.boolean().optional(),
   background: z.enum(footer.background).optional(),
 })
+const carouselView = z.strictObject({
+  state: z.enum(['interactive','static','hidden']).optional(),
+  visibleSlides: z.int().positive().optional(),
+  partialSlides: z.enum(['none','left','right','both']).optional(),
+  centered: z.boolean().optional(), arrows: z.boolean().optional(),
+  arrowPosition: z.enum(['above','middle','below']).optional(),
+  arrangement: z.enum(['grouped-center','grouped-right','opposite-sides']).optional(),
+  surroundPagination: z.boolean().optional(), functional: z.boolean().optional(),
+  pagination: z.enum(['none','dots','bars','custom']).optional(),
+  position: z.literal('below').optional(),
+  alignment: z.enum(['center','distributed']).optional(),
+  indicatorCount: z.int().positive().optional(),
+  activeStyle: z.enum(['color','scale','size','opacity','custom']).optional(),
+  represents: z.enum(['slide','group','progress']).optional(),
+  clickable: z.boolean().optional(), windowed: z.boolean().optional(),
+  loop: z.boolean().optional(), autoplay: z.boolean().optional(),
+  swipe: z.boolean().optional(), drag: z.boolean().optional(),
+}).refine(v => Object.keys(v).length > 0)
+
+const carouselRequirement = z.strictObject({
+  role: z.string().trim().min(1).optional(),
+  content: z.enum(['images','mixed','text']).optional(),
+  desktop: carouselView.optional(), mobile: carouselView.optional(),
+}).refine(v => Object.keys(v).length > 0)
+
+export type CarouselRequirement = z.infer<typeof carouselRequirement>
+export const carouselFields = {
+  carouselCount: z.int().nonnegative().optional().describe('Exact confirmed count'),
+  carousels: z.array(carouselRequirement).min(1).optional()
+    .describe('Each requirement uses a distinct carousel. Both widths must match that same instance.'),
+}
+
 export const footerFields = {
   desktopFooter: desktopFooter.optional(),
   mobileFooter: desktopFooter.extend({

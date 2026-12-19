@@ -1,6 +1,7 @@
 import { backdropStatus, currentAnalysis, describe, detected, layouts, placements, sectionKinds, sections } from './analysis.ts'
 import { legalFacts, type Project } from './catalogue.ts'
 import { currentHeaderAnalysis } from './header.ts'
+import { describeCarousels } from './carousel-filter.ts'
 import { currentFooterAnalysis, describeFooter } from './footer.ts'
 
 export function resolveProject(projects: Project[], name: string) {
@@ -61,6 +62,7 @@ export function summary(p: Project) {
   const legal = legalFacts(p)
   return {
     Project: p.fullName,
+    Carousels: describeCarousels(p).join(' / '),
     Footers: footers ? 'desktop ' + describeFooter(footers.desktop) + ' / mobile ' + describeFooter(footers.mobile) : 'Unknown',
     Headers: headers ? (['desktop', 'mobile'] as const).map(width => {
       const h = headers[width]

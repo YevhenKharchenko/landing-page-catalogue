@@ -3,7 +3,8 @@ import { cataloguePath, configPath, inputs, save, saveCatalogue } from './files.
 import { readFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 import { currentHeaderAnalysis } from '../core/header.ts'
-import { headerFields, footerFields } from '../core/search-input.ts'
+import { carouselData } from '../core/carousel-filter.ts'
+import { carouselFields, headerFields, footerFields } from '../core/search-input.ts'
 import { currentFooterAnalysis } from '../core/footer.ts'
 import { z } from 'zod'
 import { checkSectionRange, legalFields, structuralFields } from '../core/search-input.ts'
@@ -43,9 +44,24 @@ function criteria(value?: string) {
   return fields
 }
 
+function carousel(value: string) {
+  const row: Record<string, unknown> = Object.create(null)
+  for (const [path, raw] of Object.entries(criteria(value)!)) {
+    const [width, field, ...rest] = path.split('.')
+    if (path === 'role' || path === 'content') row[path] = raw
+    else {
+      if (!field || rest.length || !['desktop', 'mobile'].includes(width)) throw Error('Invalid carousel field ' + path)
+      const view = (row[width] ??= Object.create(null)) as Record<string, unknown>
+      view[field] = ['visibleSlides', 'indicatorCount'].includes(field) ? integer(String(raw), path) : raw
+    }
+  }
+  return row
+}
+
 function searchArgs(args: string[]) {
   const string = { type: 'string' } as const
   const { values, positionals, tokens } = parseArgs({ args, allowPositionals: true, tokens: true, options: {
+    carousel: { ...string, multiple: true }, 'carousel-count': string,
     section: { ...string, multiple: true }, 'min-sections': string, 'max-sections': string,
     'legal-format': string, 'privacy-format': string, 'privacy-navigation': string,
     'desktop-header': string, 'mobile-header': string,
@@ -55,7 +71,7 @@ function searchArgs(args: string[]) {
   } })
   const seen = new Set<string>()
   for (const token of tokens) {
-    if (token.kind !== 'option' || token.name === 'section') continue
+    if (token.kind !== 'option' || token.name === 'section' || token.name === 'carousel') continue
     if (seen.has(token.name)) throw new Error('Use --' + token.name + ' only once')
     seen.add(token.name)
   }
@@ -64,11 +80,14 @@ function searchArgs(args: string[]) {
     ...legalFields,
     ...headerFields,
     ...footerFields,
+    ...carouselFields,
     mobileMenuType: z.enum(mobileMenuTypes).optional(),
     mobileMenuDirection: z.enum(directions).optional(),
     mobileMenuBackdrop: z.enum([...backdropStatuses, 'true', 'false']).optional(),
     mobileMenuHeaderVisible: z.enum(['true', 'false']).optional(),
   }).safeParse({
+    carousels: values.carousel?.map(carousel),
+    carouselCount: values['carousel-count'] === undefined ? undefined : integer(values['carousel-count'], '--carousel-count'),
     sectionConstraints: values.section?.map(section),
     desktopHeader: criteria(values['desktop-header']), mobileHeader: criteria(values['mobile-header']),
     desktopFooter: criteria(values['desktop-footer']), mobileFooter: criteria(values['mobile-footer']),
@@ -119,7 +138,7 @@ async function query(action: string, args: string[]) {
     const records = projects.map(p => ({
       ...p, analysis: currentAnalysis(p) ?? null, ...(p.legalAnalysis ? legalFacts(p) : {}),
       headerAnalysis: currentHeaderAnalysis(p),
-      footerAnalysis: currentFooterAnalysis(p),
+      carouselAnalysis: carouselData(p), footerAnalysis: currentFooterAnalysis(p),
       privacyScreenshots: currentPrivacyShot(p) ? p.privacyScreenshots : undefined,
     }))
     console.log(JSON.stringify(action === 'inspect' ? records[0] : records, null, 2))

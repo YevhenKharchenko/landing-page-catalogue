@@ -1,7 +1,8 @@
 import { backdropStatuses, type BackdropStatus, components, directions, layouts, mobileMenuTypes, placements, sectionKinds, sections, type SectionLayout } from './analysis.ts'
 import { legalFormats, privacyFormats, privacyNavigations } from './catalogue.ts'
 import { headerEvidence, type HeaderFilters } from './header.ts'
-import { headerCriteria, footerFields } from './search-input.ts'
+import type { CarouselFilters } from './carousel-filter.ts'
+import { carouselFields, headerCriteria, footerFields } from './search-input.ts'
 import { footerEvidence, type FooterFilters } from './footer.ts'
 
 export interface DesignSection {
@@ -11,7 +12,7 @@ export interface DesignSection {
   imagePlacement?: SectionLayout['imagePlacement']
 }
 
-export interface DesignProfile extends HeaderFilters, FooterFilters {
+export interface DesignProfile extends HeaderFilters, FooterFilters, CarouselFilters {
   schemaVersion: 1
   sourceProject?: string
   mobileMenuType?: typeof mobileMenuTypes[number] | null
@@ -42,8 +43,10 @@ function fields(value: unknown, keys: string[], path: string) {
 export function parseProfile(value: unknown): DesignProfile {
   fields(value, ['schemaVersion', 'sourceProject', 'heroLayout', 'mobileMenuType',
     'mobileMenuDirection', 'mobileMenuBackdrop', 'mobileMenuHeaderVisible', 'sections', 'components', 'legalFormat',
-    'privacyFormat', 'privacyNavigation', 'desktopHeader', 'mobileHeader', 'desktopFooter', 'mobileFooter'], 'profile')
+    'privacyFormat', 'privacyNavigation', 'desktopHeader', 'mobileHeader', 'desktopFooter', 'mobileFooter', 'carouselCount', 'carousels'], 'profile')
   const p = value as DesignProfile
+  check(carouselFields.carouselCount.safeParse(p.carouselCount).success, 'carouselCount')
+  check(carouselFields.carousels.safeParse(p.carousels).success, 'carousels')
   for (const field of ['desktopFooter', 'mobileFooter'] as const) {
     check(footerFields[field].safeParse(p[field]).success, field)
   }
@@ -77,7 +80,7 @@ export function parseProfile(value: unknown): DesignProfile {
     || known(p.mobileMenuType) || known(p.heroLayout) || known(p.legalFormat) || p.components?.length
     || known(p.privacyFormat) || known(p.privacyNavigation)
     || headerEvidence(p).some(h => known(h.expected))
-    || footerEvidence(p).length > 0
+    || p.carouselCount != null || p.carousels?.length || footerEvidence(p).length > 0
     || p.sections?.some(row => Object.values(row).some(known)), 'provide at least one known characteristic')
   return p
 }

@@ -71,7 +71,7 @@ function cli(...args: string[]) {
     { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
 }
 
-test('header, footer and legal filters agree by full name across all web, CLI and MCP pages', async t => {
+test('carousel, header, footer and legal filters agree by full name across all web, CLI and MCP pages', async t => {
   const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
   assert.ok(isCatalogue(data))
   const client = await connect(t)
@@ -90,6 +90,37 @@ test('header, footer and legal filters agree by full name across all web, CLI an
   t.after(() => browser.close())
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   await page.goto(server.resolvedUrls!.local[0])
+  const carouselQuery = { carousels: [{ desktop: { state: 'hidden' as const }, mobile: { pagination: 'dots' as const } },
+    { role: 'pricing' }] }
+  const names = filterProjects(data.projects, carouselQuery).map(p => p.fullName)
+  assert.ok(names.length && names.length <= 10)
+  const found = cli('--carousel', 'desktop.state=hidden mobile.pagination=dots', '--carousel', 'role=pricing')
+  assert.equal(found.status, 0, found.stderr)
+  assert.deepEqual(JSON.parse(found.stdout).map((p: Project) => p.fullName), names)
+  const response = await client.callTool({ name: 'search_projects', arguments: carouselQuery })
+  assertObject(response.structuredContent)
+  assert.ok(Array.isArray(response.structuredContent.projects))
+  assert.deepEqual(response.structuredContent.projects.map(p => p.fullName), names)
+  await page.focus('#carousel-toggle')
+  await page.keyboard.press('Enter')
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('name')), 'carouselCount')
+  await page.keyboard.press('Escape')
+  await page.click('#carousel-toggle')
+  await page.selectOption('[name="desktop.state"]', 'hidden')
+  await page.selectOption('[name="mobile.pagination"]', 'dots')
+  await page.click('#carousel-panel > button')
+  await page.locator('[name="role"]').last().selectOption('pricing')
+  assert.deepEqual(await page.locator('li input').evaluateAll(nodes => nodes.map(n => (n as HTMLInputElement).value)), names)
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.click('#filters')
+  await page.click('#carousel-toggle')
+  await page.locator('#carousel-list summary').first().click()
+  assert.equal(await page.locator('[name="role"]').last().inputValue(), 'pricing')
+  assert.ok(await page.locator('#filter-body').evaluate(el => el.scrollWidth <= el.clientWidth))
+  await page.click('#show-results')
+  await page.click('#clear-filters')
+  await page.waitForSelector('#chips button', { state: 'detached' })
+  await page.setViewportSize({ width: 1440, height: 900 })
   for (const filters of [
     { desktopFooter: { composition: 'multi-column' } },
     { mobileFooter: { legalLayout: 'wrapped' } },
@@ -211,12 +242,12 @@ test('header, footer and legal filters agree by full name across all web, CLI an
   await page.locator('li input').nth(0).check()
   await page.locator('li input').nth(1).check()
   await page.click('#compare')
-  assert.equal(await page.locator('#columns summary').count(), 2)
-  await page.locator('#columns summary').first().click()
+  assert.equal(await page.locator('#columns summary').count(), 4)
+  await page.locator('#columns summary').filter({ hasText: 'Footer details' }).first().click()
   assert.match(await page.innerText('#columns'), /Legal link count/)
 })
 
-test('footer profiles give identical scores and ranking across core, CLI and MCP', async t => {
+test('carousel and footer profiles give identical scores and ranking across core, CLI and MCP', async t => {
   const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
   assert.ok(isCatalogue(data))
   const client = await connect(t)
@@ -224,6 +255,7 @@ test('footer profiles give identical scores and ranking across core, CLI and MCP
   t.after(() => rm(dir, { recursive: true, force: true }))
   const file = resolve(dir, 'profile.json')
   for (const profile of [
+    { schemaVersion: 1, carousels: [{ role: 'gallery', mobile: { centered: true, swipe: true } }], carouselCount: 2 },
     { schemaVersion: 1, desktopFooter: { hasContact: true, navigation: 'vertical' },
       mobileFooter: { legalLayout: 'vertical', legalLinkCount: 3, hasStoreBadge: false } },
     { schemaVersion: 1, desktopHeader: { cta: false }, heroLayout: 'split', desktopFooter: { hasCTA: true, hasStoreBadge: true },

@@ -1,5 +1,6 @@
 import { currentLegalAnalysis, currentPrivacyShot, type Project } from '../core/catalogue.ts'
 import { formatOf } from '../core/browse.ts'
+import { describeCarousels } from '../core/carousel-filter.ts'
 import { currentFooterAnalysis, describeFooter } from '../core/footer.ts'
 import { currentAnalysis, describe } from '../core/analysis.ts'
 
@@ -69,6 +70,19 @@ function column(project: Project, view: View) {
   }
   const metadata = document.createElement('div')
   metadata.append(details)
+  if (view !== 'privacy') {
+    const disclosure = document.createElement('details')
+    const title = document.createElement('summary')
+    const [count, ...items] = describeCarousels(project)
+    title.textContent = 'Carousels · ' + count
+    disclosure.append(title)
+    for (const item of items) {
+      const line = document.createElement('p')
+      line.textContent = item
+      disclosure.append(line)
+    }
+    metadata.append(disclosure)
+  }
   const footer = currentFooterAnalysis(project)
   if (footer && view !== 'privacy') {
     const disclosure = document.createElement('details')

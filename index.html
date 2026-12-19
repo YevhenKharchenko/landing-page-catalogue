@@ -54,6 +54,9 @@
             <label><input type="checkbox" value="cta">CTA buttons</label>
           </div>
         </div>
+        <div class="filter-group" id="carousel-group">
+          <button type="button" class="toggle" id="carousel-toggle" aria-controls="carousel-panel" aria-expanded="false">Carousel</button>
+        </div>
         <div class="filter-group" id="structure-group">
           <button type="button" class="toggle" id="structure-toggle" aria-controls="structure-panel" aria-expanded="false">Structure</button>
         </div>
@@ -123,6 +126,12 @@
           <option value="za">Name Z–A</option>
         </select>
         </fieldset>
+        <div id="carousel-panel" role="region" aria-label="Carousel" hidden>
+          <div class="structure-bar"><strong>Project carousels</strong></div>
+          <p class="structure-help">Each requirement needs a different carousel. Desktop and mobile settings apply to the same carousel. Blank requirements are ignored.</p>
+          <div id="carousel-list"></div>
+          <button type="button">+ Add carousel requirement</button>
+        </div>
         <div id="structure-panel" role="region" aria-label="Structure" hidden>
           <div class="structure-bar">
             <strong>Page sections</strong>

@@ -37,17 +37,16 @@ h2, h3 { letter-spacing: -.025em; overflow-wrap: anywhere; }
 [hidden], :is(#count, nav, ul):empty { display: none; }
 form { margin-bottom: 22px; }
 .toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: 1.6fr 1.25fr 1.2fr repeat(2, 1fr) 1.2fr repeat(2, 1fr) 1.15fr 1.2fr;
+  gap: 8px;
   min-width: 0;
   border: none;
   padding: 0;
   margin: 0;
 }
-.toolbar > * { flex: 1 0 140px; min-width: 0; }
-.toolbar #header-group, .toolbar #footer-group, .toolbar #structure-group { flex-basis: 110px; }
-.toolbar .search { flex: 3 0 195px; }
+.toolbar > * { min-width: 0; }
+.toolbar .toggle { padding-inline: 9px; }
 #filters, .toolbar #hero-group .toggle { display: none; }
 .toolbar .filter-group { position: relative; }
 .toggle, #layout {
@@ -146,7 +145,21 @@ input[type=search], input[type=number], select, button {
   border-radius: 9px;
 }
 input[type=search] { width: 100%; padding-left: 43px; }
-form > #structure-panel {
+#carousel-list section { border-top: 1px solid #deded7; margin: 16px 0; padding-top: 12px; }
+#carousel-list fieldset { padding: 0; border: 0; min-width: 0; margin: 14px 0; }
+#carousel-list legend { font-weight: 650; margin-bottom: 6px; }
+#carousel-list fieldset div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(156px, 100%), 1fr));
+  gap: 10px;
+}
+#carousel-panel label { display: grid; gap: 4px; font-size: 13px; color: #615f59; min-width: 0; }
+#carousel-panel select { width: 100%; min-width: 0; color: #252520; }
+#carousel-panel summary { cursor: pointer; padding: 10px 0; color: #a73a12; font-weight: 600; }
+#carousel-panel .structure-bar button { margin-left: auto; }
+#carousel-panel > button { max-width: 100%; height: auto; }
+article details p { overflow-wrap: anywhere; white-space: pre-line; }
+form > #carousel-panel, form > #structure-panel {
   margin-top: 12px;
   background: white;
   border: 1px solid #d9d8d2;
@@ -286,13 +299,14 @@ article a:last-child { margin-left: auto; }
 }
 @media (max-width: 1410px) {
   .toolbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .toolbar .search { grid-column: span 2; }
+  .toolbar .search { grid-column: span 1; }
   .toolbar #header-options, .toolbar #footer-options { left: 50%; transform: translateX(-50%); }
   .toolbar #menu-options { left: 0; right: auto; }
 }
 @media (min-width: 701px) and (max-width: 960px) {
   .toolbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .toolbar .search { grid-column: 1 / -1; }
+  .toolbar .search { grid-column: span 3; }
+  .toolbar #component-options { left: 0; right: auto; }
   .toolbar #header-options { left: 0; transform: none; }
   .toolbar #menu-options { left: auto; right: 0; }
 }

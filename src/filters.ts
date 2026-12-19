@@ -1,3 +1,4 @@
+import { setupCarousels } from './carousels.ts'
 import type { Project } from '../core/catalogue.ts'
 import { setupStructure } from './structure.ts'
 import { headerChoices, headerKeys, type HeaderKey } from '../core/header.ts'
@@ -48,6 +49,7 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
   const sort = form.querySelector('#sort')!
   const search = form.querySelector<HTMLInputElement>('[type=search]')!
   const chips = form.querySelector<HTMLElement>('#chips')!
+  const carousel = setupCarousels(form, projects, refresh)
   const structure = setupStructure(form, projects, refresh)
   const desktop = viewControls(form, 'Desktop', 'header', headerKeys, labels, headerChoices)
   const phone = viewControls(form, 'Mobile', 'header', headerKeys, labels, headerChoices)
@@ -67,6 +69,9 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
     }
     toggle.onclick = event => {
       expand(panel.hidden === true)
+      if (group.id === 'carousel-group' && !panel.hidden && !mobile.matches && !event.detail) {
+        panel.querySelector('select')!.focus()
+      }
       if (group.id === 'structure-group' && !panel.hidden && !mobile.matches && !event.detail) {
         panel.querySelector('input')!.focus()
       }
@@ -77,13 +82,14 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
         toggle.focus()
       }
     }
+    if (group.id === 'carousel-group') panel.onkeydown = group.onkeydown
     return { group, panel, toggle, title, inputs, expand }
   })
 
   function dismiss(event?: Event) {
     if (mobile.matches) return
     for (const { group, expand } of groups) {
-      if (group.id !== 'hero-group' && group.id !== 'structure-group' && !group.contains(event?.target as Node | null)) expand(false)
+      if (group.id !== 'hero-group' && group.id !== 'structure-group' && group.id !== 'carousel-group' && !group.contains(event?.target as Node | null)) expand(false)
     }
   }
   document.addEventListener('pointerdown', dismiss)
@@ -99,7 +105,7 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
     if (dialog.open) dialog.close()
     structure.closeChoices()
     for (const { group, panel, expand } of groups) {
-      if (group.id === 'structure-group') {
+      if (group.id === 'structure-group' || group.id === 'carousel-group') {
         if (mobile.matches) group.append(panel)
         else chips.parentElement!.before(panel)
       }
@@ -133,8 +139,8 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
     chips.replaceChildren()
     let count = 0
     for (const { inputs, group, title, toggle } of groups) {
-      if (group.id === 'structure-group') {
-        const summaries = structure.summaries()
+      if (group.id === 'structure-group' || group.id === 'carousel-group') {
+        const summaries = group.id === 'carousel-group' ? carousel.summaries() : structure.summaries()
         count += summaries.length
         toggle.textContent = summaries.length ? title + ' (' + summaries.length + ')' : title
         for (const { text, remove } of summaries) addChip(text, remove)
@@ -163,6 +169,7 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
   form.onsubmit = event => event.preventDefault()
   form.oninput = refresh
   form.onreset = () => {
+    carousel.clear()
     structure.clear()
     dismiss()
     if (!dialog.open) search.focus()
@@ -173,6 +180,7 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
     show.textContent = 'Show ' + total + (total === 1 ? ' project' : ' projects')
   }
   return { structure: structure.read, views: () => ({
+    ...carousel.read(),
     desktopHeader: desktop(), mobileHeader: phone(), desktopFooter: desktopFooter(), mobileFooter: mobileFooter(),
   }), update }
 }

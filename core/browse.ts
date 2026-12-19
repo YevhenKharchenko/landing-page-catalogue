@@ -1,3 +1,4 @@
+import { carouselEvidence, type CarouselFilters } from './carousel-filter.ts'
 import { headerEvidence, type HeaderFilters } from './header.ts'
 import { footerEvidence, type FooterFilters } from './footer.ts'
 import { currentLegalAnalysis, privacyFormats, privacyNavigations, searchProjects, type Project } from './catalogue.ts'
@@ -24,7 +25,7 @@ export interface StructuralFilters {
   maxSectionCount?: number
 }
 
-interface Options extends StructuralFilters, HeaderFilters, FooterFilters {
+interface Options extends StructuralFilters, HeaderFilters, FooterFilters, CarouselFilters {
   query?: string
   legal?: string
   privacyFormat?: typeof privacyFormats[number]
@@ -74,7 +75,7 @@ function matchesSections(a: Analysis, constraints: readonly SectionConstraint[])
 export function filterProjects(projects: readonly Project[], {
   query = '', legal, privacyFormat, privacyNavigation, year, layout, mobileMenuType, mobileMenuDirection, mobileMenuBackdrop, mobileMenuHeaderVisible,
   component = [], sort = 'newest', sectionConstraints = [], minSectionCount, maxSectionCount, desktopHeader, mobileHeader,
-  desktopFooter, mobileFooter,
+  desktopFooter, mobileFooter, carouselCount, carousels,
 }: Options = {}) {
   const headers = headerEvidence({ desktopHeader, mobileHeader })
   const footers = footerEvidence({ desktopFooter, mobileFooter })
@@ -91,6 +92,8 @@ export function filterProjects(projects: readonly Project[], {
       && (!privacyFormat || (documents?.privacy?.format ?? 'Unknown') === privacyFormat)
       && (!privacyNavigation || (documents?.privacyNavigation ?? 'unknown') === privacyNavigation)
       && headers.every(h => h.actual(project) === h.expected)
+      && ((carouselCount == null && !carousels?.length)
+        || carouselEvidence(project, { carouselCount, carousels }).every(e => e.actual === e.expected))
       && footers.every(f => f.actual(project) === f.expected)
       && (!layout || (a?.heroLayout ?? 'unanalysed') === layout)
       && (!mobileMenuType || (menu.mobileMenuType ?? 'unknown') === mobileMenuType)
