@@ -99,6 +99,78 @@
 
 ## Verification and limitations
 
+### Stage 26.4 — Footer and independent fingerprint validation
+
+The user identifies footer type alongside mobile menu and header type as a primary visual family indicator. Stage 26.1 supports this hypothesis (32% to 61% footer composition agreement among equal-length pairs). Reused the 15 originals and selected three new local repositories per Stage 26.2 group, in table order: blueprintform/brandaxo/clearharbor, aurenor/autobase-it/autospoton, bluecanyon/creativeroute/epic-match, agency-locu/calmledge/goldenform, clearpacket/ecospotway/ecounitix. All new HEADs matched indexed revisions, with clean tracked source paths.
+
+- **Footer evidence.** No exact footer HTML or SCSS pairs in the original 15. Wideharborcrest and quietvalleycrest share normalized markup, store link, horizontal legal links, bottom copyright and 24/120px mobile/desktop padding. Trueharborcrest adds images. Brightkernel moves its left logo to center on mobile. Digitalplainpro moves inline copyright below links. Only 4/30 have desktop logos. No indexed non-legal footer navigation, so navigation variants remain unvalidated.
+- **Independent replay.** New instances matching any original, exact → Stage 26.3 normalized: header JS 7→7/15, header HTML 0→8/15, menu HTML 0→12/15, FAQ JS 4→4/7, Swiper JS 2→2/24, dedicated Privacy header HTML 4→5/5, Privacy imports 11→14/14 (whole page vs import order). Normalization added structural matches, little JS recall. Brandaxo shares header JS with greenanchor and plainvector across fullscreen/dropdown menus. Of 45 menu DOM matches, 20 crossed menu types.
+- **Visual vs implementation.** Of 225 new–original pairs, 45 matched menu and paired header signatures. Adding desktop/mobile footer composition retained 15. Exact header JS agreement rose from 11/45 to 5/15, losing six code matches. Footer DOM matched 8/15 new sites (38 pairs, 26 same composition). Requiring matching ordered display, direction, alignment and grid declarations retained 9 pairs, all composition matches but six differed in legal count (e.g. datavector vs bluecanyon, two vs three). Aurenor and greenanchor also share 160px desktop gutters and vertical links. Digitalplain and clearpacket share 76px footer padding on desktop despite different base gutters, but one extra text-align declaration split them. Footer evidence narrows visual reuse candidates, not proof of shared project architecture.
+
+**Recommendation.** Pilot versioned records keyed by revision, component role/instance and path, with raw SHA-256, normalized DOM or JS digest, and responsive layout/control facts. Reuse saved visual fields. Retain legal counts, link roles and local padding overrides separately. Skip common infrastructure, whole-style equality and rigid declaration order. Parse changed partials, scripts and component SCSS offline, bucket by role and digest, then compare candidates. About 1.16 MB across 491 inputs for 30 sites (~11 MB at 296 if representative). Expected linear read/parse cost plus candidate comparisons. Ready for a shadow pilot only. Validate labeled reuse pairs and navigation-rich exceptions before ranking integration. No production edits, tests, builds or browser work.
+
+### Stage 26.3 — Offline component fingerprint pilot
+
+Compared the same 15 local repositories in memory. SHA-256 over raw bytes versus normalized representations, compared only within component and file role. Excluded reset, mixins, breakpoints and shared infrastructure. Missing files never match. Counts below are unordered file pairs, including same-project Swiper instances.
+
+- **JS.** Compare parsed syntax without positions, comments or raw literal spelling. Rename ordinary identifiers and DOM lookup strings by first occurrence, retaining API properties, event names, controls and options. Header matches stayed at 14 pairs. Combining exact header.js with close-button presence, menu top and transform recovered the same three clusters: Digitalplain trio + brightcanvas + meshvector, greenanchor + plainvector, and the Wideharborcrest trio. These identify shared menu behavior, not identical desktop headers.
+- **Carousels.** Across 18 Swiper scripts, 3 exact pairs became 5. Normalization recovered brightkernel gameplay alongside digitalplain and digitalplainpro despite helper-name capitalization. Masking spacing and speed raised this to 7, joining trueharborcrest to wideharborcrest and quietvalleycrest (8 vs 16px gap). Keep tuning differences visible. The shared script pattern does not establish slide dimensions.
+- **HTML.** Parse ordered tags, role/type/expanded attributes and class relationships, retaining Swiper classes. Ignore copy and asset URLs, rename other classes by occurrence, collapse adjacent repeated subtrees. Header pairs rose from 1 to 10 and menu pairs from 1 to 11. Four false menu equivalences joined greenanchor/plainvector dropdowns (72px top) to datavector/logicvector fullscreen menus (0). Script and CSS checks separate them. Conversely brightkernel's strict menu tree missed its script peers. FAQ scripts matched 21 pairs (7 of 8 files identical), markup only 6. Share accordion logic separately from styling.
+- **Privacy and SCSS.** Ordered Privacy imports matched 31 pairs vs 5 exact page pairs. Dedicated header markup rose from 9 to 13 pairs, including a changed SVG reference in brightcanvas. Import order alone splits green-anchor from other full-navigation pages. No exact or strict token matches across 78 component stylesheets after removing comments, spacing and class names. Masking most declaration values while retaining layout and motion properties recovered all three Wideharborcrest menu pairs. Use only as supporting evidence.
+
+**Proposed integration.** Store optional versioned fingerprints per revision, component instance and file role, with paths and explicit option differences. Prefer exact matches, then corroborate normalized JS with markup and behavior-critical CSS. Keep partial imports separate from navigation semantics. Validate on independent positive and negative pairs before indexing. Identifier normalization lacks scope resolution, and this selected sample cannot establish general precision. No production or source edits, tests, builds or browser work.
+
+### Stage 26.2 — Targeted local source validation
+
+Inspected selected HTML, SCSS and JS in 15 local repositories. HEAD matched the indexed revision in all 15, with no tracked differences in the inspected paths. Purposive sample, no catalogue-wide inference. Padding below is per side on the base desktop container, not measured section geometry.
+
+| Stage 26.1 group | Local sample | Source evidence |
+| --- | --- | --- |
+| Fullscreen, right | digitalplain, digitalplainpro, brightkernel, stonepath | First three share a separate close button, fixed right slide-in menu and byte-identical header.js despite 32/68/82px padding. Stonepath uses a different menu without that slide-in, 64px. |
+| Dropdown, right | green-anchor, greenanchor, plainvector | Last two share header.js, 72px menu offset and 160px padding. Green-anchor uses setMenuOpen, 96px offset and a 1152px container with 16px padding. Both approaches yield 1120px inner width at the cap. |
+| Fullscreen, distributed | datavector, logicvector, bounce-mania | Logo-free navigation, 80px padding. First two wrap the header background. Bounce-mania adds updateHeaderState and a separate menu button wrapper. |
+| Dropdown, center | wideharborcrest, quietvalleycrest, trueharborcrest | 120px padding, 48px menu offset. Identical header.js, observer.js and Privacy header markup. First two also share exact header and menu HTML and gallery.js. |
+| Fullscreen, center + CTA | brightcanvas, meshvector | 50/64px padding. Both share the Digitalplain trio's exact header.js and slide-in markup pattern despite different desktop navigation. |
+
+**Architecture vs appearance.** All 15 share byte-identical breakpoint, mixin and reset files, fixed headers, separate header/menu partials and component SCSS. Fourteen use 375/1440px container caps. Shared 375/768/1440px breakpoints discriminate poorly. Header and section overrides matter (digitalplain header 122px vs base 32px). No identical menu SCSS files. Geometry reinforces some subgroups but splits shared code and collides across groups. The five visual groups both split and combine implementations.
+
+- **Carousel.** Digitalplain and Pro share gameplay.js, Swiper wrappers, custom arrows/dots and a 1→3 slide switch disabling touch at 1440px. Datavector uses the same switch without those controls. Wideharborcrest uses fixed 293px gallery slides, desktop auto sizing and arrow handlers. Trueharborcrest changes slide width and mobile gap.
+- **FAQ and Privacy.** Seven of eight FAQ scripts are identical across four groups. All eight use .is-visible and button-driven accordions with varied wrappers and height styling. Plainvector adds sprite handling. Eight Privacy pages load a dedicated return header, six reuse main navigation and bounce-mania supplies policies.pdf. Policy typography, background wrappers and spacing vary even where partials match. Neither feature is required.
+
+**Proposed follow-up.** Retrieve by component as well as project. Prefer exact script matches, then compare menu DOM, open/close handlers and transforms, Privacy partial imports, and Swiper controls plus breakpoint behavior. Use effective widths and local padding only as supporting evidence. Validate on held-out user-confirmed pairs before merging groups or indexing fingerprints. No source changes, measurements, tests or builds.
+
+### Stage 26.1 — Offline template family pilot
+
+Grouped 296 saved records by mobile menu type and each header's composition, navigation type and alignment, logo and CTA positions. Both headers are single-row on 290 sites. Two menu types cover 279. Header details alone give 26 groups (top five 249), adding menu gives 48 (25 singletons, top five 193 or 65.2%, ten needed for 80%). These are structural candidates. Coverage depends on grouping and does not establish the number of source templates.
+
+The largest groups share horizontal desktop and collapsed mobile navigation, left logos and no header CTA unless specified.
+
+| Menu / desktop navigation | Projects | Recurring evidence | Example |
+| --- | ---: | --- | --- |
+| Fullscreen / right | 74 | 51 multi-row desktop and stacked mobile footers | digitalplain |
+| Dropdown / right | 56 | 27 stacked footers at both widths | green-anchor |
+| Fullscreen / distributed, no logos | 26 | 26 multi-row / stacked footers, 22 full-width heroes | datavector |
+| Dropdown / center | 19 | 16 return-only Privacy pages, 14 with 9–10 sections | wideharborcrest |
+| Fullscreen / center, right desktop CTA | 18 | 9 split heroes, 11 without carousels | brightcanvas |
+
+Among equal-length project pairs, adding the same group raised observed agreement on paired footer composition from 32% to 61%, Privacy format 85% to 96%, HTML Privacy navigation 61% to 76%, known hero layout 40% to 50%, carousel state mix 32% to 37% (285 complete records), and partial count 34% to 55%. FAQ presence stayed near 53%. Exact ordered non-footer layout agreement reached just 1%, purpose sequence 7%. Unknowns occur in 184 layout and 292 purpose sequences. Menu alone was more informative than headers for footers, less for Privacy navigation. Descriptive associations favor large groups, not proof of shared code.
+
+Calibration replay using known implementations as proxies, original ranks including the target. Same group and section count brought digitalplainpro from 222/296 to 8/12. Both Digitalplains and brightkernel share five sections, a right-opening fullscreen menu, full-width hero, 11 partials and static desktop groups with single-slide mobile dots and centered arrows. Pro has one instance versus three and a different footer. Brightcanvas shares its group and length with eight alternatives including lowprofile (#42), but none of its previous top three. Wideharborcrest retains quietvalleycrest and surfaces quietpacket (#7) among seven alternatives. Requiring its hero label would lose quietvalleycrest. No demonstrated improvement in reuse quality yet.
+
+**Proposed next step.** Compare a parallel family shortlist with user-confirmed project and section matches. Keep FAQ and Privacy optional. All records name src/index.html. Partial counts cannot establish shared organization. Inventory gaps in container widths, page and section padding, FAQ markup and behavior, Privacy styling, partial paths and recurring CSS/JS before considering targeted extraction. Metadata only, no production changes, measurements, tests or builds.
+
+### Stage 25.2a — Retrieval and ranking investigation
+
+Replayed the unchanged Stage 24.1 and 25.1 profiles on 296 saved records. Ranked each project's shared matcher result by score, coverage and full name before the usual top-ten cutoff. Ranks include the original. Reviewed saved desktop and mobile previews for both Digitalplain projects and selected desktop alternatives. Plaintrail had no independent profile.
+
+- **Digitalplain.** `digitalplainpro` ranked **222/296**, score **39.6%**, coverage **68.6%** (220 higher scores, three tied on score). Hero purpose and the two-column grid matched. In zero-based profile order, section 2's three-column grid aligned to About (full-width image), section 3's three-column testimonial grid to FAQ (accordion, wrong purpose), and section 4 FAQ went unaligned. Both requested three-column counts and CTA were unknown. Confirmed weight 10 plus 35% of 11 unknown out of 35 gives 39.6%. The ordered alignment skipped How It Works to match Features. The screenshot shows FAQ is present.
+- **Classification.** Both have a background hero and FAQ accordion. `digitalplain` (267th, 31.9% score, 74.3% coverage) has Features, How It Works and Testimonials classified as carousels with unknown columns. All three are static on desktop (4, 3, 3 fully visible), interactive on mobile (one visible). Pro has only the How It Works carousel (3 to 1), followed by an indexed two-column Features grid and About instead of Testimonials. Similar styling masks differences in order and mobile behavior.
+- **Scope.** Of 322 saved instances, 174 in 110 projects are desktop-static and mobile-interactive. 173 in 109 projects map to carousel sections with unknown columns, all slides fully visible and no peeking. These are review candidates, not confirmed errors. Of these, 48 in 39 projects show four slides. Digitalplain Features is visibly 2×2 despite four visible slides. Saved counts and declarations lack row coordinates. They establish responsive state, not reliable grid layout or column count.
+- **Ranking.** Extra candidate sections cost nothing. Nine of Digitalplain's ten best alternatives and all ten of Brightcanvas's exceed five sections. Webspotix scores 100% while skipping three. Digitaljunction and Evenhorizon both score 93.8% at full coverage with one reversed image placement each, skipping one and five sections respectively. The sparse Brightcanvas profile omits visual style, mobile arrangement and section roles beyond hero. Its first-place original does not establish alternative quality.
+- **Wideharborcrest.** None of its ten best alternatives exceeds nine sections. Seven have unknowns. Brandriver (#5, 81.9% score, 77.6% coverage) gets about 7.8 percentage points from six unknowns. Quietpacket (#7, 79.3%, 95.3%) shares the game theme but differs in card counts and lacks an aligned progression block. The original's below versus full-width contact art mismatch remains ambiguous. No independent labels establish the closest alternative.
+
+**Proposed priorities.** (1) Preserve mobile carousel evidence and flag static desktop groups for visual review. Require row geometry or screenshot confirmation for columns. (2) Capture supported purposes, mobile variants and intended section count from Figma, distinguishing appearance from behavior. (3) Evaluate a skip-cost tie-breaker for complete profiles and separately compare reorder-tolerant retrieval and unknown credit against human shortlists. Avoid penalizing omissions in partial profiles. No matcher or data changes, live measurements, tests or builds.
+
 ### Post-Stage 22 release smoke test
 
 No release blockers found at 8a0c976. Reused Stage 22.6 test, type-check and build results. Chromium served the existing build under /catalogue/ and showed 296 projects, 16 with a split hero and exactly one carousel, then 296 after reset. CLI and connected MCP search returned the same 16 names. The equivalent v1 profile returned the same ten projects in order via CLI and MCP, led by bonusjet (100% score and coverage on those two criteria). The bundled CLI profile still ranked digitalharvest first (92.6% score, 88.6% coverage).
@@ -391,6 +463,17 @@ Desktop had 7 interactive, 23 static and 3 hidden instances. All 33 mobile insta
 - The 1,184 WebPs total 210,522,804 bytes. Each type has 296 successes, no failures and no missing files. All images decoded and passed dimension and blank-image checks. All 296 open menus differed from their closed views and showed navigation on visual review.
 - Spot checks of short pages, low-detail regions and footers found no obvious truncation. Automated checks cannot confirm every dynamic element rendered.
 - Review found no evidence for adding two more projects to reach the expected 298. The catalogue remains at 296.
+
+## Template family hypotheses and proposed follow-up
+
+The user's experience suggests 4–5 dominant template families may cover 80–90% of projects, with mobile menu type potentially the strongest indicator. Test both hypotheses without assuming a family count or forcing every project into a group.
+
+Start offline with saved catalogue metadata. Assess visual structure and source architecture separately, then check where they agree.
+
+- **Visual structure and behavior.** Compare menu type, desktop and mobile header composition, desktop container widths and horizontal page and section padding, ordered section layouts, carousel layout, controls and responsive behavior, FAQ layout, footer composition and Privacy Policy page structure, styling and navigation.
+- **Source architecture.** Compare HTML partial organization, accordion implementations and recurring CSS and JavaScript patterns. Check whether similar layouts share reusable code.
+
+Treat absent FAQ or Privacy Policy sections as optional and distinguish absence from unknown evidence. Inventory missing measurements before proposing extraction or backfill. Evaluate whether family evidence improves base project selection and retrieval of individual reusable sections against user-confirmed examples.
 
 ## Proposed next stage
 
