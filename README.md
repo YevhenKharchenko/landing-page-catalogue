@@ -254,6 +254,21 @@ The script reads Git blobs at each indexed revision without checkout or network 
 
 Component states distinguish present, partial (some evidence missing), absent (no corresponding component indicated), unknown and failed. Only conventional src partials, component SCSS and JS filenames are supported. Missing FAQ evidence can be misleading for inline implementations. CSS rules are source hints, JS aliases are scope-insensitive and HTML ignores copy. Identical fingerprints do not establish functional or visual equivalence. No sync, search or ranking integration.
 
+### Experimental offline similarity
+
+Run either command from the project root for ten explained JSON results.
+
+```sh
+node scripts/similarity-cli.ts design design-profile.json
+node scripts/similarity-cli.ts source digitalplain
+```
+
+Design mode accepts the same v1 profile as the existing matcher. It reuses the catalogue's ordered alignment and visual facts. No fingerprint file is required. Relative budgets in scripts/similarity.ts are 24 for menu, 22 each for header and footer, 16 for sections, 6 each for hero, carousel and other features, and 4 for legal evidence. Sparse primary groups receive less weight. An aligned static carousel showing all slides without clipping earns half grid-layout credit, with no inferred column count.
+
+Source mode compares current local v1 fingerprint records from discovery, excluding the source. Each requested component has equal weight. File signals include exact bytes (1), normalized structure (2), stylesheet rule overlap (2), imports (2) and link roles (1) where available. Swiper options weigh 2. Instances pair greedily without reuse in source order. The two modes never combine scores or enforce family membership.
+
+Only requested evidence contributes. Scores are earned percentages of requested weight. Missing candidate evidence earns no credit and lowers coverage. Confirmed absence is a known mismatch. Partial records contribute available fields. No comparable evidence means no rank. Source comparisons are directional and indicate reuse leads, not drop-in compatibility.
+
 ### Matching a design
 
 Run the checked-in [fieldvista example](design-profile.json) from the repository root. Remove `sourceProject` when starting a new design. Use the second command for pure JSON on stdout.

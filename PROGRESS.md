@@ -99,6 +99,55 @@
 
 ## Verification and limitations
 
+### Stage 26.7 — Experimental similarity
+
+Added independent offline design and source rankings in scripts/similarity.ts with a development CLI. Reused v1 profiles, shared alignment and the saved 296-project snapshot. No family gates, extraction, web or MCP changes. README documents budgets and evidence handling.
+
+Original design profiles, implementation included. Ranks compare existing → experimental. Scores are experimental.
+
+| Design | Known rank | Leading candidates and scores | Related ranks |
+| --- | --- | --- | --- |
+| digitalplain | 267→107 (56.4, 78.2% coverage) | plainvector 100, webspotix 100, match-xise 97.6 | digitalplainpro 222→245, brightkernel 296→246 |
+| brightcanvas | 1→1 | brightcanvas 100, digitaljunction and evenhorizon 94.9 | meshvector 137→167 |
+| wideharborcrest | 2→2 | quietvalleycrest 100, wideharborcrest 97.9, trueharborcrest 91.6 | alternatives remain #1 and #3 |
+
+Separate diagnostic using the known sites' menu type, both header layouts, navigation, logo and CTA, desktop alignment and both footer compositions. With these added to both matchers, digitalplain ranked 199→2, digitalplainpro 186→100, brightkernel 275→67 and meshvector 107→87. This uses implementation-derived clues unavailable in the original designs. Extra sections still cost nothing, so webspotix ties despite three extras.
+
+Source retrieval excludes self. Each cell gives rank or score within that source's query.
+
+| Source | Top two (score) | Other related ranks |
+| --- | --- | --- |
+| digitalplain | smoothcorner 56.6, digitalplainpro 53.7 | brightkernel #13 |
+| digitalplainpro | digitalplain 61.1, smoothcorner 52.2 | brightkernel #11 |
+| brightkernel | ironpayload 51, questbrand 45.8 | digitalplain #3, digitalplainpro #7 |
+| brightcanvas | brightstack and calmprotocol 39.8 | meshvector #4 |
+| meshvector | vectorgrid 75.5, blueprintform 62.2 | brightcanvas #23 |
+| wideharborcrest / quietvalleycrest | each other 82.5, trueharborcrest 58.2 | reciprocal |
+| trueharborcrest | quietvalleycrest and wideharborcrest 58.2 | tied |
+
+Wideharborcrest → quietvalleycrest scored 90 header, 90 menu, 71.4 footer, 77.8 FAQ, 84.2 Privacy and 81.8 carousel. Digitalplain's leader smoothcorner scored only 12.3 for carousels. Brightcanvas → brightstack scored 77.4 menu but 8 footer. Shared header.js contributes to two components. Sparse profiles, greedy rail assignment and missing columns limit conclusions. No general gain established. Proposed next step is independent human reuse labels and component-specific comparisons.
+
+Five similarity and 13 existing fingerprint/matching tests passed, plus type checking, both CLI modes and production build.
+
+### Stage 26.6 — Catalogue-wide experimental fingerprints
+
+**Architecture decision.** Codex through MCP is the primary consumer for family-aware retrieval, component compatibility, section matching and reusable source discovery. Keep extraction and future matching in reusable, independently testable modules. CLI access supports development and verification. Keep fingerprints outside public assets and browser bundles. Preserve web functionality and shared structural metadata correctness without requiring interface parity for agent-only capabilities.
+
+All four focused tests passed. Ten named batches produced one sorted v1 snapshot in ignored `discovery/component-fingerprints.json` (192.98 s, 3,554,139 bytes). All 296 unique outputs and local HEADs matched indexed revisions. No project or component failures. 17 projects had partial or unknown components.
+
+| Component | Present | Partial | Absent | Unknown |
+| --- | ---: | ---: | ---: | ---: |
+| Header, menu and footer (each) | 295 | 1 | 0 | 0 |
+| Carousels by project | 183 | 9 | 104 | 0 |
+| FAQ | 175 | 9 | 109 | 3 |
+| Privacy HTML source | 269 | 4 | 23 | 0 |
+
+Missing conventional SCSS paths explain line-puzzle's partial shell. FAQ unknowns are citygaminghub, coregamehub and eternalquestgamehub. Honey-adventure has HTML source despite indexed PDF Privacy. Of 352 Swiper calls, 348 had complete file sets and four partial. All 322 indexed instances linked uniquely. Treat 30 additional calls as source-only evidence. Presence does not prove deployment.
+
+**Distribution.** Stage 26.1 menu and header key plus desktop/mobile footer composition yielded 88 combinations (54 singletons). Top five 127/296 (42.9%), top ten 167/296 (56.4%). Largest groups were fullscreen/right with multi-row → stacked footer (51), dropdown/right with stacked → stacked (27) and fullscreen/distributed without logos with multi-row → stacked (26).
+
+Exact header JS had 45 hashes (28 singletons), FAQ JS 18 (11 singletons). Largest clusters spanned 42 projects in 17 visual groups and 70 in 33 respectively. Normalized Swiper JS yielded 242 hashes (189 singletons) vs 244 exact. Digitalplain, Pro and brightkernel still share normalized gameplay. Wideharborcrest and quietvalleycrest gallery scripts match while trueharborcrest differs. The largest normalized menu tree merged 84 dropdowns and 64 fullscreen menus including greenanchor and datavector. One footer tree spanned 100 sites with two or three legal links including datavector and bluecanyon. Proposed next step is to check unmatched calls and unconventional paths, and require behavior and link-role evidence alongside markup before retrieval integration.
+
 ### Stage 26.5 — Offline component extractor
 
 Added named-only `npm run fingerprints` with v1 JSON under discovery. Separate current visual metadata and per-component committed source hashes, normalized JS/HTML, responsive SCSS hints and partial organization. No production imports or catalogue writes.
