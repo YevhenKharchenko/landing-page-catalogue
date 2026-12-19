@@ -99,6 +99,14 @@
 
 ## Verification and limitations
 
+### Stage 26.5 — Offline component extractor
+
+Added named-only `npm run fingerprints` with v1 JSON under discovery. Separate current visual metadata and per-component committed source hashes, normalized JS/HTML, responsive SCSS hints and partial organization. No production imports or catalogue writes.
+
+Stage 26.4 sample only, 30/30 paired headers, menus and footers, 42 Swipers in 24 projects (all linked), 15 FAQs and 28 HTML Privacy pages. Remaining components absent, no extraction failures. Final local invocation took 3.48 s and wrote 382,236 bytes. Digitalplain trio gameplay normalized together. Wideharborcrest and Quietvalleycrest gallery scripts matched while Trueharborcrest stayed distinct. Greenanchor and Datavector shared menu markup but differed in scripts and menu type. Datavector and Bluecanyon shared footer structure while retaining two vs three legal links. Nine identical FAQ scripts.
+
+Type checking passed. After correcting the HTML fixture to use list children, all four focused tests passed on rerun (`node --test tests/fingerprints.test.ts`). No production build required. Conventional filenames, lexical SCSS and scope-insensitive aliases limit generalization. Proposed next step is to validate additional source layouts before broader extraction.
+
 ### Stage 26.4 — Footer and independent fingerprint validation
 
 The user identifies footer type alongside mobile menu and header type as a primary visual family indicator. Stage 26.1 supports this hypothesis (32% to 61% footer composition agreement among equal-length pairs). Reused the 15 originals and selected three new local repositories per Stage 26.2 group, in table order: blueprintform/brandaxo/clearharbor, aurenor/autobase-it/autospoton, bluecanyon/creativeroute/epic-match, agency-locu/calmledge/goldenform, clearpacket/ecospotway/ecounitix. All new HEADs matched indexed revisions, with clean tracked source paths.

@@ -238,6 +238,22 @@ Heroes qualify and footers are excluded. Grid columns require a card grid even w
 
 CLI and MCP validate constraints before calling the shared filters. Web controls, text search and ordered design-profile ranking retain their existing behavior.
 
+### Experimental offline fingerprints
+
+Run from the catalogue root after npm ci with Git and existing local checkouts. Supply a quoted semicolon-separated list of parent directories, then 1–30 catalogue names. The first matching repository directory wins.
+
+```powershell
+npm.cmd run fingerprints -- "D:/Projects;C:/Projects" digitalplain digitalplainpro brightkernel
+```
+
+The script reads Git blobs at each indexed revision without checkout or network access. It replaces only the ignored `discovery/component-fingerprints.json` with the selected projects. Schema v1 sorts projects by full name and omits timing and absolute paths. A missing repository or revision gives project state `unknown`. An unreadable revision gives `failed`. Both set a nonzero exit code. Inspect component states separately.
+
+- `visual` copies current paired headers, mobile menu, footers and supporting layout, Privacy and carousel evidence. Null means unavailable.
+- `implementation` groups files by component, with paths relative to src. Header and menu share header.js. Privacy records ordered page imports and the header choice. PDF means the HTML implementation is absent. Swiper instances use script path and call index, declarations, script-level control hints and a visual ID for unique selector matches.
+- `raw` is SHA-256 of committed bytes. `normalized` hashes JS syntax with local and selector aliases or HTML element structure with repeated sibling subtrees collapsed. Link roles and ordered imports remain separate. Component SCSS rules retain selector and media context, positioning, spacing and behavior. Shared resets, mixins and base files are excluded.
+
+Component states distinguish present, partial (some evidence missing), absent (no corresponding component indicated), unknown and failed. Only conventional src partials, component SCSS and JS filenames are supported. Missing FAQ evidence can be misleading for inline implementations. CSS rules are source hints, JS aliases are scope-insensitive and HTML ignores copy. Identical fingerprints do not establish functional or visual equivalence. No sync, search or ranking integration.
+
 ### Matching a design
 
 Run the checked-in [fieldvista example](design-profile.json) from the repository root. Remove `sourceProject` when starting a new design. Use the second command for pure JSON on stdout.
