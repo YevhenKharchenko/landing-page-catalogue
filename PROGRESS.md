@@ -99,6 +99,38 @@
 
 ## Verification and limitations
 
+### Stage 27.4 — Screenshot retrieval validation record
+
+Three independent screenshot-only validations used catalogue MCP. The README now includes a reusable workflow and agent prompt. Lists below run from rank 1 to 5 within each mode. Implementation searches used the selected base as seed and excluded it. Scores across modes are not comparable.
+
+**Digitalsector (27.3a).** Validation completed. The original report was unavailable when compiling this record. Rankings and implementation alternatives remain unverified.
+
+**Schemenode (27.3b).** The selected base was absent from the original top five and second in visual-family retrieval. Its feature slider, reordered reviews and Privacy layout matched closely. Menu spacing and single-open FAQ behavior still differed.
+
+| Mode | Ranked candidates |
+| --- | --- |
+| Original design | quietvalleycrest, mystora, wideharborcrest, quietpacket, trueharborcrest |
+| Visual family | brightcoveanchor, schemenode, logicnode, longbinary, brightobject |
+| Implementation | logicnode, longbinary, brightobject, brightcoveanchor, quietpacket |
+
+Logicnode shared menu CSS and header JavaScript. Brightcoveanchor offered a closer hero composition. Both required changes to responsive content.
+
+**Lowtrail (27.3c).** The selected base was absent from the original top five and first in visual-family retrieval. Source confirmed the six-section sequence, menu spacing and two mobile sliders that become desktop card layouts.
+
+| Mode | Ranked candidates |
+| --- | --- |
+| Original design | gohubix, longfield, consultana, idlekime, smartunitbit |
+| Visual family | lowtrail, smoothcorner, longfield, idlekime, smartunitbit |
+| Implementation | outeranchor, questbrand, truepathway, softborderspace, digitalplain |
+
+Truepathway offered reusable six-review carousel behavior. Outeranchor shared navigation infrastructure but lacked the sliders. Smoothcorner was a visual alternative with different slide counts.
+
+**User-confirmed Lowtrail calibration evidence.** Relevant candidates were lowtrail, smoothcorner, longfield and consultana. Strong negatives were gohubix, idlekime and smartunitbit. Original design returned **2/5** relevant results (longfield, consultana). Visual family returned **3/5** (lowtrail, smoothcorner, longfield). These judgments apply to this target only. Implementation compatibility was assessed separately.
+
+**Proposed next stage.** Preserve these labels for replay. Prioritize viewport-specific container widths and section gutters, desktop grid versus mobile carousel classification (including wrapping and controls), mobile menu bounds and link spacing, then section-level matching of order, dimensions and extra blocks. Privacy controls and reading widths also need finer evidence. Keep scoring weights unchanged until these signals can be evaluated.
+
+**Verification.** `git diff --check` passed. Documentation only. No tests, builds, extraction, scoring changes or deployment.
+
 ### Stage 27.2 — Direct MCP client smoke verification (passed)
 
 The connected Codex catalogue client listed all seven tools, including `match_implementation`, `match_visual_family` and `match_design`.
