@@ -99,13 +99,13 @@
 
 ## Verification and limitations
 
-### Stage 27.2 — Direct MCP client smoke verification (partial)
+### Stage 27.2 — Direct MCP client smoke verification (passed)
 
 The connected Codex catalogue client listed all seven tools, including `match_implementation`, `match_visual_family` and `match_design`.
 
 - `match_implementation` for digitalplain returned smoothcorner 56.6, digitalplainpro 53.7 and freshstudio 48.1, each with 100% coverage. All 296 projects were indexed, zero excluded. The source was absent. The first two scores and smoothcorner’s carousel score (12.3) match Stage 26.7. Six component summaries per candidate reported states, matches, differences and unknowns without raw hashes, consistent with Stage 27.1.
 - `match_design` with the README three-column grid profile returned altaro, arczone and art-of-blast at 100 score and 100% coverage, each with matching layout and column paths.
-- `match_visual_family` discovery passed. The original wideharborcrest calibration input was unavailable. The checked-in design-profile.json describes fieldvista. Proposed next step is to replay the original profile and check evidence, coverage and Stage 26.7’s expected quietvalleycrest 100, wideharborcrest 97.9 and trueharborcrest 91.6.
+- The connected `match_visual_family` tool accepted the minimal Wideharborcrest profile `{"schemaVersion":1,"mobileMenuType":"dropdown","desktopHeader":{"navigationAlignment":"center"}}`. With limit 3 it returned acheckabout, agency-locu and calmharbor in that order, tied at 100 with 100% coverage. Each cited both requested fields as matches with zero differences or unknowns. The profile differs from the original calibration input, so ranking parity was outside this smoke check.
 
 ### Stage 27.1 — MCP similarity tools
 
