@@ -101,9 +101,17 @@
 
 ### Stage 27.4 — Screenshot retrieval validation record
 
-Three independent screenshot-only validations used catalogue MCP. The README now includes a reusable workflow and agent prompt. Lists below run from rank 1 to 5 within each mode. Implementation searches used the selected base as seed and excluded it. Scores across modes are not comparable.
+Across three independent screenshot-only validations, `match_design` retrieved **1/3** target implementations in its top five (digitalsector). `match_visual_family` retrieved **3/3** (digitalsector, schemenode and lowtrail). Implementation searches used the selected base as seed and excluded it. Scores across modes are not comparable. The README includes a reusable workflow and agent prompt.
 
-**Digitalsector (27.3a).** Validation completed. The original report was unavailable when compiling this record. Rankings and implementation alternatives remain unverified.
+**Digitalsector (27.3a).** Screenshot-only retrieval succeeded without Figma MCP. The recommended base was digitalsector, with very low reuse effort. Alternatives were outerprotocolway and northgrove.
+
+| Mode | Ranked first | Score | Coverage |
+| --- | --- | ---: | ---: |
+| `match_design` | digitalsector | 93.2% | 99% |
+| `match_visual_family` | digitalsector | 98.1% | 99.7% |
+| `match_implementation` | outerprotocolway | 65.1% | 100% |
+
+The main limitations were uncertain hero classification, missing container geometry, insufficient detail on mobile menu link positions and ambiguity about how layouts change across viewports.
 
 **Schemenode (27.3b).** The selected base was absent from the original top five and second in visual-family retrieval. Its feature slider, reordered reviews and Privacy layout matched closely. Menu spacing and single-open FAQ behavior still differed.
 
