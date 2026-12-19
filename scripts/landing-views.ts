@@ -5,7 +5,7 @@ import { mobileOptions } from './capture.ts'
 // Measure both widths in fresh contexts. Publish the pair only after both visits succeed.
 export async function measureLandingViews<T>(jobs: Project[], measure: (page: Page, p: Project) => Promise<T>,
   store: (p: Project, result: { url: string, revision: string, desktop: T, mobile: T }) => void,
-  markPending: (p: Project) => void) {
+  markPending: (p: Project) => void, ready?: (page: Page) => Promise<void>) {
   const browser = await chromium.launch()
   const queue = jobs.values()
   let failures = 0
@@ -18,7 +18,8 @@ export async function measureLandingViews<T>(jobs: Project[], measure: (page: Pa
       const response = await page.goto(url, { timeout: 25000 })
       if (!response?.ok() || !response.headers()['content-type']?.includes('text/html')) throw new Error('Expected HTML')
       await page.evaluate(() => document.fonts.ready.then(() => undefined))
-      await page.waitForTimeout(550)
+      if (ready) await ready(page)
+      else await page.waitForTimeout(550)
       return await measure(page, p)
     } finally {
       await page.close()

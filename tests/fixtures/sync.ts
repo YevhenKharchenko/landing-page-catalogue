@@ -14,6 +14,10 @@ const privacy = '<header><a href="./">Back</a></header><h1>Privacy Policy</h1><m
 globalThis.fetch = async input => {
   const url = new URL(String(input))
   console.log('request', url.pathname)
+  if (process.env.FAIL_CAROUSEL && url.pathname.endsWith('/missing.js')) return new Response('', { status: 503 })
+  if (process.env.FAIL_CAROUSEL && url.pathname === '/sample/') {
+    return new Response(page + '<script src="missing.js"></script>', { headers: { 'Content-Type': 'text/html' } })
+  }
   if (url.hostname === 'fixture.github.io') return new Response(url.pathname.endsWith('/privacy.html') ? privacy : page, {
     status: process.env.FAIL_LEGAL ? 503 : 200, headers: { 'Content-Type': 'text/html' },
   })

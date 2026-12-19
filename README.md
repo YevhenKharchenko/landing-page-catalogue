@@ -381,6 +381,96 @@ Options without catalogue examples are deferred. The web form also hides choices
 
 Design matching shares up to four points across both footer widths. Each requested feature group receives an equal share capped at two points, split equally across its requested fields and widths. Legal layout, alignment and count form one group. Copyright placement and alignment form another. CTA and store badge share a third. Each remaining attribute forms its own group. Missing evidence receives 35% credit and reduces coverage. Omit unspecified preferences. Profiles without footer criteria retain their previous weights and scores.
 
+## Stage 22.1 — Carousel source analysis
+
+After `npm ci`, supply 1–14 catalogue names or owner/name identifiers. The command prints a JSON array of `{ fullName, carouselAnalysis }` and leaves the public catalogue unchanged. No token or browser is needed. For example, run the 14-project source pilot with
+
+```powershell
+npm run --silent carousels -- green-anchor smoothcorner logicvia neonjack runes-master line-puzzle joy-royal-mania agency-locu cloudhubon webspotix outerprotocolway brightorbit megacorezen crystal-quest
+```
+
+The runner reads deployed HTML, inline JavaScript and directly linked scripts within the deployment directory. It rejects redirects and skips external scripts. It does not execute site code, follow module imports or load stylesheets. The extractor uses parse5 and Vite's JavaScript parser. No sync, filters, screenshots or runtime measurements are involved.
+
+### Reading carouselAnalysis v1
+
+- `version`, `revision` and `url` identify the extractor and indexed project snapshot. The revision is the catalogue's tree SHA. Deployment contents can drift independently. `currentCarouselAnalysis` requires matching version, revision and URL and ignores failed reports.
+- `status` describes source coverage. `complete` means the supported scan finished without diagnostics. `partial` retains matches alongside `issues`, including unmatched selectors or skipped scripts. `failed` means the landing page was unavailable and sets exit code 2. An empty result only describes matches within this scan. Missing analysis, empty candidate arrays and nulls cannot establish runtime absence.
+- Each entry in `carousels` belongs to one matching container. Its project-local `id` is a structural CSS path based on the unmodified HTML, including hidden siblings. It is shared by both viewport slots even for repeated selectors. Recompute after markup changes. `sectionIndex` is zero-based in source section order and can differ from visible desktop order. `selector` records the initializer target.
+- `library`, `slideCount`, `role` and `content` describe source evidence. Count direct slide children excluding marked duplicates. Roles use container and section names and headings. Content hints use image tags and text. Background artwork, generated slides and semantic purpose can remain unresolved.
+- `declared.base` stores literal Swiper settings. `declared.breakpoints` holds sparse overrides keyed by minimum width or ratio, alongside `breakpointsBase`. Omitted fields are unspecified at that level. Null means unresolved. Options cover slide sizing, grouping, spacing, centering, direction, initial slide, speed, movement, looping, autoplay, overflow, navigation and pagination. A declared delay or clickable flag does not prove functionality.
+- `candidates.arrows` and `candidates.pagination` list source paths scoped to the instance. `indicatorCount` counts recognizable static indicators. `surroundsInMarkup` records whether two sibling arrows flank the pager in source order. CSS may hide or rearrange them. Generated indicators and slide groups need separate verification.
+- `mobile` and `desktop` stay null during source extraction. The schema reserves these views for measured state, full and partial slides, centering, controls, loop, autoplay, swipe and drag. It includes `pagination.alignment`, active styling, clickability, slide/group mapping, windowing and `arrows.surroundPagination`. See `core/carousel.ts` for the exact types.
+
+The supported pattern is a literal class or ID target, a single direct Swiper wrapper with static slides and a global Swiper constructor, Swiper import or the pilot's minified vendor alias with slide settings. Complex selectors, computed options, conflicting initializers and other libraries can remain unresolved. Custom control conventions are heuristic. The existing desktop component flag and section layouts remain independent.
+
+## Stage 22.2 — Carousel geometry pilot
+
+Run from the repository root with Chromium installed. Use the saved Stage 22.1 source report if available. To create it on a clean checkout, run the first three commands below. The final command reuses that file without fetching source again.
+
+```powershell
+npx playwright install chromium
+New-Item -ItemType Directory -Force discovery | Out-Null
+npm run --silent carousels -- green-anchor smoothcorner logicvia neonjack runes-master line-puzzle joy-royal-mania agency-locu cloudhubon webspotix outerprotocolway brightorbit megacorezen crystal-quest | Set-Content -Encoding utf8NoBOM discovery/stage22-source-pilot.json
+npm run carousel-geometry -- discovery/stage22-source-pilot.json
+```
+
+The example uses PowerShell 7. The runner accepts one UTF-8 report containing 1–14 distinct catalogue projects with current version, indexed revision and deployment URL. Partial source reports retain their issues. A stale or failed report, an unresolved root or a failed page visit prevents replacement of the previous result. A successful run writes `discovery/stage22-geometry-pilot.json` with the same instances and populated v1 viewport slots. Both files are local and ignored by Git. The public catalogue, source repositories, screenshots, filters and sync are untouched.
+
+### Interpreting geometry
+
+- The shared landing browser measures separate 1440 × 900 desktop and 390 × 844 mobile contexts. It resolves each unmodified source path and checks the initializer selector, retaining hidden responsive siblings. A hidden track has no slide or control measurements, even when a separate static replacement is visible.
+- `state` describes layout evidence. A visible, enabled Swiper with multiple available snaps is generally interactive. Locked, disabled, single-snap and fully fitting wrapped layouts are static. A fully fitting rail with movement disabled and no visible controls is also static. Missing runtime evidence can leave state unknown. These classifications do not prove that gestures or controls work.
+- The extractor intersects slide rectangles with clipping ancestors and the horizontal viewport. It counts whole boxes within one CSS pixel, deduplicating loop copies with the same Swiper index. A partial neighbor must expose at least four pixels and 4% of its width. Vertical clipping can reduce the full count without adding a left or right neighbor. `centered` compares the active slide midpoint to the rail midpoint within 1% of rail width or two pixels, whichever is greater. Static layouts have no active centering result.
+- Controls are measured before repositioning. For eligible horizontal rails with at least three snaps, the extractor temporarily selects an interior snap at zero duration and restores the starting index. It leaves loop tracks and wrapped layouts in place. A saved first slide can show a preview on one side where an interior slide shows both.
+- Candidate paths are scoped to the instance or enclosing section. Transparent controls are excluded. Arrow arrangement requires two visible buttons. Flanking requires arrows on the same row as the indicators. Pagination uses rendered shape, contents, alignment and active versus inactive CSS. Compact square indicators count as dots, elongated marks as bars and SVG icons as custom. A missing active comparison stays unknown. Controls created outside the known source paths may be missed.
+- Null also covers inapplicable fields. The geometry command leaves behavior unverified. See `PROGRESS.md` for the pilot's field-level review.
+
+## Stage 22.3 — Carousel behavior pilot
+
+With Chromium installed, run the following command against the local Stage 22.2 report. If it is missing, generate it once using the commands above.
+
+```powershell
+npm run carousel-behavior -- discovery/stage22-geometry-pilot.json
+```
+
+The runner validates both viewport slots and reuses the project, instance and control identities from the input. Each project gets one fresh desktop and one fresh mobile visit. The output is `discovery/stage22-behavior-pilot.json`. It retains `carouselAnalysis` v1 and adds a separate `evidence` array keyed by instance ID. An incomplete pilot leaves the previous file intact. The command does not change catalogue data, run sync or capture images.
+
+### Interpreting the observations
+
+- `evidence` includes initial and equivalent-position geometry, runtime settings, idle observations, interaction traces and issues. Logical and snap indices are zero-based. Movement requires both a logical index change and rendered displacement with stable sibling indices. Inconclusive evidence stays null. Static and hidden instances are inapplicable, as are missing controls. Use the viewport state and control presence to distinguish those cases.
+- `autoplay` is checked in view before manual input. A configured or running timer gets a bounded opportunity to advance, based on its delay and transition speed. The observation ends early on movement. Without a configured or running Swiper timer, a negative result uses runtime evidence alone. See `idle.observed`, `idle.running` and `idle.runtime.module` to distinguish these cases. Other custom timers and longer delays can escape detection.
+- Autoplay is stopped during manual checks if running. The runner starts each check at the first logical slide, waits for settled frames and restores the original index and running timer afterward. Loop checks use the runtime previous and next methods at both boundaries. `loop` describes observed wrapping, including any equivalent rewind behavior.
+- Optional `arrows.functional` requires a next click followed by a previous click returning to the start. `pagination.clickable` records movement after clicking a nonactive indicator. `represents` and `windowed` additionally require evidence from the resulting active indicator, logical destination, snap grid or changing indicator targets. A working click can still have an unresolved mapping. Only selected destinations are probed.
+- `swipe` and `drag` use separate Chromium touch and mouse input at **both** viewport sizes. Pointer delivery is checked before interpreting a stationary result. These checks establish behavior for the tested gesture, not physical device compatibility.
+- Geometry comparisons reuse the initial and interior positions separately. Site transitions are disabled only during the geometry comparison. The page scrolls without intentionally shifting nested clipping ancestors. Vertical overflow evidence compares the transformed slide box with the ancestor boundary, text ranges and image bounds.
+
+## Stage 22.4 — Incremental carousel indexing
+
+After `npm ci` and `npm exec -- playwright install --with-deps chromium --only-shell` on Linux, or `npx playwright install chromium` on Windows, use the catalogue writer from the repository root. The earlier pilot commands still produce separate v1 research reports. The writer needs no token, input report or existing screenshot.
+
+Inspect the queue without network requests, browser launches or writes, or refresh up to 20 projects by name.
+
+```powershell
+npm run carousel-index -- --all --dry-run
+npm run carousel-index -- neonflare midoutline
+npm run carousel-index -- neonflare --force
+```
+
+The PowerShell command for the remaining backfill is
+
+```powershell
+npm run carousel-index -- --all
+```
+
+This updates `public/data/catalogue.json` locally. The Stage 22.4 dry run queued 267 projects, including 165 with cached desktop carousel evidence. Allow roughly 8–15 minutes on the pilot machine. The estimate extrapolates from 46 seconds for 15 projects with 31 instances. Network latency, newly discovered mobile-only sections and autoplay timers affect the duration. Run the dry run again after indexing to see pending work.
+
+### Freshness and interpretation
+
+- The writer and sync share the same queue. Only indexed projects with missing, stale, failed or pending v2 evidence run. Version, tree revision and deployment URL must match. The named `--force` option covers deployment-only changes. Classification and sync preserve existing records and retry flags. A failed page, script request or measurement retains prior data, marks `carouselAnalysisPending: true` and causes exit code 2. Run the same command again to retry. Sync reports `carouselFailures` separately.
+- The v2 shape retains v1 source and viewport fields. Each matched instance requires both viewport records. `carouselPresence` returns true for a current match, false for a complete empty result and null for unresolved empty results, stale, missing or pending evidence. Absence covers supported patterns. Dynamically imported or unsupported widgets can escape the source scan. A conflicting cached desktop detection makes an empty scan partial. The existing `analysis.components.carousel` and all search behavior remain independent.
+- Persistent ambiguity is recorded with `status: "partial"` and `issues`. It does not schedule endless retries. Within a measured view, false means negative evidence. Null is inapplicable for absent controls and static or hidden behavior, and unknown for unresolved applicable fields. For example, a clickable pager may have an unknown destination mapping. `progress` means the active marker tracks start, interior and end positions. Its click handler may still target an individual index.
+- Four source workers feed a workload-ordered browser queue. Empty source scans skip Chromium. Three workers share one browser and use fresh desktop and mobile contexts. Geometry and behavior share each visit. Only interactive views receive input. Indexing skips the timer wait when the Swiper autoplay module is missing and temporarily sets manual transition speed to zero after idle observation. It restores the instance settings and isolates neighboring timers. This is a Swiper check and cannot rule out unrelated custom timers. See `PROGRESS.md` for the validation results.
+
 ## Landing footer analysis
 
 With the existing npm dependencies and Playwright Chromium installed, pass 1–20 project names to measure live landing pages. This command writes catalogue metadata only. For example, to check the original pilot queue without making requests or writing files, run
@@ -478,7 +568,7 @@ After local setup, set `sourceAccount`, supply a read-only `GITHUB_TOKEN` or sig
 
 Every run lists all pages of public repositories. The tracked `sync-state.json` keeps successful checks outside the public site so clean CI runners can skip unchanged candidates, including rejected ones. Keep it with the generated catalogue. A missing state file rebuilds decisions from available inspection evidence. The sync checks push time, default branch, deployment URL, manual inclusion, indexed revision and status. A push can cause reinspection even when the default tree is identical. Only missing, failed or outdated views need capture. If a deployment changes independently of its URL and source revision, use `npm run screenshots -- --force repo-name`.
 
-Local and scheduled/manual Actions sync run landing screenshots, desktop analysis, mobile menu measurement, legal analysis, Privacy desktop capture, landing header analysis and footer analysis for eligible accepted projects. Each stage checks its own cache, including on unchanged repositories. Sync reports `headerFailures` and `footerFailures` separately. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. A source revision or deployment URL change invalidates legal analysis. Privacy capture then checks the current document URL and source revision. A failed legal refresh defers Privacy capture and footer measurement and preserves existing evidence. For deployment-only changes, force the affected views and desktop analysis, then explicitly remeasure the menu, headers and footers if needed.
+Local and scheduled/manual Actions sync run landing screenshots, desktop analysis, mobile menu measurement, legal analysis, Privacy desktop capture, landing header analysis, footer analysis and carousel indexing for eligible accepted projects. Each stage checks its own cache, including on unchanged repositories. Sync reports `headerFailures`, `footerFailures` and `carouselFailures` separately. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. A source revision or deployment URL change invalidates legal analysis. Privacy capture then checks the current document URL and source revision. A failed legal refresh defers Privacy capture and footer measurement and preserves existing evidence. For deployment-only changes, force the affected views and desktop analysis, then explicitly remeasure the menu, headers, footers and carousels if needed.
 
 Explicit exclusions apply even during discovery outages. Successful rejections remove entries. Missing repositories, unavailable deployments, incomplete inspections and uncertain decisions retain existing entries for review. Use an exclusion to retire a stale entry. Existing image files remain on disk and may still be accessible by URL. New manual inclusions need an accessible Pages deployment and successful inspection. The homepage inspector currently accepts only the owner's HTTPS GitHub Pages host.
 
@@ -534,6 +624,8 @@ The site reads `public/data/catalogue.json` at runtime. It contains `schemaVersi
 | `screenshots` (optional) | Map of attempted views to capture records, described below |
 | `analysis` (optional) | Desktop evidence and optional mobile menu measurement, version and retry state |
 | `analysisPending` (optional) | True when desktop analysis needs a retry or initial pass |
+| `carouselAnalysis` (optional) | Independently versioned v2 source declarations, carousel instances and paired viewport measurements |
+| `carouselAnalysisPending` (optional) | True if the previous refresh failed and should be retried |
 | `legalFormat` (optional) | Detected legal document format |
 | `legalAnalysis` (optional) | Independently versioned deployed legal document metadata and Privacy navigation |
 

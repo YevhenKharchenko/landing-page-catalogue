@@ -85,7 +85,95 @@
 
 21.6. **Footer filters and matching.** Added independent desktop and mobile criteria for all 13 footer attributes in shared filtering, the responsive Footer group, CLI and MCP. Landing previews and comparisons expose both views. Current v3 and compatible v2 evidence use the same freshness rules. Missing options are deferred. Optional v1 profile preferences split up to four points across both widths, grouping related legal, copyright and action fields.
 
+22.1. **Carousel source analysis.** Added optional `carouselAnalysis` v1 and named-only `npm run carousels` JSON reporting. Source paths identify independent instances across viewport slots. Static Swiper declarations, breakpoint overrides, slide and role hints and custom controls stay separate from nullable runtime evidence, including pagination alignment and flanking arrows. Existing detection, public data, sync and filters are unchanged.
+
+22.2. **Carousel geometry pilot.** Reused the 14 source reports and all 33 instance IDs with the shared landing browser. Added named report input and paired geometry output under `discovery/`. Controls use initial geometry. Eligible rails also use an interior snap for neighbors. No catalogue writes, new screenshots, behavior verification, sync or filters.
+
+22.3. **Carousel behavior pilot.** Added `npm run carousel-behavior` using Stage 22.2 records and the shared browser runner. One visit per project and viewport in a run covers runtime inspection, idle observation, control clicks, boundary navigation and separate touch and mouse input. Results and per-instance traces stay in `discovery/stage22-behavior-pilot.json`. Added optional `arrows.functional` to v1. No catalogue writes, recapture, sync or filter changes.
+
+22.4. **Carousel validation and incremental sync.** Added v2 paired indexing, CLI dry runs and named refreshes, sync failure counts and independent retries that retain prior evidence. Four source workers skip browser visits for clean empty scans. Three browser workers share Chromium and collect geometry and behavior in one visit per viewport. Runtime module evidence limits autoplay waits. Manual transitions are shortened after checking automatic movement. No filter changes.
+
 ## Verification and limitations
+
+### Stage 22.4
+
+All 109 tests passed. Type checking and the production build passed. The 15-project validation reused existing catalogue data and did not recapture screenshots. An independent Chromium pass enumerated wrappers without source IDs and checked options, content, rectangles, styles, indicator assignments, transitions, boundary navigation and emulated touch and mouse input at both widths.
+
+The positive sample covered acheckabout, epic-merge, jewel-blaze-kingdom, everblast, triple-hidden-match, matching-mystery-dragonland, neonflare, netbyteix, midoutline, clearhollow, plainmarket and sparkle-fantasy. Unitnode, fieldvista and amberbridge had no carousel evidence in source or either rendered view.
+
+| Field | Agreement and coverage on the tested deployments |
+| --- | --- |
+| Presence and instance counts | 15/15 each. 31 instances in 12 projects |
+| Slide counts and image/text hints | 31/31 each. Role hints reviewed against section labels and content. Three galleries lacked headings |
+| Slides per view, group size, loop setting, touch permission, mouse simulation | 56/56 each against effective runtime options. Five hidden views and one desktop list without Swiper excluded |
+| Layout state | 62/62. Desktop had 16 interactive, 10 static and 5 hidden. All 31 mobile views were interactive |
+| Full count and partial neighbors | 57/57 visible views each at settled positions. 27 had partial neighbors |
+| Active centering | 47/47 interactive views |
+| Arrow presence, placement, arrangement, flanking pagination | 57/57, 22/22, 22/22 and 8/8 respectively |
+| Pagination type, placement, alignment, count, active appearance | Type agreed on 57/57 including absence. Other fields agreed on 20/20 each |
+| Arrow navigation and pager clickability | 22/22 and 20/20. Clickability checks movement on a tested destination |
+| Pager mapping and windowing | 16/20 resolved and agreed per field. 14 individual and 2 progress displays. No confirmed moving windows |
+| Boundary wrap, touch swipe, mouse drag | 47/47 each. Four mobile loops and no desktop loops. All 47 responded to both inputs |
+| Autoplay | Runtime checks agreed on 47/47. 12 advanced, 16 declared but inactive, 19 without enabled autoplay. Declaration alone matched movement on 31/47 |
+
+- Acheckabout destroys its process Swiper on desktop but leaves four visible cards, now classified as static. Its three mobile loop pagers selected the preceding logical slide on last-dot clicks. Midoutline features lost its active marker beyond slide three of six. Mapping and windowing stay unknown for these four pagers. Sparkle-fantasy's unmatched features initializer was excluded from counts.
+- Everblast and triple-hidden-match desktop galleries show start, interior and end. Distinct clicks selected different slides under the same middle marker. Waiting for a scale transition resolved a false movement signal at the sparkle-fantasy boundary. Rechecked neonflare desktop gestures on the exposed image after controls intercepted input. Rechecked acheckabout and jewel-blaze-kingdom geometry after settling.
+- Retained all 33 prior instances unchanged after checking IDs, revisions, URLs, paired geometry and behavior traces. The catalogue has 29 v2 records, 26 positive and three confirmed empty. Five partial records retain diagnostics without retries. Unrelated metadata matched Git and screenshots were unchanged.
+- The 15-project run took 46 seconds. The incremental dry run queued 267 projects with zero pending retries. Cached desktop evidence covers 165 of these and 252 sections. Extrapolating by section and browser-project counts gives about 6–11 minutes before overhead. Allow 8–15 minutes under similar conditions. Full backfill was not run. See README for the PowerShell command.
+
+### Stage 22.3
+
+All 105 tests passed. Reran the three behavior regressions after refining geometry readiness. Type checking, the production build and whitespace checks passed. Chromium input was emulated. No physical devices were tested.
+
+All 14 projects and 33 IDs retained their source evidence. Tested 7 desktop and 33 mobile interactive views. The 23 static and 3 hidden views remained unchanged and inapplicable. No sibling index changed across recorded interactions. Agreement compares observed outcomes with the indicated evidence on this pilot, without independent device testing.
+
+| Field | Desktop | Mobile | Agreement and limitations |
+| --- | --- | --- | --- |
+| Arrow navigation | 5/5 | 13/13 | All 18 visible sets advanced and returned. Other views lacked applicable arrows. |
+| Pagination clickability | 3/3 | 27/27 | All 30 visible pagers moved on a nonactive click. One had inconsistent destinations. |
+| Mapping | 2 slide, 1 group | 25 slide, 1 group, 1 unknown | 29/30 resolved against runtime group size, active marker and destination. |
+| Indicator window | 3 fixed | 25 fixed, 1 moving, 1 unknown | 29/30 resolved. Line-puzzle reassigned the three visible targets from 0–2 to 1–3 after selecting slide index 2. |
+| Loop | 2 yes, 5 no | 3 yes, 30 no | 40/40 matched runtime settings at both boundaries. Runes-master wrapped on both widths and agency-locu only on mobile. |
+| Autoplay | 1 yes, 6 no | 1 yes, 32 no | 40/40 matched runtime running state. Only 22/40 agreed with declaration presence. |
+| Touch swipe | 7/7 | 33/33 | 40/40 agreed with runtime touch permission after frame-paced gestures. |
+| Mouse drag | 7/7 | 33/33 | 40/40 agreed with movement and simulated mouse settings. |
+| Partial neighbors | 30/30 | 33/33 | All 63 initial samples agreed with saved views and all 63 equivalent positions agreed with Stage 22.2. |
+
+- Of 20 interactive views declaring autoplay, only agency-locu advanced unaided at both widths. The remaining 18 lacked a loaded autoplay module and stayed still during their delay-based observation. The other 20 lacked configured or running Swiper autoplay and used runtime evidence only.
+- Logicvia desktop process jumped from index 0 to 2 for the final three-wide group of five. Outerprotocolway mobile jumped to 4 for the last pair. Agency-locu mobile selected index 8 when clicking dot 9 (zero-based), and dot 1 left index 0 unchanged. Its clickability means at least one click moved the rail. Mapping and windowing remain unknown.
+- Rechecked logicvia mobile geometry after waiting for running slide transitions. A 300 ms FAQ margin transition had briefly displaced the middle slide. Eight mobile first-position previews correctly gained a left neighbor at interior snaps. Full-box counts matched Stage 22.2 in all 63 visible views.
+- On runes-master desktop the 1.45× active character box exceeded the hidden-overflow wrapper by 6.35 px. The text range ended 0.90 px inside and the image 69.05 px inside. The strict count stays at two full boxes with three readable characters. Scroll the window directly because centering the element can scroll the clipping ancestor itself.
+
+### Stage 22.2
+
+All 102 tests passed, including the geometry and pilot input regressions. Type checking, production build and Git whitespace checks passed.
+
+Desktop had 7 interactive, 23 static and 3 hidden instances. All 33 mobile instances had interactive geometry. Two runs produced identical JSON (SHA-256 `363dcdf8f482cd8fcdd8cd327329cc69574d8381626f9b92df2b5268d0b5114d`). Source evidence, including megacorezen's two diagnostics, was preserved. Compared 28 saved full-page views and a separate inspection of rendered rectangles, snap positions and computed CSS. These are pilot agreement checks on the same sites, not independent accuracy estimates.
+
+| Field | Agreement / reviewed | Unknown or inapplicable out of 66 |
+| --- | --- | --- |
+| State | 66/66 DOM layout review | 0 |
+| Fully visible slides | 62/63 saved, 63/63 DOM | 3 hidden |
+| Partial neighbors | 55/63 saved, 63/63 DOM | 3 hidden |
+| Active slide centered | 40/40 DOM | 23 static, 3 hidden |
+| Arrows visible | 63/63 saved and DOM | 3 hidden |
+| Arrow placement | 18/18 saved | 45 absent, 3 hidden |
+| Arrow arrangement | 17/17 saved | 1 unresolved, 45 absent, 3 hidden |
+| Arrows surround pagination | 13/13 saved | 53 without both controls |
+| Pagination type including none | 63/63 saved | 3 hidden |
+| Pagination placement | 30/30 saved | 33 absent, 3 hidden |
+| Pagination alignment | 30/30 saved | 33 absent, 3 hidden |
+| Indicator count | 30/30 saved and DOM | 33 absent, 3 hidden |
+| Active appearance | 30/30 computed CSS | 33 absent, 3 hidden |
+
+- Eight mobile stills show only the next slide where the interior position exposes both neighbors. These are three smoothcorner, three brightorbit, neonjack and cloudhubon rails. On runes-master desktop the scaled character box extends about six pixels beyond its clipping ancestor. Three characters are readable but only two boxes fit completely.
+- Logicvia's desktop process section has one fully transparent arrow at the first position. Pair arrangement remains unknown. Its two bars occupy a separate row. Crystal-quest desktop grids fit despite multiple snap points. Line-puzzle and joy-royal-mania use separate desktop content in place of hidden rails.
+- All 66 views leave autoplay, loop, swipe and drag unknown. All visible pagers leave clickability, mapping and windowing unknown. Stills cannot establish those behaviors.
+
+### Stage 22.1 and earlier
+
+- Stage 22.1 checked the 14 named deployments in README. Matched 33 instances against 30 cached desktop sections, including one extra on line-puzzle and two on joy-royal-mania. Found 30 declarations with a 1440px breakpoint, 15 arrow pairs, 27 pager candidates and 11 pagers between sibling arrows. All viewport slots remained null. Thirteen scans completed without diagnostics. Megacorezen retained three instances and reported two unmatched control selectors.
+- All 100 tests passed, including seven new carousel regressions. Type checking and production build passed. The pilot inspected HTML and entry scripts only. Deployed revisions are not independently verified. Dynamic or unsupported implementations can be missed. Source order cannot establish visual placement or behavior.
 
 - Stage 21.6 passed all 93 tests, type checking and the production build. Ordered results agreed across core, web, CLI and MCP. Desktop multi-column returned 18, mobile wrapped legal links 7, four legal links plus no CTA and a centered mobile logo 3, combined store badge, social, copyright, header and Privacy criteria 21, social links 7 and mobile contact with centered legal links and copyright 27.
 - Two profiles gave identical top-ten names, scores and coverage across core, CLI and MCP. Eventqela and evenhorizon ranked first respectively. CLI and MCP inspection and comparison matched saved v2 and v3 evidence. Checked missing, stale, null and false evidence and correlated scoring weights.
@@ -260,6 +348,8 @@
 - Review found no evidence for adding two more projects to reach the expected 298. The catalogue remains at 296.
 
 ## Proposed next stage
+
+Stage 22.5 (proposed) — Run the incremental backfill, review remaining ambiguities and retries, and verify an empty repeat queue before adding filters.
 
 Evaluate footer weights with independent design profiles and verify the Footer group on physical touch devices.
 

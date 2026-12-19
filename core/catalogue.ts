@@ -1,4 +1,5 @@
 import { isAnalysis, type Analysis } from './analysis.ts'
+import { isCarouselAnalysis, type CarouselAnalysis } from './carousel.ts'
 import { isHeaderView, type HeaderAnalysis } from './header.ts'
 import { isFooterView, type FooterAnalysis } from './footer.ts'
 
@@ -45,6 +46,8 @@ export interface LegalAnalysis {
 }
 
 export interface Project {
+  carouselAnalysis?: CarouselAnalysis
+  carouselAnalysisPending?: true
   footerAnalysis?: FooterAnalysis
   footerAnalysisPending?: true
   headerAnalysis?: HeaderAnalysis
@@ -163,6 +166,8 @@ function validScreenshots(value: unknown, name: string, privacy = false) {
 
 function isProject(value: unknown): value is Project {
   if (!isRecord(value) || !isFullName(value.fullName)) return false
+  if (value.carouselAnalysis !== undefined && !isCarouselAnalysis(value.carouselAnalysis)) return false
+  if (value.carouselAnalysisPending !== undefined && value.carouselAnalysisPending !== true) return false
   for (const [analysis, validView] of [[value.headerAnalysis, isHeaderView], [value.footerAnalysis, isFooterView]] as const) {
     if (analysis !== undefined && (!isRecord(analysis) || typeof analysis.version !== 'number'
       || !Number.isSafeInteger(analysis.version) || analysis.version < 1 || !isWebUrl(analysis.url)
