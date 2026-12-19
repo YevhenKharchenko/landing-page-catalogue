@@ -99,6 +99,12 @@
 
 ## Verification and limitations
 
+### Post-Stage 22 release smoke test
+
+No release blockers found at 8a0c976. Reused Stage 22.6 test, type-check and build results. Chromium served the existing build under /catalogue/ and showed 296 projects, 16 with a split hero and exactly one carousel, then 296 after reset. CLI and connected MCP search returned the same 16 names. The equivalent v1 profile returned the same ten projects in order via CLI and MCP, led by bonusjet (100% score and coverage on those two criteria). The bundled CLI profile still ranked digitalharvest first (92.6% score, 88.6% coverage).
+
+Deferred documentation improvement (proposed) — connect the README’s Figma guidance, profile examples and tool reference in one worked selection example. Separate visible structure from inferred DOM and interactions, use exact filters only for requirements, then review coverage, differences and unknowns. Compare shortlisted screenshots and inspect the source before choosing a base. A perfect score on two criteria leaves styling and reuse effort untested.
+
 ### Stage 22.6
 
 Both widths and all criteria bind to one instance. An augmenting path can reassign a broad requirement to free a specific match. Only current complete evidence establishes an exact count. Partial records can still prove individual matches. Unknowns never prove negative criteria. Each design requirement scores as a unit, sharing a four-point budget with count, reduced to two extra points alongside the legacy component. Profiles without carousel preferences retain their scoring.
