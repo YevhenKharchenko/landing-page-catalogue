@@ -24,11 +24,11 @@ function assertObject(value: unknown): asserts value is Record<string, unknown> 
   assert.ok(value && typeof value === 'object' && !Array.isArray(value))
 }
 
-async function connect(t: TestContext, url = '') {
+async function connect(t: TestContext, url = '', index = '') {
   const client = new Client({ name: 'catalogue-test', version: '1.0.0' })
   t.after(() => client.close())
   await client.connect(new StdioClientTransport({
-    command: process.execPath, args: [script], cwd: tmpdir(), env: { CATALOGUE_URL: url },
+    command: process.execPath, args: [script], cwd: tmpdir(), env: { CATALOGUE_URL: url, CATALOGUE_FINGERPRINTS: index },
   }))
   return client
 }
@@ -352,12 +352,12 @@ test('search rejects malformed sections, invalid numbers, and ambiguous options'
   }
 })
 
-test('stdio initializes outside the repository with exactly five read-only tools', async t => {
+test('stdio initializes outside the repository with seven read-only tools', async t => {
   const client = await connect(t)
   assert.equal(client.getServerVersion()?.name, 'landing-page-catalogue')
   const { tools } = await client.listTools()
   assert.deepEqual(tools.map(tool => tool.name).sort(),
-    ['compare_projects', 'get_project', 'get_screenshots', 'match_design', 'search_projects'])
+    ['compare_projects', 'get_project', 'get_screenshots', 'match_design', 'match_implementation', 'match_visual_family', 'search_projects'])
   assert.ok(tools.every(tool => tool.annotations?.readOnlyHint))
   const result = await client.callTool({ name: 'search_projects', arguments: {} })
   assertObject(result.structuredContent)
@@ -370,6 +370,82 @@ test('stdio initializes outside the repository with exactly five read-only tools
     assertObject(shots.structuredContent)
     assertObject(shots.structuredContent.screenshots)
     assert.equal(shots.structuredContent.screenshots.privacy, pathToFileURL(resolve('public', currentPrivacyShot(p)!.path!)).href)
+  }
+})
+
+test('similarity tools validate requests and isolate private index errors', async t => {
+  const dir = await mkdtemp(resolve(tmpdir(), 'catalogue-index-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const index = resolve(dir, 'snapshot.json')
+  const client = await connect(t, '', index)
+  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
+  assert.ok(isCatalogue(data))
+  const raw = 'a'.repeat(64)
+  const missing = { state: 'absent', files: [] }
+  const records = data.projects.slice(0, 8).map((p, i) => ({
+    fullName: p.fullName, revision: i === 7 ? 'stale' : p.lastIndexedRevision, state: 'present',
+    implementation: {
+      header: { state: 'present', files: [{ path: 'header.js', state: 'present', raw }] },
+      footer: missing, menu: missing, faq: missing, privacy: missing,
+      carousels: { state: 'absent', instances: [] },
+    },
+  }))
+  const name = records[0].fullName
+  const call = (args: Record<string, unknown>) => client.callTool({ name: 'match_implementation', arguments: args })
+  for (const bad of [null, '{', '{"schemaVersion":2,"projects":[]}', '{"schemaVersion":1,"projects":[{}]}']) {
+    if (bad) await writeFile(index, bad)
+    assert.ok((await call({ name })).isError)
+  }
+  const profile = { schemaVersion: 1, mobileMenuType: 'fullscreen', desktopHeader: { logoPosition: 'left' },
+    mobileFooter: { composition: 'stacked' }, sections: [{ purpose: 'hero' }] }
+  const visual = (args: Record<string, unknown>) => client.callTool({ name: 'match_visual_family', arguments: args })
+  for (const args of [{ profile: { schemaVersion: 1 } }, { profile, limit: 11 }, { profile, extra: true }]) {
+    assert.ok((await visual(args)).isError)
+  }
+  const response = await visual({ profile })
+  assertObject(response.structuredContent)
+  assert.ok(Array.isArray(response.structuredContent.projects) && response.structuredContent.projects.length === 5)
+  await writeFile(index, JSON.stringify({ schemaVersion: 1, projects: records }))
+  for (const args of [{ name: records[7].fullName }, { name, limit: 0 }, { name, path: index }]) {
+    assert.ok((await call(args)).isError)
+  }
+  const result = await call({ name })
+  assertObject(result.structuredContent)
+  assert.equal(result.structuredContent.excluded, 1)
+  const rows = result.structuredContent.projects
+  assert.ok(Array.isArray(rows) && rows.length === 5)
+  assert.ok(rows.every(r => r.fullName !== name && r.fullName !== records[7].fullName))
+  assert.ok(!JSON.stringify(result.content).includes(raw))
+})
+
+test('similarity MCP rankings agree with experimental CLI calibration examples', async t => {
+  const client = await connect(t)
+  const dir = await mkdtemp(resolve(tmpdir(), 'catalogue-profile-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const file = resolve(dir, 'design.json')
+  const profile = { schemaVersion: 1, components: ['cta'], sections: [
+    { purpose: 'hero' }, { layout: 'card-grid', columns: 2 }, { layout: 'card-grid', columns: 3 },
+    { purpose: 'testimonials', layout: 'card-grid', columns: 3 }, { purpose: 'faq' },
+  ] }
+  await writeFile(file, JSON.stringify(profile))
+  const check = async (mode: string, value: string) => {
+    const cli = spawnSync(process.execPath, ['scripts/similarity-cli.ts', mode, value],
+      { encoding: 'utf8', env: { ...process.env, CATALOGUE_FINGERPRINTS: '' } })
+    assert.equal(cli.status, 0, cli.stderr)
+    const visual = mode === 'design'
+    const r = await client.callTool({ name: visual ? 'match_visual_family' : 'match_implementation',
+      arguments: visual ? { profile, limit: 3 } : { name: value, limit: 3 } })
+    assertObject(r.structuredContent)
+    assert.deepEqual(r.content, [{ type: 'text', text: JSON.stringify(r.structuredContent) }])
+    const rows = r.structuredContent.projects
+    assert.ok(Array.isArray(rows) && rows.length === 3)
+    const scores = (x: { fullName: string, score: number, coverage: number }) => [x.fullName, x.score, x.coverage]
+    assert.deepEqual(rows.map(scores), JSON.parse(cli.stdout).slice(0, 3).map(scores))
+    assert.doesNotMatch(JSON.stringify(rows), /[a-f0-9]{64}/)
+  }
+  await check('design', file)
+  if (process.env.CATALOGUE_CALIBRATION === '1') {
+    for (const name of ['digitalplain', 'brightcanvas', 'wideharborcrest']) await check('source', name)
   }
 })
 

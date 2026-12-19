@@ -11,6 +11,8 @@ import { filterProjects } from '../core/browse.ts'
 import { checkSectionRange, legalFields, requiredComponents, structuralFields } from '../core/search-input.ts'
 import { currentPrivacyShot, isCatalogue, legalFacts, shotKinds, type Project } from '../core/catalogue.ts'
 import { rankProjects } from '../core/match.ts'
+import { rankSource } from './implementation-index.ts'
+import { visualRanking } from './similarity.ts'
 import { parseProfile } from '../core/profile.ts'
 import { resolveProject, searchMetadata, summary } from '../core/search.ts'
 
@@ -34,6 +36,7 @@ async function loadCatalogue() {
 
 const name = z.string().trim().min(1).max(150).regex(/^(?:[\w-]+\/)?[\w.-]+$/)
 const limit = z.int().min(1).max(10).default(10)
+const shortlist = z.int().min(1).max(10).default(5)
 const backdrop = z.union([z.boolean(), z.enum(backdropStatuses)])
 const profile = z.strictObject({
   ...headerFields,
@@ -146,6 +149,49 @@ async function main() {
       ...links(resolveProject(projects, r.fullName)), score: r.score, coverage: r.coverage,
       matches: r.matches.map(e => e.field), unknown: r.unknown.map(e => e.field),
       differences: r.differences.map(({ field, expected, actual }) => ({ field, expected, actual })),
+    })) })
+  })
+
+  server.registerTool('match_visual_family', {
+    description: 'Find visually similar bases from a v1 design profile. Prefer known mobile menu, header and footer details. Omit uncertain fields. Sparse profiles can miss close bases. Scores describe structure, not styling or code reuse.',
+    annotations, inputSchema: z.strictObject({ profile, limit: shortlist }),
+  }, ({ profile, limit }) => {
+    const ranked = visualRanking(projects, parseProfile(profile))
+    return result({ projects: ranked.slice(0, limit).map(({ fullName, score, coverage, signals }) => {
+      const matches = signals.filter(s => s.similarity === 1)
+      const differences = signals.filter(s => s.similarity !== null && s.similarity < 1)
+      const unknown = signals.filter(s => s.similarity === null)
+      return {
+        ...links(resolveProject(projects, fullName)), score, coverage,
+        matches: matches.slice(0, 8).map(s => s.field),
+        differences: differences.slice(0, 5).map(({ field, expected, actual }) => ({ field, expected, actual })),
+        unknown: unknown.slice(0, 5).map(s => s.field),
+        counts: { matches: matches.length, differences: differences.length, unknown: unknown.length },
+      }
+    }) })
+  })
+
+  server.registerTool('match_implementation', {
+    description: 'Find source-compatible alternatives to an indexed project by owner/name or unique short name. Requires a current local fingerprint index. Compares component evidence, excluding the source. Shared scripts or markup alone cannot establish drop-in compatibility.',
+    annotations, inputSchema: z.strictObject({ name, limit: shortlist }),
+  }, async ({ name, limit }) => {
+    const { ranked, ...scope } = await rankSource(projects, name)
+    return result({ ...scope, projects: ranked.slice(0, limit).map(({ fullName, score, coverage, components }) => ({
+      ...links(resolveProject(projects, fullName)), score, coverage,
+      components: components.map(({ signals, ...component }) => {
+        // Summarize each kind of evidence once, even for repeated carousel instances.
+        const matches = new Set<string>()
+        const differences = new Set<string>()
+        const unknown = new Set<string>()
+        for (const { field, similarity } of signals) {
+          const label = field.includes(':') ? field.split(':').at(-1)! : 'instance'
+          const kind = field.includes('.js:') ? 'JS ' : field.includes('.html:') ? 'HTML '
+            : field.includes('.scss:') ? 'CSS ' : ''
+          const bucket = similarity === null ? unknown : similarity === 1 ? matches : differences
+          bucket.add(kind + label)
+        }
+        return { ...component, matches: [...matches], differences: [...differences], unknown: [...unknown] }
+      }),
     })) })
   })
 

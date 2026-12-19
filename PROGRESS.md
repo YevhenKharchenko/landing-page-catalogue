@@ -99,6 +99,20 @@
 
 ## Verification and limitations
 
+### Stage 27.2 — Direct MCP client smoke verification (partial)
+
+The connected Codex catalogue client listed all seven tools, including `match_implementation`, `match_visual_family` and `match_design`.
+
+- `match_implementation` for digitalplain returned smoothcorner 56.6, digitalplainpro 53.7 and freshstudio 48.1, each with 100% coverage. All 296 projects were indexed, zero excluded. The source was absent. The first two scores and smoothcorner’s carousel score (12.3) match Stage 26.7. Six component summaries per candidate reported states, matches, differences and unknowns without raw hashes, consistent with Stage 27.1.
+- `match_design` with the README three-column grid profile returned altaro, arczone and art-of-blast at 100 score and 100% coverage, each with matching layout and column paths.
+- `match_visual_family` discovery passed. The original wideharborcrest calibration input was unavailable. The checked-in design-profile.json describes fieldvista. Proposed next step is to replay the original profile and check evidence, coverage and Stage 26.7’s expected quietvalleycrest 100, wideharborcrest 97.9 and trueharborcrest 91.6.
+
+### Stage 27.1 — MCP similarity tools
+
+Added read-only stdio tools `match_visual_family` (v1 profile) and `match_implementation` (source name). Both reuse Stage 26.7 scores and return five candidates by default, with limits of 1–10. Responses summarize evidence without raw hashes. CLI and MCP share private v1 index validation and revision filtering. Missing or incompatible indexes affect only implementation queries. Existing tools and web assets remain independent.
+
+All 26 selected non-browser tests, type checking and production build passed. With CATALOGUE_CALIBRATION=1, SDK stdio results matched CLI top-three names, scores and coverage for the Digitalplain design and digitalplain, brightcanvas and wideharborcrest sources. Exercised malformed, missing and stale index handling. No re-extraction or client-specific setup changes. Proposed next step is a Codex and Cline client smoke check after restarting the server.
+
 ### Stage 26.7 — Experimental similarity
 
 Added independent offline design and source rankings in scripts/similarity.ts with a development CLI. Reused v1 profiles, shared alignment and the saved 296-project snapshot. No family gates, extraction, web or MCP changes. README documents budgets and evidence handling.
