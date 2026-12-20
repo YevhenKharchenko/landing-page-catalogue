@@ -2,17 +2,21 @@
 
 Page Index is a static catalogue built with Vite and vanilla TypeScript. Search matches any part of a repository's full name, ignoring case and surrounding whitespace. The grid links to each repository and to its website when available.
 
+[Current state and roadmap](PROGRESS.md) | [Stage history and verification reports](docs/HISTORY.md)
+
 ## Browsing and comparison
 
-The grid shows 24 projects per page, newest first. Sort by creation time or repository name in either direction. Unknown dates sort last. Combine search with creation year and legal format. The count covers all matches. Changing a control returns to page one. Reset filters restores the initial search, filters and sort.
+The grid shows 24 projects per page, newest first. The header combines Page Index, the live count of all matches, repository search and sorting. Sort by creation time or repository name in either direction. Unknown dates sort last. Changing a control returns to page one. The public JSON remains available at `data/catalogue.json` without a header link.
 
-On desktop, use the hero selector and the grouped controls beside search. **Components** requires every checked component (Carousel, Accordion or CTA buttons). Accordion uses the existing `accordion` evidence. A section labelled `faq` alone does not qualify. **Mobile menu** groups type, opening edge, backdrop and header visibility. Open **More filters** (General on mobile) for **Legal pages** and creation year. Legal format, Privacy Policy format and Privacy Policy navigation have separate removable chips. Use Enter or Space to open a group, Tab to move between controls and Space to toggle a checkbox. Escape returns focus to the group button. Clicking or moving focus outside closes the dropdown.
+On desktop, use **Hero** and the grouped controls in the row below search. The row wraps on narrower screens. **Components** requires every checked component (Carousel, Accordion or CTA buttons). Accordion uses the existing `accordion` evidence. A section labelled `faq` alone does not qualify. **Mobile menu** groups type, opening edge, backdrop and header visibility. Open **More filters** (General on mobile) for **Legal pages** and creation year. Legal format, Privacy Policy format and Privacy Policy navigation have separate removable chips. Use Enter or Space to open a group, Tab to move between controls and Space to toggle a checkbox. Escape returns focus to the group button. Clicking or moving focus outside closes the dropdown.
 
 At 700px and below, **Filters** opens a full-screen dialog with collapsible General, Hero, Components, Carousel, Structure, Mobile menu, Header and Footer groups. Changes apply immediately. **Show N projects** returns to the grid. Closing with × or Escape also keeps changes. The reset and result buttons stay visible while the groups scroll.
 
-Group buttons show active selection counts. Remove individual filters using the chips below the toolbar. **Clear all** and **Reset filters** restore the default search, filters and sorting while preserving comparison selections. Resizing preserves the current filters.
+Group buttons show active selection counts. Remove individual filters using the chips between the toolbar and expanded panels. Opening **Carousel** closes **Structure** and vice versa, retaining both sets of criteria. The desktop count stays visible while scrolling through long panels. **Clear filters** keeps search and sorting. **Reset all** also clears search and restores newest first. Both preserve comparison selections. Resizing preserves the current filters.
 
 ### Filter by page structure
+
+In **Structure** and **Carousel**, select a numbered heading or press Enter or Space to collapse a requirement into a selection summary. Reopen it to edit. Adding a requirement folds previous rows and focuses the first new field. Collapsed selections still filter results.
 
 Open **Structure** below the desktop toolbar or inside **Filters** on mobile. Choose a layout, grid column count, image placement or section purpose. Selections in one field are alternatives. All populated fields in a requirement must match the same section. **Add requirement** asks for another distinct section, in any order. Blank requirements have no effect.
 
@@ -331,8 +335,6 @@ Both outputs are Git-ignored. The command uses local Git trees and blobs at the 
 
 An unambiguous ID with supporting evidence and no detected gaps is `confirmed`. A weaker class or carousel link, missing expected evidence or unresolved imports can yield `partial`. Conflicting identities are `ambiguous` with candidate locations only. No identified root gives `unknown`. Confirmation does not guarantee exhaustive dependencies. Dynamic imports, computed selectors, generated markup, complex Sass, unconventional entry points and assets outside the scanned tree can escape detection.
 
-The eight-project pilot mapped HTML and styles for all 55 rows, scripts for 15 and assets for 46. No ambiguous identities appeared in this sample.
-
 ### Stage 30.2 — Private source references in match_sections
 
 The MCP server reads `discovery/section-sources-all.json` relative to the installation on each section query. To use a different v1 file, set an absolute path in the server environment. For example, in PowerShell run
@@ -350,7 +352,7 @@ For `confirmed` and `partial` mappings, `source` includes `state`, HTML paths wi
 {"state":"confirmed","html":[{"path":"src/partials/features.html","line":1,"endLine":85}],"styles":["src/scss/components/features.scss","src/scss/common/_base.scss"],"scripts":["src/js/features.js"],"assets":["src/img/sprite.svg"],"assetCount":1}
 ```
 
-The supplied full index covered 296 projects and 2,446 indexed rows including footers. Of these, 2,378 were confirmed, 55 partial and 13 ambiguous. The offline audit checked paths and line bounds at the indexed revisions. Those checks cannot establish complete dependency coverage.
+Path and line checks cannot establish complete dependency coverage.
 
 ### Experimental offline similarity
 
@@ -414,27 +416,6 @@ The JSON array contains project names, repository and deployment URLs, `score`, 
 The engine maximizes weighted agreement over distinct candidate blocks in order. It can skip extra blocks for free. A requested block that cannot be paired in the best sequence appears as `unaligned` and earns zero. Only explicit footer requests can use the footer. Unknown profile attributes and entirely unknown rows contribute no weight. Hero layout weighs 8, each block layout 6, menu type and components 5 apiece, each other menu field 2, columns and placement 3 each, legal format 2 and purpose 1. Names and page copy do not contribute.
 
 Scores are percentages of requested weight. Confirmed matches earn full credit, conflicts earn zero and unconfirmed metadata earns 35% as a heuristic. Coverage reports the percentage outside the unknown group. Projects with zero coverage are omitted. Ties favour coverage then repository name. The first ten results may include weak matches. Check the evidence before selecting a base. Scores measure requested structure and detected functionality, with no assessment of source quality, visual styling or the cost of removing extra sections.
-
-### Ten-project pilot
-
-The sample covers short and long sites, HTML, PDF and mixed documents, image-heavy games and a consulting site. Counts below were checked against rendered content blocks. The table reports desktop DOM hero layouts. All ten had fixed headers and successful open-menu captures.
-
-| Repository | Sections | Detected hero | Additional signals |
-| --- | ---: | --- | --- |
-| green-anchor | 5 | full-width | carousel |
-| unitnode | 6 | other | accordion |
-| amberbridge | 5 | full-width | accordion |
-| fieldvista | 6 | split | accordion, CTA |
-| openmeadow | 9 | centered | carousel, accordion |
-| ironmeadow | 6 | full-width | carousel |
-| consultana | 13 | centered | CTA |
-| honey-adventure | 10 | centered | accordion |
-| bounce-mania | 6 | full-width | carousel |
-| master-arc-force | 8 | full-width | accordion |
-
-Section counts agreed on 10/10 sites. The detector labelled 43 of 74 content blocks and all ten footers. The other 31 blocks include custom gameplay and business categories. Fieldvista has a separate image beside text. Unitnode achieves a visual split with a right-aligned background. Amber Bridge uses one cover image, so its visual composition stays unknown. Four projects used initialized Swiper instances and six had FAQ controls that changed state when clicked.
-
-Desktop review found 11 CTA placements. The original rules matched five. The revised rules matched three on Fieldvista and eight on Consultana, including the header store link, three plan buttons, a case-study link and a library link missed previously. The same two sites had CTAs in both runs. This small sample informed the rules and cannot establish catalogue-wide accuracy. Translated labels, late-rendered content, custom controls and artwork inside backgrounds remain limitations.
 
 ## Header filters and design preferences
 
@@ -512,7 +493,7 @@ Design matching shares up to four points across both footer widths. Each request
 
 ## Carousel filters and design preferences
 
-Open **Carousel** to select an exact project count or describe an instance. Start with role, content and the desktop and mobile layouts. Expand **Advanced controls and behavior** for each width to refine navigation, pagination and gestures. The choices come from current measurements for that width. Blank rows have no effect. Remove a requirement with its chip or reset the form. Expand **Carousels** in a landing preview or comparison to read each instance's paired measurements.
+Open **Carousel** to choose an exact carousel count, section role, slide content, state and fully visible slides. **Desktop advanced** and **Mobile advanced** start closed and summarize selected settings for partial slides, centering, controls and behavior. Choices come from current measurements for each width. Blank rows have no effect. Remove a requirement with its chip or reset the form. Expand **Carousels** in a preview or comparison to read paired measurements.
 
 Every condition in one requirement must hold on the same instance, including both widths. **Add carousel requirement** requires another distinct instance. Order is irrelevant. For example, the following query needs a carousel hidden on desktop with mobile dots and a separate pricing carousel.
 
@@ -593,9 +574,7 @@ The shared browser prepares each landing page in fresh desktop (1440 × 900) and
 - `content.width` excludes borders and padding. `left` and `right` measure each gutter from the viewport edge, in CSS pixels. `alignment` describes box position (full-width, center within 1 px, otherwise left or right by smaller gutter). The extractor follows structural containers and single in-flow wrappers, retaining separate title and body paths. A spanning picture alongside a dedicated content wrapper is treated as media. Conflicting path bounds, transforms and overflow outside the viewport can leave content null. Wrapper conventions and decorative siblings can affect selection. Individual text lines and carousel slides may be narrower.
 - Optional `staticTracks` stores evidence for already-static Swiper instances from current carousel analysis. Each track retains its carousel `id`, source `sectionIndex` and visible slide boxes in DOM order. Slide `x` and `y` are offsets from the wrapper, with `width` and `height` in CSS pixels. Rows can be examined without replaying the carousel. Hidden slides and unresolved roots are skipped. An empty array means no boxes were retained. Missing evidence (including the eight reused pilot pairs) does not trigger a refresh or establish a layout classification.
 
-The eight Stage 28.1 pairs were promoted from the ignored pilot report without a browser visit. Stage 28.3 subsequently added only the nine missing static desktop tracks. The report is no longer required. Wideharborcrest Contact retains different title/body widths on desktop (1200/1440) and mobile (343/375), with null summary content.
-
-The initial backfill reached 296 current projects after 288 new measurements and 10 successful retries in about 13 min 45 s. The final dry run queued zero. Of 5,484 regions, 5,358 have a single effective width. The remaining 124 sections have conflicting paths and two header observations have transforms. Fourteen mobile sections lack an unambiguous index. New visits captured 737 slide boxes across 167 static track observations. No layout classifications changed.
+The pilot report is no longer required. Conflicting content paths, transforms and ambiguous section identities can leave measurements or links null.
 
 ## Stage 22.2 — Carousel geometry pilot
 
@@ -617,7 +596,7 @@ The example uses PowerShell 7. The runner accepts one UTF-8 report containing 1�
 - The extractor intersects slide rectangles with clipping ancestors and the horizontal viewport. It counts whole boxes within one CSS pixel, deduplicating loop copies with the same Swiper index. A partial neighbor must expose at least four pixels and 4% of its width. Vertical clipping can reduce the full count without adding a left or right neighbor. `centered` compares the active slide midpoint to the rail midpoint within 1% of rail width or two pixels, whichever is greater. Static layouts have no active centering result.
 - Controls are measured before repositioning. For eligible horizontal rails with at least three snaps, the extractor temporarily selects an interior snap at zero duration and restores the starting index. It leaves loop tracks and wrapped layouts in place. A saved first slide can show a preview on one side where an interior slide shows both.
 - Candidate paths are scoped to the instance or enclosing section. Transparent controls are excluded. Arrow arrangement requires two visible buttons. Flanking requires arrows on the same row as the indicators. Pagination uses rendered shape, contents, alignment and active versus inactive CSS. Compact square indicators count as dots, elongated marks as bars and SVG icons as custom. A missing active comparison stays unknown. Controls created outside the known source paths may be missed.
-- Null also covers inapplicable fields. The geometry command leaves behavior unverified. See `PROGRESS.md` for the pilot's field-level review.
+- Null also covers inapplicable fields. The geometry command leaves behavior unverified. See [Stage 22.2 in the history](docs/HISTORY.md#stage-222) for the pilot's field-level review.
 
 ## Stage 22.3 — Carousel behavior pilot
 
@@ -650,13 +629,13 @@ npm run carousel-index -- neonflare midoutline
 npm run carousel-index -- neonflare --force
 ```
 
-The PowerShell command for the remaining backfill is
+To index the current queue in PowerShell, run
 
 ```powershell
 npm run carousel-index -- --all
 ```
 
-This updates `public/data/catalogue.json` locally. The Stage 22.4 dry run queued 267 projects, including 165 with cached desktop carousel evidence. Allow roughly 8–15 minutes on the pilot machine. The estimate extrapolates from 46 seconds for 15 projects with 31 instances. Network latency, newly discovered mobile-only sections and autoplay timers affect the duration. Run the dry run again after indexing to see pending work.
+This updates `public/data/catalogue.json` locally. Run the dry run again after indexing to see pending work.
 
 ### Freshness and interpretation
 
@@ -871,7 +850,7 @@ Sync now queues pending Privacy captures automatically after legal analysis. To 
 npm.cmd run screenshots -- --privacy --all
 ```
 
-Append `--dry-run` to count jobs without launching Chromium or writing files. Stage 19.4 verified 272 HTML captures, 24 skipped PDFs and zero pending captures.
+Append `--dry-run` to count jobs without launching Chromium or writing files.
 
 The CLI prints `[current/total] owner/name` before each attempt, saves after each project, and reports failed names and a nonzero exit code on capture failures. Rerun the same command after interruptions or failures. Completed views are skipped. A zero queue indicates no pending eligible captures, not visual verification. The `--all` option cannot be combined with names or `--force`.
 
@@ -965,42 +944,3 @@ Use these values in the web dropdown, CLI `--mobile-menu-backdrop` and MCP `sear
 The detector samples a single viewport after settling. Animated backgrounds, stacking contexts, clipped layers, non-interactive elements and transformed pseudo-elements can make the result uncertain. Screenshots alone cannot prove the DOM structure.
 
 Header visibility samples nine points on the original header after opening, excluding menu descendants. A partly exposed header can count when controls or branding remain visible. A narrow ambiguous strip yields null. Hit testing can miss transparent or non-interactive layers.
-
-### Expanded pilot results
-
-Reviewed the saved 296-project menu contact sheet. Rechecked the original ten and added twenty across visual patterns. The following are the additional projects.
-
-| Type | Additional projects |
-| --- | --- |
-| Dropdown | unitnode, goldenform, silentwindow, coregamehub, globity |
-| Fullscreen | brandriver, growlix, maxtrix |
-| Drawer | softmotionway, gamerloo, mentaium |
-| Partial drawer | eco-byte-io, idleka, claruno, color-rush-mania, eventqela, master-arc-force |
-| Popover | marketingze, eventtoxi |
-| Modal | line-puzzle |
-
-Manual review of saved views agreed with 20/20 additional and 30/30 combined type labels. These examples informed the rules, so this measures agreement on the pilot. It cannot estimate accuracy across the other 266 projects. Direction was measurable for 13 (11 right, 2 from below). Backdrop was confirmed for one, undetected for 23 and unknown for six. Paired closed/open review gave 24 visible headers, two hidden and four unresolved. Static screenshots cannot independently establish motion or layer structure. The pilot included no observed left or top origins.
-
-### Full catalogue verification
-
-All 296 current records have a known menu type. The snapshot contains 158 fullscreen menus, 121 dropdowns, 7 partial drawers, 5 drawers, 4 popovers and 1 modal. No classification required a retry.
-
-| Measurement | Recorded values | Unknown |
-| --- | --- | ---: |
-| Opening origin | 59 right, 4 bottom, 1 top, 0 left | 232 |
-| Separate backdrop | 1 present, 136 absent, 158 not applicable | 1 |
-| Original header | 224 visible, 67 hidden | 5 |
-
-### Backdrop pilot
-
-The pilot reviewed paired saved screenshots and rendered DOM layers for 20 projects across all six types. All 16 sampled negative records remained absent. Four of these used blur on the menu itself (openmeadow, megacorezen, autospoton and match-xise). Only line-puzzle had a separate painted wrapper. Brightcanvas, growlix and clickorizon covered the viewport, making an outside backdrop inapplicable.
-
-The other sampled negatives were goldenform, silentwindow, coregamehub, quietcrest, goldenframe, neonjack, windledger, softmotionway, fast-zoneer, mentaium, match-mania and marketingze.
-
-### Final backdrop verification
-
-All 296 projects have an explicit `backdropStatus`. The web, CLI and MCP filters agree on all four groups. Only `line-puzzle` has a separate painted backdrop. The 136 absent results include panels that blur their own backgrounds. All 158 fullscreen menus have no sampled outside region and are classified as not applicable.
-
-The remaining project, `logicvia`, has a 375 x 739 dropdown at (8, 75) in a 390 x 844 viewport. Every sampled point falls inside the panel. Its status changed from a legacy negative to unknown because there is insufficient evidence to confirm absence. Unknown is a completed result. Check for a missing status field when selecting projects to retry.
-
-Paired screenshot and rendered DOM checks covered 16 projects across all menu types and statuses. The verification established coverage and filter consistency. The small number of positive examples limits conclusions about accuracy on other sites.

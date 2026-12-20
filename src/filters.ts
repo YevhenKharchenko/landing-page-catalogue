@@ -46,7 +46,10 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
   const body = dialog.querySelector('#filter-body')!
   const show = dialog.querySelector<HTMLButtonElement>('#show-results')!
   const open = form.querySelector<HTMLButtonElement>('#filters')!
-  const sort = form.querySelector('#sort')!
+  const toolbar = form.querySelector('.toolbar')!
+  const sort = form.querySelector<HTMLSelectElement>('#sort')!
+  const clear = form.querySelector<HTMLButtonElement>('#clear-filters')!
+  const reset = form.querySelector<HTMLButtonElement>('#reset-all')!
   const search = form.querySelector<HTMLInputElement>('[type=search]')!
   const chips = form.querySelector<HTMLElement>('#chips')!
   const carousel = setupCarousels(form, projects, refresh)
@@ -62,13 +65,19 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
     const toggle = group.querySelector('button')!
     const panel = document.getElementById(toggle.getAttribute('aria-controls')!)!
     const title = toggle.textContent
+    const large = group.id === 'carousel-group' || group.id === 'structure-group'
     const inputs = [...panel.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')]
     function expand(expanded: boolean) {
       toggle.setAttribute('aria-expanded', String(expanded))
       panel.hidden = !expanded
     }
     toggle.onclick = event => {
+      if (large && panel.hidden) {
+        structure.closeChoices()
+        for (const other of groups) if (other.large) other.expand(false)
+      }
       expand(panel.hidden === true)
+      alignDropdowns()
       if (group.id === 'carousel-group' && !panel.hidden && !mobile.matches && !event.detail) {
         panel.querySelector('select')!.focus()
       }
@@ -83,13 +92,24 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
       }
     }
     if (group.id === 'carousel-group') panel.onkeydown = group.onkeydown
-    return { group, panel, toggle, title, inputs, expand }
+    return { group, panel, toggle, title, inputs, expand, large }
   })
+
+  // A wrapped trigger can land at either edge of the toolbar.
+  function alignDropdowns() {
+    if (mobile.matches) return
+    for (const { group, panel, large } of groups) {
+      if (!large && !panel.hidden && group.id !== 'hero-group') {
+        panel.classList.toggle('align-left', group.getBoundingClientRect().right < panel.offsetWidth)
+      }
+    }
+  }
+  window.addEventListener('resize', alignDropdowns)
 
   function dismiss(event?: Event) {
     if (mobile.matches) return
-    for (const { group, expand } of groups) {
-      if (group.id !== 'hero-group' && group.id !== 'structure-group' && group.id !== 'carousel-group' && !group.contains(event?.target as Node | null)) expand(false)
+    for (const { group, expand, large } of groups) {
+      if (group.id !== 'hero-group' && !large && !group.contains(event?.target as Node | null)) expand(false)
     }
   }
   document.addEventListener('pointerdown', dismiss)
@@ -104,15 +124,15 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
   function positionGroups() {
     if (dialog.open) dialog.close()
     structure.closeChoices()
-    for (const { group, panel, expand } of groups) {
-      if (group.id === 'structure-group' || group.id === 'carousel-group') {
+    for (const { group, panel, expand, large } of groups) {
+      if (large) {
         if (mobile.matches) group.append(panel)
-        else chips.parentElement!.before(panel)
+        else chips.parentElement!.after(panel)
       }
       if (mobile.matches) {
         if (group.id === 'more-group') body.prepend(group)
         else body.append(group)
-      } else sort.before(group)
+      } else toolbar.append(group)
       expand(!mobile.matches && group.id === 'hero-group')
     }
     updateLabels()
@@ -138,8 +158,8 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
   function updateLabels() {
     chips.replaceChildren()
     let count = 0
-    for (const { inputs, group, title, toggle } of groups) {
-      if (group.id === 'structure-group' || group.id === 'carousel-group') {
+    for (const { inputs, group, title, toggle, large } of groups) {
+      if (large) {
         const summaries = group.id === 'carousel-group' ? carousel.summaries() : structure.summaries()
         count += summaries.length
         toggle.textContent = summaries.length ? title + ' (' + summaries.length + ')' : title
@@ -162,12 +182,22 @@ export function setupFilters(form: HTMLFormElement, projects: Project[], refresh
     }
     open.querySelector('span')!.textContent = count ? 'Filters (' + count + ')' : 'Filters'
     if (search.value.trim()) addChip('Search · ' + search.value.trim(), () => { search.value = '' })
-    chips.parentElement!.hidden = !chips.childElementCount
+    clear.hidden = !count
+    reset.hidden = !search.value && sort.selectedIndex === 0
+    chips.parentElement!.hidden = clear.hidden && reset.hidden
+    alignDropdowns()
   }
 
   positionGroups()
   form.onsubmit = event => event.preventDefault()
   form.oninput = refresh
+  clear.onclick = () => {
+    const query = search.value
+    const order = sort.value
+    form.reset()
+    search.value = query
+    sort.value = order
+  }
   form.onreset = () => {
     carousel.clear()
     structure.clear()

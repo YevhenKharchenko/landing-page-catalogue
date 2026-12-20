@@ -8,145 +8,143 @@
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap bar">
-        <strong>
-          <svg width="36" height="32" viewBox="0 0 36 32" fill="#f46031" aria-hidden="true">
-            <path d="M0 27 8 5h7L7 27zm10 0 8-22h7l-8 22zm10 0 8-22h7l-8 22z"/>
-          </svg>
-          Page Index
-        </strong>
-        <a href="%BASE_URL%data/catalogue.json">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
-          </svg>
-          View JSON
-        </a>
-      </div>
-    </header>
-    <main class="wrap">
-      <h1>Landing pages <span id="count" aria-live="polite"></span></h1>
-      <form>
-        <fieldset class="toolbar" disabled>
-        <label class="search">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
-          </svg>
-          <input type="search" aria-label="Search repositories" placeholder="Search repositories…" />
-        </label>
-        <button type="button" id="filters" aria-haspopup="dialog" aria-controls="filter-dialog">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M2 7h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>
-          </svg>
-          <span>Filters</span>
-        </button>
-        <div class="filter-group" id="hero-group">
-          <button type="button" class="toggle" aria-controls="hero-options" aria-expanded="false">Hero</button>
-          <div id="hero-options">
-            <select id="layout" aria-label="Hero layout" data-chip="Hero"><option value="">All hero layouts</option></select>
-          </div>
-        </div>
-        <div class="filter-group">
-          <button type="button" class="toggle" id="component" aria-expanded="false" aria-controls="component-options">Components</button>
-          <div id="component-options" role="group" aria-label="Required components" hidden>
-            <label><input type="checkbox" value="carousel">Carousel</label>
-            <label><input type="checkbox" value="accordion">Accordion</label>
-            <label><input type="checkbox" value="cta">CTA buttons</label>
-          </div>
-        </div>
-        <div class="filter-group" id="carousel-group">
-          <button type="button" class="toggle" id="carousel-toggle" aria-controls="carousel-panel" aria-expanded="false">Carousel</button>
-        </div>
-        <div class="filter-group" id="structure-group">
-          <button type="button" class="toggle" id="structure-toggle" aria-controls="structure-panel" aria-expanded="false">Structure</button>
-        </div>
-        <div class="filter-group" id="menu-group">
-          <button type="button" class="toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-options">Mobile menu</button>
-          <div id="menu-options" class="fields" hidden>
-            <label>Menu type
-              <select id="mobile-menu-type" data-chip="Menu"><option value="">All mobile menus</option></select>
+    <form>
+      <fieldset class="browse" disabled>
+        <header>
+          <div class="wrap bar">
+            <h1>
+              <svg width="36" height="32" viewBox="0 0 36 32" fill="#f46031" aria-hidden="true">
+                <path d="M0 27 8 5h7L7 27zm10 0 8-22h7l-8 22zm10 0 8-22h7l-8 22z"/>
+              </svg>
+              Page Index
+              <span class="visually-hidden">Landing pages</span>
+            </h1>
+            <span role="status" aria-atomic="true"><span id="count"></span><span class="visually-hidden"> projects</span></span>
+            <label class="search">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+              </svg>
+              <input type="search" aria-label="Search repositories" placeholder="Search repositories…" />
             </label>
-            <label>Opening edge
-              <select id="menu-direction" data-chip="Edge"><option value="">Any opening edge</option></select>
-            </label>
-            <label>Backdrop
-              <select id="menu-backdrop" data-chip="Backdrop">
-                <option value="">Any backdrop</option>
-                <option value="present">Present</option>
-                <option value="absent">Absent</option>
-                <option value="unknown">Unknown</option>
-                <option value="not-applicable">Not applicable</option>
-              </select>
-            </label>
-            <label>Header with menu open
-              <select id="menu-header" data-chip="Header">
-                <option value="">Any header</option><option value="true">Visible</option><option value="false">Hidden</option>
-              </select>
-            </label>
+            <select id="sort" aria-label="Sort projects">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="az">Name A–Z</option>
+              <option value="za">Name Z–A</option>
+            </select>
+            <button type="button" id="filters" aria-haspopup="dialog" aria-controls="filter-dialog">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M2 7h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>
+              </svg>
+              <span>Filters</span>
+            </button>
           </div>
-        </div>
-        <div class="filter-group" id="header-group">
-          <button type="button" class="toggle" id="header-toggle" aria-expanded="false" aria-controls="header-options">Header</button>
-          <div id="header-options" class="fields" hidden></div>
-        </div>
-        <div class="filter-group" id="footer-group">
-          <button type="button" class="toggle" id="footer-toggle" aria-expanded="false" aria-controls="footer-options">Footer</button>
-          <div id="footer-options" class="fields" hidden></div>
-        </div>
-        <div class="filter-group" id="more-group">
-          <button type="button" class="toggle" id="more-toggle" aria-expanded="false" aria-controls="more-options">More filters</button>
-          <div id="more-options" class="fields" hidden>
-            <fieldset class="legal-fields">
-              <legend>Legal pages</legend>
-              <label>Legal format
-                <select id="legal" data-chip="Legal"><option value="">All legal formats</option></select>
-              </label>
-              <label>Privacy Policy format
-                <select id="privacy-format" data-chip="Privacy format"><option value="">Any format</option></select>
-              </label>
-              <label>Privacy Policy navigation
-                <select id="privacy-navigation" data-chip="Privacy navigation">
-                  <option value="">Any navigation</option>
-                  <option value="full">Full header</option>
-                  <option value="return-only">Return only</option>
-                  <option value="not-applicable">Not applicable (PDF)</option>
-                  <option value="unknown">Unknown</option>
-                </select>
-              </label>
-            </fieldset>
-            <label>Creation year
-              <select id="year" data-chip="Year"><option value="">All years</option></select>
-            </label>
+        </header>
+        <div class="wrap">
+          <div class="toolbar">
+            <div class="filter-group" id="hero-group">
+              <button type="button" class="toggle" aria-controls="hero-options" aria-expanded="false">Hero</button>
+              <div id="hero-options">
+                <select id="layout" aria-label="Hero layout" data-chip="Hero"><option value="">Hero</option></select>
+              </div>
+            </div>
+            <div class="filter-group">
+              <button type="button" class="toggle" id="component" aria-expanded="false" aria-controls="component-options">Components</button>
+              <div id="component-options" role="group" aria-label="Required components" hidden>
+                <label><input type="checkbox" value="carousel">Carousel</label>
+                <label><input type="checkbox" value="accordion">Accordion</label>
+                <label><input type="checkbox" value="cta">CTA buttons</label>
+              </div>
+            </div>
+            <div class="filter-group" id="carousel-group">
+              <button type="button" class="toggle" id="carousel-toggle" aria-controls="carousel-panel" aria-expanded="false">Carousel</button>
+            </div>
+            <div class="filter-group" id="structure-group">
+              <button type="button" class="toggle" id="structure-toggle" aria-controls="structure-panel" aria-expanded="false">Structure</button>
+            </div>
+            <div class="filter-group" id="menu-group">
+              <button type="button" class="toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-options">Mobile menu</button>
+              <div id="menu-options" class="fields" hidden>
+                <label>Menu type
+                  <select id="mobile-menu-type" data-chip="Menu"><option value="">All mobile menus</option></select>
+                </label>
+                <label>Opening edge
+                  <select id="menu-direction" data-chip="Edge"><option value="">Any opening edge</option></select>
+                </label>
+                <label>Backdrop
+                  <select id="menu-backdrop" data-chip="Backdrop">
+                    <option value="">Any backdrop</option>
+                    <option value="present">Present</option>
+                    <option value="absent">Absent</option>
+                    <option value="unknown">Unknown</option>
+                    <option value="not-applicable">Not applicable</option>
+                  </select>
+                </label>
+                <label>Header with menu open
+                  <select id="menu-header" data-chip="Header">
+                    <option value="">Any header</option><option value="true">Visible</option><option value="false">Hidden</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="filter-group" id="header-group">
+              <button type="button" class="toggle" id="header-toggle" aria-expanded="false" aria-controls="header-options">Header</button>
+              <div id="header-options" class="fields" hidden></div>
+            </div>
+            <div class="filter-group" id="footer-group">
+              <button type="button" class="toggle" id="footer-toggle" aria-expanded="false" aria-controls="footer-options">Footer</button>
+              <div id="footer-options" class="fields" hidden></div>
+            </div>
+            <div class="filter-group" id="more-group">
+              <button type="button" class="toggle" id="more-toggle" aria-expanded="false" aria-controls="more-options">More filters</button>
+              <div id="more-options" class="fields" hidden>
+                <fieldset class="legal-fields">
+                  <legend>Legal pages</legend>
+                  <label>Legal format
+                    <select id="legal" data-chip="Legal"><option value="">All legal formats</option></select>
+                  </label>
+                  <label>Privacy Policy format
+                    <select id="privacy-format" data-chip="Privacy format"><option value="">Any format</option></select>
+                  </label>
+                  <label>Privacy Policy navigation
+                    <select id="privacy-navigation" data-chip="Privacy navigation">
+                      <option value="">Any navigation</option>
+                      <option value="full">Full header</option>
+                      <option value="return-only">Return only</option>
+                      <option value="not-applicable">Not applicable (PDF)</option>
+                      <option value="unknown">Unknown</option>
+                    </select>
+                  </label>
+                </fieldset>
+                <label>Creation year
+                  <select id="year" data-chip="Year"><option value="">All years</option></select>
+                </label>
+              </div>
+            </div>
           </div>
-        </div>
-        <select id="sort" aria-label="Sort projects">
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="az">Name A–Z</option>
-          <option value="za">Name Z–A</option>
-        </select>
-        </fieldset>
-        <div id="carousel-panel" role="region" aria-label="Carousel" hidden>
-          <div class="structure-bar"><strong>Project carousels</strong></div>
-          <p class="structure-help">Each requirement needs a different carousel. Desktop and mobile settings apply to the same carousel. Blank requirements are ignored.</p>
-          <div id="carousel-list"></div>
-          <button type="button">+ Add carousel requirement</button>
-        </div>
-        <div id="structure-panel" role="region" aria-label="Structure" hidden>
-          <div class="structure-bar">
-            <strong>Page sections</strong>
-            <label>Min <input id="min-sections" type="number" min="0" inputmode="numeric" placeholder="Any" aria-label="Minimum page sections" aria-describedby="range-error" /></label>
-            <label>Max <input id="max-sections" type="number" min="0" inputmode="numeric" placeholder="Any" aria-label="Maximum page sections" aria-describedby="range-error" /></label>
-            <button type="button" id="clear-structure">Clear structure</button>
+          <div id="active-filters" role="group" aria-label="Active filters" hidden>
+            <div id="chips"></div>
+            <button type="button" id="clear-filters">Clear filters</button>
+            <button type="reset" id="reset-all">Reset all</button>
           </div>
-          <p id="range-error" role="alert"></p>
-          <p class="structure-help">Section counts include the hero and exclude the footer. Both limits are inclusive. Each requirement needs a different section. Choices within a field mean “or”. Columns imply a card grid.</p>
-          <div id="requirements"></div>
-          <button type="button" id="add-requirement">+ Add requirement</button>
-        </div>
-        <div id="active-filters" role="group" aria-label="Active filters" hidden>
-          <div id="chips"></div>
-          <button type="reset" id="clear-filters">Clear all</button>
+          <div id="carousel-panel" role="region" aria-label="Carousel" hidden>
+            <div class="structure-bar"><strong>Project carousels</strong></div>
+            <p class="structure-help">Both views apply to one carousel. Each additional requirement needs a different carousel.</p>
+            <div id="carousel-list"></div>
+            <button type="button">+ Add carousel requirement</button>
+          </div>
+          <div id="structure-panel" role="region" aria-label="Structure" hidden>
+            <div class="structure-bar">
+              <strong>Page sections</strong>
+              <label>Min <input id="min-sections" type="number" min="0" inputmode="numeric" placeholder="Any" aria-label="Minimum page sections" aria-describedby="range-error" /></label>
+              <label>Max <input id="max-sections" type="number" min="0" inputmode="numeric" placeholder="Any" aria-label="Maximum page sections" aria-describedby="range-error" /></label>
+              <button type="button" id="clear-structure">Clear structure</button>
+            </div>
+            <p id="range-error" role="alert"></p>
+            <p class="structure-help">Section counts include the hero and exclude the footer. Both limits are inclusive. Each requirement needs a different section. Choices within a field mean “or”. Columns imply a card grid.</p>
+            <div id="requirements"></div>
+            <button type="button" id="add-requirement">+ Add requirement</button>
+          </div>
         </div>
         <dialog id="filter-dialog" aria-labelledby="filter-title">
           <div class="filter-heading">
@@ -155,11 +153,13 @@
           </div>
           <div id="filter-body"></div>
           <div class="filter-actions">
-            <button type="reset">Reset filters</button>
+            <button type="reset">Reset all</button>
             <button type="button" id="show-results" aria-live="polite">Show projects</button>
           </div>
         </dialog>
-      </form>
+      </fieldset>
+    </form>
+    <main class="wrap">
       <div>
         <ul></ul>
         <section role="status">

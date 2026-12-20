@@ -1,6 +1,7 @@
 import { currentAnalysis, placements, sectionKinds, sections } from '../core/analysis.ts'
 import type { SectionConstraint, StructuralFilters } from '../core/browse.ts'
 import type { Project } from '../core/catalogue.ts'
+import { requirementEditor } from './requirement.ts'
 
 function label(value: string | number) {
   if (value === 'split-text-image') return 'Split text/image'
@@ -117,18 +118,15 @@ export function setupStructure(form: HTMLFormElement, projects: Project[], refre
 
   const rows: ReturnType<typeof requirement>[] = []
   function requirement() {
-    const element = document.createElement('div')
-    element.className = 'requirement'
-    element.setAttribute('role', 'group')
-    const heading = document.createElement('b')
-    const remove = document.createElement('button')
-    remove.type = 'button'
-    remove.textContent = 'Remove'
+    const { box: element, summary, describe, remove } = requirementEditor()
+    element.classList.add('requirement')
     const layout = picker('Layout', sectionKinds.filter(k => k !== 'unknown'))
     const grid = picker('Grid columns', [...columns].sort((a, b) => a - b))
     const image = picker('Image placement', placements)
     const purpose = picker('Section purpose', sections.filter(k => k !== 'unknown' && k !== 'footer'))
-    element.append(heading, remove, layout.field, grid.field, image.field, purpose.field)
+    const fields = document.createElement('div')
+    fields.append(purpose.field, layout.field, grid.field, image.field)
+    element.append(fields)
     list.append(element)
     function read(): SectionConstraint {
       const layouts = layout.selected(grid.boxes.some(box => box.checked) ? 'Card grid (implied)' : 'Any')
@@ -149,7 +147,7 @@ export function setupStructure(form: HTMLFormElement, projects: Project[], refre
       refresh()
       next.focus()
     }
-    return { element, heading, remove, read, discard, focus: () => layout.button.focus() }
+    return { element, describe, remove, read, discard, focus: () => (element.open ? purpose.button : summary).focus() }
   }
 
   function clearRange() {
@@ -168,6 +166,7 @@ export function setupStructure(form: HTMLFormElement, projects: Project[], refre
     refresh()
   }
   add.onclick = () => {
+    for (const item of rows) item.element.open = false
     const row = requirement()
     rows.push(row)
     refresh()
@@ -197,11 +196,9 @@ export function setupStructure(form: HTMLFormElement, projects: Project[], refre
     const constraints: SectionConstraint[] = []
     rows.forEach((row, i) => {
       const name = 'Requirement ' + (i + 1)
-      row.heading.textContent = name
-      row.element.setAttribute('aria-label', name)
-      row.remove.setAttribute('aria-label', 'Remove ' + name)
       const constraint = row.read()
       const text = requirementSummary(constraint)
+      row.describe(name, text)
       row.remove.hidden = rows.length === 1 && !text
       if (!text) return
       constraints.push(constraint)
