@@ -9,6 +9,7 @@ import { analyse } from './analyse.ts'
 import { menus } from './menus.ts'
 import { analyseLegal } from './legal.ts'
 import { analyseHeaders } from './headers.ts'
+import { analyseContainers } from './containers.ts'
 import { analyseFooters } from './footers.ts'
 import { analyseCarousels } from './carousel-index.ts'
 
@@ -110,6 +111,8 @@ async function main() {
     if (old?.footerAnalysisPending) entry.footerAnalysisPending = true
     if (old?.carouselAnalysis) entry.carouselAnalysis = old.carouselAnalysis
     if (old?.carouselAnalysisPending) entry.carouselAnalysisPending = true
+    if (old?.containerAnalysis) entry.containerAnalysis = old.containerAnalysis
+    if (old?.containerAnalysisPending) entry.containerAnalysisPending = true
     if (!old?.analysis || old.analysisPending) entry.analysisPending = true
     projects.set(key, entry)
     ready.add(key)
@@ -127,11 +130,12 @@ async function main() {
   const headerFailures = await analyseHeaders(catalogue, eligible)
   const footerFailures = await analyseFooters(catalogue, eligible)
   const carouselFailures = await analyseCarousels(catalogue, eligible)
+  const containerFailures = await analyseContainers(catalogue, eligible)
   console.log(JSON.stringify({ ...report.summary, inspected: changed.length, skipped, failed,
     captureFailures, analysisFailures, menuFailures, legalFailures, privacyCaptureFailures, headerFailures, footerFailures,
-    carouselFailures, published: projects.size }))
+    carouselFailures, containerFailures, published: projects.size }))
   if (partial || failed || captureFailures || analysisFailures || menuFailures || legalFailures || privacyCaptureFailures
-    || headerFailures || footerFailures || carouselFailures) {
+    || headerFailures || footerFailures || carouselFailures || containerFailures) {
     process.exitCode = 2
   }
 }

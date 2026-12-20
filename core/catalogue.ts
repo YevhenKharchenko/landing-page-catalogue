@@ -2,6 +2,7 @@ import { isAnalysis, type Analysis } from './analysis.ts'
 import { isCarouselAnalysis, type CarouselAnalysis } from './carousel.ts'
 import { isHeaderView, type HeaderAnalysis } from './header.ts'
 import { isFooterView, type FooterAnalysis } from './footer.ts'
+import { isContainerView, type ContainerAnalysis } from './container.ts'
 
 export interface CatalogueConfig {
   schemaVersion: 1
@@ -46,6 +47,8 @@ export interface LegalAnalysis {
 }
 
 export interface Project {
+  containerAnalysis?: ContainerAnalysis
+  containerAnalysisPending?: true
   carouselAnalysis?: CarouselAnalysis
   carouselAnalysisPending?: true
   footerAnalysis?: FooterAnalysis
@@ -168,7 +171,9 @@ function isProject(value: unknown): value is Project {
   if (!isRecord(value) || !isFullName(value.fullName)) return false
   if (value.carouselAnalysis !== undefined && !isCarouselAnalysis(value.carouselAnalysis)) return false
   if (value.carouselAnalysisPending !== undefined && value.carouselAnalysisPending !== true) return false
-  for (const [analysis, validView] of [[value.headerAnalysis, isHeaderView], [value.footerAnalysis, isFooterView]] as const) {
+  if (value.containerAnalysisPending !== undefined && value.containerAnalysisPending !== true) return false
+  for (const [analysis, validView] of [[value.headerAnalysis, isHeaderView], [value.footerAnalysis, isFooterView],
+    [value.containerAnalysis, isContainerView]] as const) {
     if (analysis !== undefined && (!isRecord(analysis) || typeof analysis.version !== 'number'
       || !Number.isSafeInteger(analysis.version) || analysis.version < 1 || !isWebUrl(analysis.url)
       || typeof analysis.revision !== 'string' || !analysis.revision.trim()

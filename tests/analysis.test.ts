@@ -73,7 +73,7 @@ test('ordered blocks, split layout, component evidence and uncertain values', as
     <section id="faq"><details><summary>Why?</summary>Because</details></section>
     <section class="cookie-banner">Cookies</section><section hidden>Hidden</section>
     <section>Unclassified</section></main><footer>End</footer>`)
-  const result = await page.evaluate(measure)
+  const result = await measure(page)
   assert.equal(result.sectionCount, 4)
   assert.deepEqual(result.sections, ['hero', 'features', 'faq', 'unknown', 'footer'])
   assert.equal(result.heroLayout, 'split')
@@ -82,7 +82,7 @@ test('ordered blocks, split layout, component evidence and uncertain values', as
   assert.equal(result.sectionLayouts[2].layout, 'accordion')
   assert.deepEqual(result.components, { carousel: null, accordion: true, 'sticky header': true, cta: null })
   await page.setContent('<main><section><h2>About us</h2></section></main>')
-  assert.equal((await page.evaluate(measure)).heroLayout, 'unknown')
+  assert.equal((await measure(page)).heroLayout, 'unknown')
 })
 
 test('structural layouts follow DOM order without needing semantic names', async t => {
@@ -104,7 +104,7 @@ test('structural layouts follow DOM order without needing semantic names', async
     <section style="display:flex"><canvas width="420" height="200"></canvas><p>Description</p></section>
     <section><p>Plain paragraph</p></section>
     </main>`)
-  const result = await page.evaluate(measure)
+  const result = await measure(page)
   assert.equal(result.heroBackground, true)
   assert.equal(result.heroLayout, 'full-width')
   assert.equal(result.heroVisualLayout, 'unknown')
@@ -124,12 +124,12 @@ test('CTA census includes styled actions and excludes navigation and controls', 
     <button aria-expanded="false">View menu</button><button disabled>Buy now</button>
     <button hidden>Download</button><button>Play slideshow?</button>
     <button aria-label="Next slide">View</button><div class="cookie"><button>Choose settings</button></div>`)
-  assert.equal((await page.evaluate(measure)).ctaCount, null)
+  assert.equal((await measure(page)).ctaCount, null)
   await page.setContent(`<header><a href="https://play.google.com/store/apps/details">Play Now</a></header>
     <main><a class="pricing-btn" href="#contact">Choose Your Plan</a>
     <button>View All Case Studies</button><button aria-label="Browse Full Library"></button>
     <input type="submit" value="Subscribe"></main>`)
-  assert.equal((await page.evaluate(measure)).ctaCount, 5)
+  assert.equal((await measure(page)).ctaCount, 5)
 })
 
 test('partial CSS background, flanking images and alternating rows use different placement evidence', async t => {
@@ -144,7 +144,7 @@ test('partial CSS background, flanking images and alternating rows use different
     </style><main><section class="hero"><h1>Start here</h1></section>
     <section>${image}<p>Text</p>${image}</section>
     <section style="display:block"><div>${image}<p>First</p></div><div><p>Second</p>${image}</div></section></main>`)
-  const result = await page.evaluate(measure)
+  const result = await measure(page)
   assert.equal(result.heroBackground, true)
   assert.equal(result.heroLayout, 'other')
   assert.equal(result.heroVisualLayout, 'split')

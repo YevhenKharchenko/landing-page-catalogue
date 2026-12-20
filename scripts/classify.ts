@@ -36,6 +36,8 @@ async function main() {
       if (old?.footerAnalysisPending) entry.footerAnalysisPending = true
       if (old?.carouselAnalysis) entry.carouselAnalysis = old.carouselAnalysis
       if (old?.carouselAnalysisPending) entry.carouselAnalysisPending = true
+      if (old?.containerAnalysis) entry.containerAnalysis = old.containerAnalysis
+      if (old?.containerAnalysisPending) entry.containerAnalysisPending = true
       if (old?.analysisPending || !old || old.lastIndexedRevision !== entry.lastIndexedRevision) entry.analysisPending = true
       return [entry]
     }

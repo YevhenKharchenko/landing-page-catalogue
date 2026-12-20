@@ -99,6 +99,30 @@
 
 ## Verification and limitations
 
+### Stage 28.2 — Incremental container geometry
+
+Promoted all eight validated pilot pairs without visits. Optional `containerAnalysis` v1 stores the original views with revision and deployment URL under each catalogue project. Classification preserves prior evidence. Sync runs after carousel indexing, reports `containerFailures` and retries missing, outdated or pending pairs. A failed visit retains the previous pair and sets `containerAnalysisPending`. Only a valid pair clears it.
+
+`npm run containers -- --all --dry-run` checks the queue without browser or writes. Omit `--dry-run` to refresh queued projects or replace `--all` with names for a limited run. Only named runs accept `--force`. New visits retain optional track-relative slide rectangles for already-static Swipers. The pilot lacks these rectangles. No responsive reclassification, ranking changes or screenshot refresh.
+
+**Backfill.** Eight batches of 36 projects used the shared three-worker Playwright runner (793.0 s). Ten pairs failed image loading. The incremental CLI retried only those ten in 31.9 s, all successful. Total measured run time was 824.9 s. All 296 pairs are current, zero pending, zero queued on the final dry run. Removing container fields reproduced the original catalogue data. All eight imported pairs exactly matched the pilot. The public JSON now occupies 17.93 MB (0.93 MB locally gzipped).
+
+**Coverage.** Each viewport has 296 headers, 2,150 sections and 296 footers. Effective width resolved for 2,674/2,742 desktop and 2,684/2,742 mobile regions. Across 32 projects, 67 desktop and 57 mobile sections have conflicting paths, and both mergecraft headers have transforms. All desktop sections linked. Duplicate IDs left 13 mobile links unresolved and line-puzzle had one unknown section without an ID.
+
+**Slide evidence.** Captured all 165 eligible desktop tracks (727 boxes) and both mobile tracks (10 boxes). Nine static desktop tracks in the pilot lack slide boxes because those projects were reused.
+
+**Verification.** Type checking and production build passed. Built and source JSON matched byte for byte. The initial suite run passed 126/127 including container validation, wrapping, changed URL, failed mobile refresh and pending retry checks. The web/CLI/MCP comparison reached the carousel toggle before catalogue initialization. Added a wait for rendered cards and verified keyboard focus on the production build with delayed data. Reran only the failed regression after the correction. It passed (1/1 in 33.4 s), confirming that carousel, header, footer and legal filters returned the same project names across all web, CLI and MCP pages.
+
+### Stage 28.1 — Container geometry pilot
+
+The pilot wrote eight named records to ignored `discovery/container-geometry.json`. Independent v1 records bind full name, indexed revision and deployment URL to prepared 1440 × 900 and 390 × 844 views. Each records header, detected sections and footer, rendered heights, wrapper paths, CSS background evidence, computed padding and effective content widths, alignment and viewport gutters. Desktop links require a current matching kind sequence. Mobile links use unique IDs or unambiguous known kinds.
+
+All 8 pairs succeeded. All 94 sections and 16 footers linked. Including 16 headers, 124/126 regions had one effective width. Wideharborcrest Contact kept both title/body paths (1200/1440 desktop, 343/375 mobile) with null summary content. Schemenode's desktop hero measured 1192 with 128/120 gutters. Digitalplainpro mobile About narrowed from the common 335 to 289. Nested wrappers, separate media and duplicate labels remain sources of uncertainty.
+
+All 16 saved WebPs matched the revision, URL and viewport width. Summed sections plus footer agreed with each image height within 1 px. Visually compared 12 saved header/hero crops and spot-checked rendered rectangles and padding on lowtrail, schemenode, digitalplainpro and wideharborcrest. These are same-sample checks. No screenshot regeneration, catalogue writes, sync integration or ranking changes.
+
+Verification passed 124/124 tests, TypeScript and the production build. The new browser fixture covers nested asymmetric gutters, full-width paint, spanning media, competing widths, transforms and a mobile-only index shift.
+
 ### Stage 27.4 — Screenshot retrieval validation record
 
 Across three independent screenshot-only validations, `match_design` retrieved **1/3** target implementations in its top five (digitalsector). `match_visual_family` retrieved **3/3** (digitalsector, schemenode and lowtrail). Implementation searches used the selected base as seed and excluded it. Scores across modes are not comparable. The README includes a reusable workflow and agent prompt.
@@ -587,6 +611,8 @@ Start offline with saved catalogue metadata. Assess visual structure and source 
 Treat absent FAQ or Privacy Policy sections as optional and distinguish absence from unknown evidence. Inventory missing measurements before proposing extraction or backfill. Evaluate whether family evidence improves base project selection and retrieval of individual reusable sections against user-confirmed examples.
 
 ## Proposed next stage
+
+Stage 28.3 (proposed) — Validate desktop grid versus mobile carousel evidence on linked sections, including wrapping and controls. Keep unresolved branches separate.
 
 Stage 22.7 (proposed) — Calibrate carousel preferences with additional design profiles and review unresolved interaction evidence.
 

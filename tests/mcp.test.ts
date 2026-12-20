@@ -101,6 +101,9 @@ test('carousel, header, footer and legal filters agree by full name across all w
   assertObject(response.structuredContent)
   assert.ok(Array.isArray(response.structuredContent.projects))
   assert.deepEqual(response.structuredContent.projects.map(p => p.fullName), names)
+  // The toggle is in the initial HTML. Its handlers are installed after
+  // fetching and validating the catalogue, before the first cards render.
+  await page.waitForSelector('li input')
   await page.focus('#carousel-toggle')
   await page.keyboard.press('Enter')
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('name')), 'carouselCount')

@@ -1,7 +1,8 @@
+import type { Page } from 'playwright'
 import type { Analysis, SectionLayout } from '../core/analysis.ts'
 
-// Playwright serializes this function into the desktop page. Keep helpers inside it.
-export async function measure() {
+// Keep the DOM nodes and helpers in the browser for either consumer.
+export function detectSections() {
   const all = (selector: string, root: ParentNode = document) => [...root.querySelectorAll(selector)]
   const visible = (el: Element) => {
     const rect = el.getBoundingClientRect()
@@ -34,6 +35,19 @@ export async function measure() {
     sections.push('footer')
   }
 
+  return { all, visible, blocks, sections, sectionCount, footer }
+}
+
+export async function measure(page: Page) {
+  const detected = await page.evaluateHandle(detectSections)
+  try {
+    return await detected.evaluate(measureStructure)
+  } finally {
+    await detected.dispose()
+  }
+}
+
+async function measureStructure({ all, visible, blocks, sections, sectionCount }: ReturnType<typeof detectSections>) {
   // Count aligned, similarly sized siblings, not the number of items in a list.
   function grid(block: Element) {
     for (const group of [block, ...all('ul,ol,div,[role=list]', block)]) {

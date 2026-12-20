@@ -11,6 +11,7 @@
     "sync": "node scripts/sync.ts",
     "menus": "node scripts/menus.ts",
     "analyse": "node scripts/analyse.ts",
+    "containers": "node scripts/containers.ts",
     "carousels": "node scripts/carousels.ts",
     "fingerprints": "node scripts/fingerprints.ts",
     "carousel-geometry": "node scripts/carousel-geometry.ts",

@@ -51,6 +51,7 @@ npm run dev
 | `npm run sync` | Discover repositories and refresh landing screenshots, structural analysis, mobile menus, legal analysis and Privacy captures incrementally |
 | `npm run menus -- repo-name` | Remeasure menus for 1–30 named projects, including current results |
 | `npm run analyse -- repo-name another-name` | Analyse selected deployments with Chromium, skipping current records |
+| `npm run containers -- --all --dry-run` | Count indexed projects needing container geometry. Omit `--dry-run` to refresh them |
 | `npm run legal -- --all` | Process missing, outdated or failed legal analyses only. Substitute repository names for `--all` to limit the selection |
 | `npm run catalogue -- search "split hero faq"` | Find projects matching every word |
 | `npm run catalogue -- match design-profile.json --json` | Rank up to ten reusable projects against a design |
@@ -491,6 +492,33 @@ The runner reads deployed HTML, inline JavaScript and directly linked scripts wi
 
 The supported pattern is a literal class or ID target, a single direct Swiper wrapper with static slides and a global Swiper constructor, Swiper import or the pilot's minified vendor alias with slide settings. Complex selectors, computed options, conflicting initializers and other libraries can remain unresolved. Custom control conventions are heuristic. The existing desktop component flag and section layouts remain independent.
 
+## Stage 28.2 — Incremental container geometry
+
+With Chromium installed as described in Local setup, select all indexed projects or supply 1–20 repository names or owner/name pairs. The following examples show a queue check, an incremental backfill, a named update and a forced refresh.
+
+```sh
+npm run containers -- --all --dry-run
+npm run containers -- --all
+npm run containers -- digitalsector schemenode
+npm run containers -- lowtrail --force
+```
+
+The CLI and sync write optional `containerAnalysis` pairs to `public/data/catalogue.json`. Both skip current records unless `containerAnalysisPending` is true. Named `--force` also refreshes current records. Add `--dry-run` to count jobs without visiting sites or saving data. The CLI rejects `--all --force` and empty selections. Run only one writer per checkout.
+
+The shared browser prepares each landing page in fresh desktop (1440 × 900) and mobile (390 × 844 touch) contexts. Both views must succeed and validate before replacement. Failures retain prior evidence, set the pending flag and produce exit code 2. Successful pairs clear the flag. Reclassification carries the pair and pending flag forward. The container command writes no images and does not refresh other analyses.
+
+### Reading container geometry v1
+
+- Each project's `containerAnalysis` has its own `version` (1), `revision` and `url`. All three must match the extractor, indexed revision and deployment URL for evidence to be current. A deployment can change independently of these keys.
+- `desktop` and `mobile` each contain the measured `viewport`, nullable `header` and `footer`, and visible `sections` in local DOM order. Each region records its DOM `id`, detected `kind`, rendered border-box `height`, nullable `content` and wrapper `paths`. The zero-based `sectionIndex` refers to current `analysis.sections` including the footer. Desktop requires agreement with the indexed kind sequence. Mobile requires a unique shared ID and matching kind, or a unique known kind when both IDs are absent. Unresolved links and headers use null. Repeated kinds alone cannot establish identity across widths.
+- Each path runs from region to content wrapper. Layers record `element`, rendered `borderWidth`, viewport-spanning `fullWidth`, CSS color/image background evidence and `computedPadding` on all four sides. Padding is resolved CSS in pixels, separate from measured dimensions. Source declarations, vertical margins and painted pixel coverage are not inferred. Background evidence excludes pseudo-elements and separate media.
+- `content.width` excludes borders and padding. `left` and `right` measure each gutter from the viewport edge, in CSS pixels. `alignment` describes box position (full-width, center within 1 px, otherwise left or right by smaller gutter). The extractor follows structural containers and single in-flow wrappers, retaining separate title and body paths. A spanning picture alongside a dedicated content wrapper is treated as media. Conflicting path bounds, transforms and overflow outside the viewport can leave content null. Wrapper conventions and decorative siblings can affect selection. Individual text lines and carousel slides may be narrower.
+- Optional `staticTracks` stores evidence for already-static Swiper instances from current carousel analysis. Each track retains its carousel `id`, source `sectionIndex` and visible slide boxes in DOM order. Slide `x` and `y` are offsets from the wrapper, with `width` and `height` in CSS pixels. Rows can be examined without replaying the carousel. Hidden slides and unresolved roots are skipped. An empty array means no boxes were retained. Missing evidence (including the eight reused pilot pairs) does not trigger a refresh or establish a layout classification.
+
+The eight Stage 28.1 pairs were promoted from the ignored pilot report without a browser visit. The report is no longer required. Wideharborcrest Contact retains different title/body widths on desktop (1200/1440) and mobile (343/375), with null summary content.
+
+The initial backfill reached 296 current projects after 288 new measurements and 10 successful retries in about 13 min 45 s. The final dry run queued zero. Of 5,484 regions, 5,358 have a single effective width. The remaining 124 sections have conflicting paths and two header observations have transforms. Fourteen mobile sections lack an unambiguous index. New visits captured 737 slide boxes across 167 static track observations. No layout classifications changed.
+
 ## Stage 22.2 — Carousel geometry pilot
 
 Run from the repository root with Chromium installed. Use the saved Stage 22.1 source report if available. To create it on a clean checkout, run the first three commands below. The final command reuses that file without fetching source again.
@@ -656,7 +684,7 @@ After local setup, set `sourceAccount`, supply a read-only `GITHUB_TOKEN` or sig
 
 Every run lists all pages of public repositories. The tracked `sync-state.json` keeps successful checks outside the public site so clean CI runners can skip unchanged candidates, including rejected ones. Keep it with the generated catalogue. A missing state file rebuilds decisions from available inspection evidence. The sync checks push time, default branch, deployment URL, manual inclusion, indexed revision and status. A push can cause reinspection even when the default tree is identical. Only missing, failed or outdated views need capture. If a deployment changes independently of its URL and source revision, use `npm run screenshots -- --force repo-name`.
 
-Local and scheduled/manual Actions sync run landing screenshots, desktop analysis, mobile menu measurement, legal analysis, Privacy desktop capture, landing header analysis, footer analysis and carousel indexing for eligible accepted projects. Each stage checks its own cache, including on unchanged repositories. Sync reports `headerFailures`, `footerFailures` and `carouselFailures` separately. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. A source revision or deployment URL change invalidates legal analysis. Privacy capture then checks the current document URL and source revision. A failed legal refresh defers Privacy capture and footer measurement and preserves existing evidence. For deployment-only changes, force the affected views and desktop analysis, then explicitly remeasure the menu, headers, footers and carousels if needed.
+Local and scheduled/manual Actions sync run landing screenshots, desktop analysis, mobile menu measurement, legal analysis, Privacy desktop capture, landing header analysis, footer analysis, carousel indexing and container geometry for eligible accepted projects. Each stage checks its own cache, including on unchanged repositories. Sync reports `headerFailures`, `footerFailures`, `carouselFailures` and `containerFailures` separately. A fully current repeat launches no browser and requests no legal documents. A failed open-menu capture defers measurement until capture succeeds. A `not-applicable` capture skips measurement. A source revision or deployment URL change invalidates legal analysis. Privacy capture then checks the current document URL and source revision. A failed legal refresh defers Privacy capture and footer measurement and preserves existing evidence. For deployment-only changes, force the affected views and desktop analysis, then explicitly remeasure the menu, headers, footers, carousels and containers if needed.
 
 Explicit exclusions apply even during discovery outages. Successful rejections remove entries. Missing repositories, unavailable deployments, incomplete inspections and uncertain decisions retain existing entries for review. Use an exclusion to retire a stale entry. Existing image files remain on disk and may still be accessible by URL. New manual inclusions need an accessible Pages deployment and successful inspection. The homepage inspector currently accepts only the owner's HTTPS GitHub Pages host.
 
@@ -714,6 +742,8 @@ The site reads `public/data/catalogue.json` at runtime. It contains `schemaVersi
 | `analysisPending` (optional) | True when desktop analysis needs a retry or initial pass |
 | `carouselAnalysis` (optional) | Independently versioned v2 source declarations, carousel instances and paired viewport measurements |
 | `carouselAnalysisPending` (optional) | True if the previous refresh failed and should be retried |
+| `containerAnalysis` (optional) | Independently versioned v1 header, section and footer geometry for desktop and mobile |
+| `containerAnalysisPending` (optional) | True when a container pair needs a retry |
 | `legalFormat` (optional) | Detected legal document format |
 | `legalAnalysis` (optional) | Independently versioned deployed legal document metadata and Privacy navigation |
 

@@ -34,7 +34,7 @@ export async function analyse(catalogue: Catalogue, selected: Project[], force =
           throw new Error('Expected deployed HTML, HTTP ' + response?.status())
         }
         await page.evaluate(() => document.fonts.ready.then(() => undefined))
-        const result = await page.evaluate(measure)
+        const result = await measure(page)
         const tree = cache[p.fullName]?.tree
         const source = tree?.revision === revision ? tree : undefined
         const previous = p.analysis?.revision === revision ? p.analysis : undefined
