@@ -5,6 +5,7 @@ import { override } from '../core/classification.ts'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { browse, filterProjects, type SectionConstraint } from '../core/browse.ts'
+import { currentAnalysis } from '../core/analysis.ts'
 import { currentPrivacyShot, isCatalogue, type Project } from '../core/catalogue.ts'
 import { legalFormat, inspectHtml, inspectTree } from '../core/evidence.ts'
 
@@ -209,6 +210,37 @@ test('structural requirements use distinct rows, survive resizing and clear inde
   await page.click('#clear-filters')
   await page.waitForSelector('#active-filters', { state: 'hidden' })
   assert.ok(await page.locator('li input').first().isChecked())
+})
+
+test('cards distinguish verified accordion and carousel evidence from FAQ and unknowns', async t => {
+  const data = visibleCatalogue()
+  const accordion = data.projects.find(p => currentAnalysis(p)?.components.accordion)
+  const faq = data.projects.find(p => {
+    const a = currentAnalysis(p)
+    return a?.sections.includes('faq') && !a.components.accordion
+  })
+  if (!accordion || !faq) return t.skip('Requires accordion and FAQ-only examples')
+  faq.carouselAnalysisPending = true
+  faq.analysis!.components.carousel = null
+  const { page, url } = await openCatalogue(t)
+  await page.route('**/data/browse.json', route => route.fulfill({ json: { ...data, projects: [accordion, faq] } }))
+  await page.goto(url)
+  const card = (project: Project) => page.locator('li').filter({
+    has: page.getByRole('button', { name: 'Preview ' + project.fullName, exact: true }),
+  })
+  const marker = card(accordion).getByRole('img', { name: 'Accordion detected' })
+  await marker.waitFor()
+  assert.equal(await marker.getAttribute('title'), 'Accordion detected')
+  assert.doesNotMatch(await card(faq).locator('p').innerText(), /accordion|hero/i)
+  assert.equal(await card(faq).getByRole('img', { name: /carousel/i }).count(), 0)
+  for (const width of [1440, 640, 320]) {
+    await page.setViewportSize({ width, height: 750 })
+    assert.ok(await page.locator('li p').evaluateAll(rows =>
+      rows.every(row => row.scrollWidth <= row.clientWidth && row.clientHeight <= 44)))
+    assert.ok(await card(accordion).locator('.preview').evaluate(el => Math.abs(el.clientWidth / el.clientHeight - 1.6) < 0.01))
+  }
+  await card(accordion).locator('.preview').click()
+  assert.match(await page.innerText('#columns article p'), /hero/)
 })
 
 test('Chromium browses under a subpath and requests only selected views', async t => {

@@ -222,21 +222,32 @@ ul {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
   gap: 18px;
 }
-li { padding: 8px 16px 14px; display: flex; flex-direction: column; }
-li h2 { font-size: 18px; margin-top: 10px; }
+li { padding: 0 13px 10px; display: flex; flex-direction: column; }
+li h2 { font-size: 18px; margin-top: 7px; }
 .preview {
-  margin: 0 -8px;
+  margin: 0 -13px;
   padding: 0;
+  border: 0;
+  border-radius: 13px 13px 0 0;
   overflow: hidden;
   aspect-ratio: 8 / 5;
   background: #f2f2ee;
   cursor: zoom-in;
-  border-color: #0001;
 }
-.preview img { width: 100%; }
-li p { margin-bottom: 12px; }
+.preview img { width: 100%; height: 100%; object-fit: contain; }
+li p { display: flex; flex-wrap: wrap; gap: 3px 10px; margin: 2px 0 8px; }
+li p span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+li p svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .links { flex-wrap: wrap; gap: 12px; margin-top: auto; font-size: 13px; }
-li .links { border-top: 1px solid #eeede8; padding-top: 12px; }
+li .links { border-top: 1px solid #eeede8; padding-top: 8px; }
 li label { margin-left: auto; gap: 5px; }
 input[type=checkbox] { accent-color: #bc4118; margin: 0; width: 16px; height: 16px; }
 nav { justify-content: center; margin: 26px auto; }

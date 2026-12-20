@@ -72,27 +72,51 @@ function toggleSelection(project: Project) {
   updateSelection()
 }
 
+const detailIcons = {
+  sections: 'M3 3h14v5H3z M3 12h14v5H3z',
+  menu: 'M2 5h16M2 10h16M2 15h16',
+  carousel: 'M5 3h10v14H5z M1 5v10M19 5v10',
+  accordion: 'M2 4h16M2 10h7m3-2 3 3 3-3M2 16h16',
+}
+
+function cardDetail(icon: keyof typeof detailIcons, text: string, label: string) {
+  const item = document.createElement('span')
+  item.title = label
+  item.setAttribute('role', 'img')
+  item.setAttribute('aria-label', label)
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('aria-hidden', 'true')
+  svg.setAttribute('viewBox', '0 0 20 20')
+  const path = document.createElementNS(svg.namespaceURI, 'path')
+  path.setAttribute('d', detailIcons[icon])
+  svg.append(path)
+  item.append(svg, text)
+  return item
+}
+
 function cardDetails(project: Project) {
   const details = document.createElement('p')
   const analysis = currentAnalysis(project)
   const count = analysis?.sectionCount
-  const hero = analysis?.heroLayout
   const menu = analysis?.mobileMenu?.type
   const scan = carouselData(project)
-  const carouselCount = scan?.carousels.length
-  const structure = [
-    hero && hero !== 'unknown' && hero + ' hero',
-    count != null && count + (count === 1 ? ' section' : ' sections'),
-  ].filter(Boolean).join(' · ')
-  const features = [
-    menu && menu !== 'unknown' && menu + ' menu',
-    scan?.status === 'complete' ? carouselCount + (carouselCount === 1 ? ' carousel' : ' carousels')
-      : (carouselCount || analysis?.components.carousel) && 'Carousel detected',
-  ].filter(Boolean).join(' · ')
-  if (!structure && !features) details.textContent = 'Structure unavailable'
-  if (structure) details.append(structure)
-  if (structure && features) details.append(document.createElement('br'))
-  if (features) details.append(features)
+  if (count != null) {
+    details.append(cardDetail('sections', String(count), count + (count === 1 ? ' section' : ' sections')))
+  }
+  if (menu && menu !== 'unknown') {
+    const type = menu.replace('-', ' ')
+    details.append(cardDetail('menu', type, 'Mobile menu: ' + type))
+  }
+  if (scan?.status === 'complete') {
+    const n = scan.carousels.length
+    details.append(cardDetail('carousel', String(n), n + (n === 1 ? ' carousel' : ' carousels')))
+  } else if (scan?.carousels.length || analysis?.components.carousel) {
+    details.append(cardDetail('carousel', '1+', 'Carousel detected, exact count unknown'))
+  }
+  if (analysis?.components.accordion) {
+    details.append(cardDetail('accordion', 'Accordion', 'Accordion detected'))
+  }
+  if (!details.childElementCount) details.textContent = 'Structure unavailable'
   return details
 }
 

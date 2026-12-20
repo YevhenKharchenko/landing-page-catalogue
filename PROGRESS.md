@@ -1,6 +1,6 @@
 # Landing Page Catalogue
 
-Current through Stage 31.6.
+Current through Stage 31.7.
 The figures below describe the last recorded catalogue snapshot.
 
 ## Where to look
@@ -63,9 +63,10 @@ The figures below describe the last recorded catalogue snapshot.
 
 ## Recent milestones
 
-### Stage 31.6 - Project selection
+### Stages 31.6 and 31.7 - Project selection and compact cards
 
-- Cards prioritize hero, section count, menu and carousel evidence. Date and legal format remain in previews.
+- Cards use full-width 8:5 thumbnails and a wrapping row for sections, menu, carousels and verified accordions.
+- Hero layout remains in filters and previews. Date and legal format remain in previews.
 - Header arrows and the bottom page picker share the current filtered page. Both hide for zero or one page.
 
 ### Stage 31.5 - Preview navigation and comparison
@@ -123,7 +124,8 @@ The figures below describe the last recorded catalogue snapshot.
 
 ## Verification and limitations
 
-- Stage 31.6 passed type checking and seven browsing tests. [Card and pagination checks](docs/HISTORY.md#stage-316---project-selection) covered all 296 cards at 320 px.
+- Stage 31.7 passed type checking and eight browsing tests. [Card measurements](docs/HISTORY.md#stage-317---compact-cards) covered all 296 projects.
+- Thumbnails gained 18 px in width. No overflow at eight widths. Four metadata rows wrapped at 640 px.
 - JSON decreased from 17.94 to 1.91 MB. Production preview passed at 1440 and 390 px.
 - Chromium comparison checks covered seven widths. Physical touch and other browser engines remain open.
 - Width conflicts affect 124 sections. Transforms affect both mergecraft header views.

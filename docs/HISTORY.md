@@ -803,3 +803,19 @@ Chromium checks at 320, 375, 660, 768, 960, 1024 and 1440 px verified horizontal
 Type checking and all seven Chromium browsing tests passed. Header navigation keeps focus on the chosen arrow or the available arrow at a boundary. Bottom pagination returns focus to the first preview. Tests covered filtered page counts, selection retention, long names, missing metadata, one page, no matches and an empty catalogue.
 
 At 320 px all 296 cards across 13 pages fit within two metadata lines (39 px maximum). The page indicator matched the picker throughout. Complete scans supplied 285 exact carousel counts. First-card heights matched baseline at 320, 360, 390, 701, 768, 1024 and 1440 px. The first card still started at 173 px on 320 and 390 px screens and 140 px at 1024 and 1440 px. Full suite and build skipped for UI-only work.
+
+## Stage 31.7 - Compact cards
+
+Chromium measured all 296 cards across 13 pages at each width. Values are CSS pixels rounded to one decimal. Thumbnail sizes measure the rendered image, excluding the button border. The final column counts cards with two metadata lines before and after.
+
+| Viewport | Columns | Thumbnail before | Thumbnail after | Card height before | Card height after | Two lines |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 320 | 1 | 277.6 x 173.5 | 295.6 x 184.7 | 319.2 | 288.7 | 296 to 0 |
+| 390 | 1 | 342.7 x 214.2 | 360.7 x 225.4 | 359.9 | 329.4 | 296 to 0 |
+| 640 | 2 | 268.6 x 167.9 | 286.6 x 179.1 | 313.6 or 340.6 | 283.1 or 305.6 | 296 to 4 |
+| 768 | 2 | 328.1 x 205.1 | 346.1 x 216.3 | 350.8 | 320.3 | 296 to 0 |
+| 1024 | 3 | 285.4 x 178.4 | 303.4 x 189.6 | 324.1 | 293.6 | 296 to 0 |
+| 1280 | 3 | 364.8 x 228.0 | 382.8 x 239.2 | 373.7 | 343.2 | 296 to 0 |
+| 1440 | 4 | 296.5 x 185.3 | 314.5 x 196.6 | 331.1 | 300.6 | 296 to 0 |
+
+No card overflow. All images retained 8:5 proportions. At 280 px, checked after implementation only, 168 cards wrapped without overflow. Accordion labels matched all 172 positive component records and stayed absent on the 13 FAQ-only projects. Type checking and all eight browsing tests passed. Full suite and production build skipped for UI-only changes.
