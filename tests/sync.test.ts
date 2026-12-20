@@ -113,6 +113,7 @@ test('sync skips unchanged sources, retries failures and honors exclusions durin
   await writeFile(built, await readFile(data))
   execFileSync(process.execPath, [resolve('scripts/filter-build.ts')], { cwd: dir })
   assert.deepEqual(JSON.parse(await readFile(built, 'utf8')).projects, [])
+  assert.deepEqual(JSON.parse(await readFile(join(dir, 'dist/data/browse.json'), 'utf8')).projects, [])
   assert.equal((await read()).length, 1)
   run('offline', {}, 2)
   assert.deepEqual(await read(), [])

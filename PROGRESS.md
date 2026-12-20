@@ -1,6 +1,6 @@
 # Landing Page Catalogue
 
-Current through Stage 31.3. Stage 31.4 is proposed.
+Current through Stage 31.4.
 The figures below describe the last recorded catalogue snapshot.
 
 ## Where to look
@@ -63,6 +63,13 @@ The figures below describe the last recorded catalogue snapshot.
 
 ## Recent milestones
 
+### Stage 31.4 - Lightweight browsing data
+
+- Vite dev and postbuild share validation and exclusions. The UI loads data/browse.json.
+- Only containerAnalysis is omitted. Corrected responsive layouts and screenshot metadata remain.
+- The full endpoint, CLI and MCP retain container evidence. No generated browsing file is tracked.
+- [Measurements](docs/HISTORY.md#stage-314---lightweight-browsing-data) cover payload, parsing and parity.
+
 ### Stage 31.3 - Compact Carousel and Structure requirements
 
 - Native disclosures retain active criteria and show editable summaries. Adding a row folds earlier rows.
@@ -105,8 +112,9 @@ The figures below describe the last recorded catalogue snapshot.
 
 ## Verification and limitations
 
-- Stage 31.3 passed all 140 tests, type checking and production build. Browser checks covered
-  single and multiple requirements, keyboard focus, reset, resizing and filter equivalence.
+- Stage 31.4 passed type checking and production build. The full run passed 139/140.
+  After correcting the reload assertion, all five browsing tests passed on rerun.
+- JSON decreased from 17.94 to 1.91 MB. Production preview passed at 1440 and 390 px.
 - Chromium checks covered six widths. Physical touch and other browser engines remain open.
 - Width conflicts affect 124 sections. Transforms affect both mergecraft header views.
 - Fourteen mobile sections lack a unique link. Keep ambiguous layouts unchanged.
@@ -117,9 +125,8 @@ The figures below describe the last recorded catalogue snapshot.
 
 ## Proposed roadmap
 
-1. Stage 31.4 - Reduce initial frontend payload while preserving the complete public endpoint.
-2. Improve preview traversal, screenshot mode retention and comparison selection.
-3. Review card metadata and pagination after evaluating browsing workflows.
+1. Improve preview traversal, screenshot mode retention and comparison selection.
+2. Review card metadata and pagination after evaluating browsing workflows.
 
 Independent follow-ups include Stage 30.3 duplicate IDs and unresolved assets,
 Stage 22.7 carousel calibration, header/footer and legal profile evaluation,

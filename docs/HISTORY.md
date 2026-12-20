@@ -775,3 +775,19 @@ Chromium panel bounding heights in CSS pixels, measured with one expanded blank 
 | 390 x 844 | 1490.5 | 553.5 | 585 | 472 |
 
 At 1440, 1280, 1024, 768, 390 and 320 px the production panels fit horizontally. Both advanced groups opened together exposed all 45 carousel selectors. Two populated rows collapsed without horizontal overflow. At 320 px the basic carousel fields stack and the panel still requires vertical scrolling.
+
+## Stage 31.4 - Lightweight browsing data
+
+Vite development and npm postbuild share validation, exclusion filtering and a compact projection. All 296 built records matched in order and content after omitting only containerAnalysis. The built full catalogue matched the canonical file byte for byte. Ordered results across all pages matched for two-column grids (83), carousel components (190), drawer menus (5) and HTML privacy pages (272).
+
+| Local measurement | catalogue.json | browse.json |
+| --- | ---: | ---: |
+| Bytes | 17,941,503 | 1,908,810 |
+| Estimated gzip bytes | 928,503 | 81,162 |
+| Median JSON.parse | 87.5 ms | 13.0 ms |
+
+Node 24.12.0, default gzipSync and 21 timed parses per string after three warmups. Timings exclude I/O and validation. Hosted compression and device timings can differ.
+
+Chromium loaded only browse.json for catalogue data in development under /index-test/ and in production preview under /nested/site/ at 1440 and 390 px. The full endpoint remained separately accessible. Browser tests covered filtering, responsive controls, previews and comparisons.
+
+Type checking and npm build passed. The full suite passed 139/140 including the exclusion fixture. The privacy test intentionally reloads, so its network assertion now checks distinct endpoints across requests. All five browsing tests passed on rerun.

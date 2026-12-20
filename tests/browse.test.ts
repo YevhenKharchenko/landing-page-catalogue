@@ -1,6 +1,7 @@
 import { test, type TestContext } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { override } from '../core/classification.ts'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { browse, type SectionConstraint } from '../core/browse.ts'
@@ -33,6 +34,13 @@ test('filter and sort before pagination, with missing dates last', () => {
   assert.ok(!isCatalogue({ schemaVersion: 1, projects: [{ ...projects[0], legalFormat: 'doc' }] }))
 })
 
+function visibleCatalogue() {
+  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
+  assert.ok(isCatalogue(data))
+  const config = JSON.parse(readFileSync('catalogue.config.json', 'utf8'))
+  return { ...data, projects: data.projects.filter(p => override(config, p.fullName) !== 'rejected') }
+}
+
 async function openCatalogue(t: TestContext) {
   const server = await createServer({ base: '/index-test/', server: { host: '127.0.0.1', port: 0 } })
   t.after(() => server.close())
@@ -40,13 +48,18 @@ async function openCatalogue(t: TestContext) {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  const downloads = new Set<string>()
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname
+    if (path.endsWith('/catalogue.json') || path.endsWith('/browse.json')) downloads.add(path)
+  })
+  t.after(() => assert.deepEqual([...downloads], ['/index-test/data/browse.json']))
   page.setDefaultTimeout(6000)
   return { page, url: server.resolvedUrls!.local[0] }
 }
 
 test('Privacy preview loads on demand and compares HTML, PDF and stale captures on narrow screens', async t => {
-  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
-  assert.ok(isCatalogue(data))
+  const data = visibleCatalogue()
   const [html, stale] = data.projects.filter(currentPrivacyShot)
   const pdf = data.projects.find(p => p.legalAnalysis?.privacy?.format === 'PDF')
   if (!stale || !pdf) return t.skip('Requires two HTML captures and a PDF')
@@ -54,7 +67,7 @@ test('Privacy preview loads on demand and compares HTML, PDF and stale captures 
   const { page, url } = await openCatalogue(t)
   const requests: string[] = []
   page.on('request', r => { if (r.url().includes('/privacy/desktop.webp')) requests.push(r.url()) })
-  await page.route('**/data/catalogue.json', route => route.fulfill({ json: { schemaVersion: 1, projects: [html, pdf, stale] } }))
+  await page.route('**/data/browse.json', route => route.fulfill({ json: { schemaVersion: 1, projects: [html, pdf, stale] } }))
   await page.goto(url)
   const card = (p: Project) => page.locator('li').filter({ hasText: p.fullName.split('/')[1] }).first()
   const policy = page.getByRole('button', { name: 'Privacy Policy', exact: true })
@@ -101,13 +114,19 @@ test('Privacy preview loads on demand and compares HTML, PDF and stale captures 
 })
 
 test('structural requirements use distinct rows, survive resizing and clear independently', async t => {
-  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
-  assert.ok(isCatalogue(data))
+  const data = visibleCatalogue()
   const grid: SectionConstraint = { layouts: ['card-grid'] }
   const three = { gridColumns: [3] }
   if (!browse(data.projects, { sectionConstraints: [three] }).total) return t.skip('Requires a three-column grid')
   const { page, url } = await openCatalogue(t)
+  const response = page.waitForResponse(url + 'data/browse.json')
   await page.goto(url)
+  const compact = await (await response).json()
+  assert.ok(isCatalogue(compact))
+  assert.deepEqual(compact, {
+    ...data,
+    projects: data.projects.map(({ containerAnalysis, ...project }) => project),
+  })
   const rows = page.locator('.requirement')
   const trigger = page.locator('#structure-toggle')
   const check = async (options: Parameters<typeof browse>[1]) => {
@@ -193,8 +212,7 @@ test('structural requirements use distinct rows, survive resizing and clear inde
 })
 
 test('Chromium browses under a subpath and requests only selected views', async t => {
-  const data = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'))
-  assert.ok(isCatalogue(data))
+  const data = visibleCatalogue()
   if (data.projects.length < 26 || !data.projects.every(p => p.screenshots?.['mobile-menu']?.path)) {
     return t.skip('Requires a multi-page catalogue with menu captures')
   }

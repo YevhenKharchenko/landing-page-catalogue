@@ -784,7 +784,9 @@ An incomplete authenticated tree pass leaves the catalogue unchanged. Check GitH
 
 ## Catalogue format
 
-The site reads `public/data/catalogue.json` at runtime. It contains `schemaVersion: 1` and a `projects` array. Each project requires all fields below. Use JSON `null` for unavailable nullable values.
+The canonical file is `public/data/catalogue.json`. The frontend fetches only `data/browse.json`, a minified copy that omits each project's `containerAnalysis` and preserves corrected section layouts. Vite serves it on demand in development. The postbuild step of `npm run build` writes it to `dist/data/` with the same exclusions as the full build. No manual generation or tracked copy is needed. CLI, MCP and external consumers continue to use the full catalogue.
+
+The canonical catalogue contains `schemaVersion: 1` and a `projects` array. Each project requires all fields below. Use JSON `null` for unavailable nullable values.
 
 | Field | Version 1 value |
 | --- | --- |

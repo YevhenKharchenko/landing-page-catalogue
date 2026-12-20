@@ -103,7 +103,7 @@ function projectCard(project: Project) {
 }
 
 async function loadCatalogue() {
-  const response = await fetch(import.meta.env.BASE_URL + 'data/catalogue.json')
+  const response = await fetch(import.meta.env.BASE_URL + 'data/browse.json')
   if (!response.ok) throw new Error('Catalogue request failed: ' + response.status)
   const data: unknown = await response.json()
   if (!isCatalogue(data)) throw new Error('Invalid catalogue format')
