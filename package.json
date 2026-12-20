@@ -14,6 +14,7 @@
     "containers": "node scripts/containers.ts",
     "carousels": "node scripts/carousels.ts",
     "fingerprints": "node scripts/fingerprints.ts",
+    "section-sources": "node scripts/section-sources.ts",
     "carousel-geometry": "node scripts/carousel-geometry.ts",
     "carousel-behavior": "node scripts/carousel-behavior.ts",
     "carousel-index": "node scripts/carousel-index.ts",

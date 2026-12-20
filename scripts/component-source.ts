@@ -45,6 +45,10 @@ export function javascript(source: string) {
 }
 
 type Element = DefaultTreeAdapterMap['element']
+export function normalizeLoads(source: string) {
+  return source.replace(/<load\s+(?:src\s*)?=\s*("[^"]+"|'[^']+')\s*\/>/gi, '<load src=$1></load>')
+}
+
 export function markup(source: string) {
   const classes = aliases()
   const links: string[] = []
@@ -72,7 +76,7 @@ export function markup(source: string) {
     }
     return [tagName, attributes, children]
   }
-  const html = source.replace(/<load\s+(?:src\s*)?=\s*("[^"]+"|'[^']+')\s*\/>/gi, '<load src=$1></load>')
+  const html = normalizeLoads(source)
   const shape = parseFragment(html).childNodes.flatMap(n => 'tagName' in n ? [visit(n)] : [])
   return {
     normalized: digest(JSON.stringify(shape)), links, imports,

@@ -138,7 +138,7 @@ Similarity results summarize up to eight matches, five differences and five unkn
 
 #### Match individual sections
 
-Call `match_sections` with a nonempty `criteria` object and optional `limit` (1–10, default 5). The tool reads the public catalogue alone. Each line below is a separate request.
+Call `match_sections` with a nonempty `criteria` object and optional `limit` (1–10, default 5). Ranking uses the public catalogue alone. Each line below is a separate request.
 
 ```jsonl
 {"criteria":{"purpose":"features","layout":"card-grid","columns":3}}
@@ -149,7 +149,7 @@ Call `match_sections` with a nonempty `criteria` object and optional `limit` (1�
 
 Use any combination of `purpose`, desktop `layout`, `columns` and `imagePlacement` from the design section vocabulary. Omit unknown facts. Both `desktop` and `mobile` accept effective content `width`, `leftGutter`, `rightGutter`, section `height` (CSS pixels) and a `carousel` object using the existing carousel viewport fields. A section needs a unique viewport link for geometry or carousel evidence. Mobile links must agree with the desktop identity. If several carousel instances share a section, their attributes remain unknown.
 
-Results in `sections` identify each row by `fullName` and zero-based `sectionIndex` in `analysis.sections`, with DOM `id` when linked. The indexed footer is eligible. Multiple rows may come from one site. Links point to the repository, deployment and available project screenshots. No section crops or source paths are generated.
+Results in `sections` identify each row by `fullName` and zero-based `sectionIndex` in `analysis.sections`, with DOM `id` when linked. The indexed footer is eligible. Multiple rows may come from one site. Links point to the repository, deployment and available project screenshots. An optional local index adds [source references](#stage-302--private-source-references-in-match_sections) after ranking.
 
 Each requested field has equal weight. `score` is the percentage of possible points earned. Exact matches earn one point. Geometry credit decreases linearly to zero at the larger of 32 px or 20% of requested width, 48 px or 30% of requested height, or 16 px or 50% of the requested gutter. Nonexact measurements appear in `differences` with their expected and actual values. `matches` and `unknown` list field paths. Missing values earn no points and reduce `coverage`, the percentage of fields with known evidence. Zero-credit rows are omitted. Ties favor more exact matches, then coverage, project name and section index.
 
@@ -305,6 +305,52 @@ The script reads Git blobs at each indexed revision without checkout or network 
 - `raw` is SHA-256 of committed bytes. `normalized` hashes JS syntax with local and selector aliases or HTML element structure with repeated sibling subtrees collapsed. Link roles and ordered imports remain separate. Component SCSS rules retain selector and media context, positioning, spacing and behavior. Shared resets, mixins and base files are excluded.
 
 Component states distinguish present, partial (some evidence missing), absent (no corresponding component indicated), unknown and failed. Only conventional src partials, component SCSS and JS filenames are supported. Missing FAQ evidence can be misleading for inline implementations. CSS rules are source hints, JS aliases are scope-insensitive and HTML ignores copy. Identical fingerprints do not establish functional or visual equivalence. The experimental source CLI and MCP tool read this file. Sync and the web catalogue do not use it.
+
+### Stage 30.1 — Offline section source maps
+
+From the catalogue root, install the project dependencies and make Git available on PATH. Pass a quoted list of checkout parent directories followed by catalogue names or owner/name pairs. The first matching checkout wins. The pilot command in PowerShell is
+
+```powershell
+npm.cmd run section-sources -- "D:/Projects;C:/Projects" digitalsector schemenode lowtrail digitalplain digitalplainpro green-anchor greenanchor wideharborcrest
+```
+
+Named runs replace `discovery/section-sources.json`. For subsequent catalogue-wide indexing, run the following separately. It selects indexed projects and writes `discovery/section-sources-all.json`, leaving the pilot report intact.
+
+```powershell
+npm.cmd run section-sources -- "D:/Projects;C:/Projects" --all
+```
+
+Both outputs are Git-ignored. The command uses local Git trees and blobs at the catalogue revision with lazy fetching disabled. It never checks out files or executes site code. A missing checkout, unreadable revision or stale structural analysis produces a failed project. Partial runs list failed names in `failed` and exit 2. If no project succeeds the previous report stays in place.
+
+**Schema v1.** Look up a record by `projects[].fullName`, `revision` and zero-based `sections[].sectionIndex` in the indexed structure, including the footer. Check the deployment `url` before reuse. Section `id` and `purpose` describe the indexed identity. Repeated purposes are allowed. Project and section issues record gaps. The report stores references and evidence only.
+
+- `html` holds repository-relative file paths and one-based inclusive line ranges for inline sections or loaded partials. Multiple sections can point to different ranges in the same file.
+- `styles` records matching class or ID selectors in reachable CSS and SCSS, including shared rules and the pilot's Vite global Sass imports. A selector indicates a source relationship, without proving that a rule wins the cascade.
+- `scripts` records imported modules with matching literal DOM lookups or a uniquely linked Swiper initializer. `carouselIds` refer to current carousel instances. `accordionClick` indicates a matching selector and click listener in a module for an indexed accordion.
+- `assets` lists verified paths from markup and scoped CSS URLs. Sprite fragments share one file. Remote URLs are excluded. An empty array means no supported direct link was found.
+
+An unambiguous ID with supporting evidence and no detected gaps is `confirmed`. A weaker class or carousel link, missing expected evidence or unresolved imports can yield `partial`. Conflicting identities are `ambiguous` with candidate locations only. No identified root gives `unknown`. Confirmation does not guarantee exhaustive dependencies. Dynamic imports, computed selectors, generated markup, complex Sass, unconventional entry points and assets outside the scanned tree can escape detection.
+
+The eight-project pilot mapped HTML and styles for all 55 rows, scripts for 15 and assets for 46. No ambiguous identities appeared in this sample.
+
+### Stage 30.2 — Private source references in match_sections
+
+The MCP server reads `discovery/section-sources-all.json` relative to the installation on each section query. To use a different v1 file, set an absolute path in the server environment. For example, in PowerShell run
+
+```powershell
+$env:CATALOGUE_SECTION_SOURCES = 'D:\Indexes\section-sources-all.json'
+npm.cmd run --silent mcp
+```
+
+This local file is optional even with `CATALOGUE_URL`. Only configure it for clients allowed to see repository-relative paths. It stays outside the public site. The server never opens referenced files or returns source text. Missing, unreadable or malformed indexes leave ordinary results intact. Revision, deployment URL, section index, purpose and DOM identity must agree before attaching a mapping. No source evidence changes the score, coverage or order.
+
+For `confirmed` and `partial` mappings, `source` includes `state`, HTML paths with inclusive line ranges, stylesheet and script paths, up to three asset paths and the total `assetCount`. Partial mappings can omit dependencies. For `ambiguous` or `unknown`, only the state is returned. When no current mapping is available, `source` is omitted. Example for Digitalplain Features
+
+```json
+{"state":"confirmed","html":[{"path":"src/partials/features.html","line":1,"endLine":85}],"styles":["src/scss/components/features.scss","src/scss/common/_base.scss"],"scripts":["src/js/features.js"],"assets":["src/img/sprite.svg"],"assetCount":1}
+```
+
+The supplied full index covered 296 projects and 2,446 indexed rows including footers. Of these, 2,378 were confirmed, 55 partial and 13 ambiguous. The offline audit checked paths and line bounds at the indexed revisions. Those checks cannot establish complete dependency coverage.
 
 ### Experimental offline similarity
 

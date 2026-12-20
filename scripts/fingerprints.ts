@@ -16,14 +16,22 @@ type Sources = Map<string, Buffer>
 const output = 'discovery/component-fingerprints.json'
 
 // Read committed blobs directly. No checkout, filters, network or working-tree edits.
-function sources(root: string, revision: string): Sources {
+export function sources(root: string, revision: string, inventory?: Set<string>): Sources {
   if (!/^[a-f0-9]{40}$/i.test(revision)) throw Error('Invalid revision')
   const git = (args: string[], input?: string) => execFileSync('git', ['-C', root, ...args], {
     input, maxBuffer: 16 * 1024 * 1024, stdio: ['pipe', 'pipe', 'pipe'],
     env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_NO_REPLACE_OBJECTS: '1' },
   })
-  const listing = git(['ls-tree', '-r', '-z', revision, '--', 'src']).toString().split('\0')
+  const listing = git(['ls-tree', '-r', '-z', revision, '--', 'src',
+    ...(inventory ? ['public', 'vite.config.js', 'global.styles.js'] : [])]).toString().split('\0')
   const files = listing.flatMap(line => {
+    if (inventory) {
+      const blob = /^100\d+ blob (\w+)\t(.+)$/.exec(line)
+      if (!blob) return []
+      inventory.add(blob[2])
+      return !blob[2].startsWith('public/') && /\.(html|[cm]?js|s?css)$/i.test(blob[2])
+        ? [{ id: blob[1], path: blob[2] }] : []
+    }
     const match = /^100\d+ blob (\w+)\tsrc\/((?:js\/[\w.-]+\.js|partials\/[\w.-]+\.html|scss\/components\/[\w.-]+\.scss|index\.html|privacy-policy\.html))$/.exec(line)
     return match ? [{ id: match[1], path: match[2] }] : []
   })
@@ -115,6 +123,10 @@ export function extract(project: Project, files: Sources) {
   }
 }
 
+export function localRoot(fullName: string, roots: string[]) {
+  return roots.map(r => join(r, fullName.split('/')[1])).find(r => existsSync(join(r, '.git')))
+}
+
 function record(project: Project, roots: string[]) {
   const { fullName, lastIndexedRevision: revision } = project
   const a = currentAnalysis(project)
@@ -132,7 +144,7 @@ function record(project: Project, roots: string[]) {
       ({ id, sectionIndex, role, content, slideCount, desktop, mobile })) ?? null,
   }
   const base = { fullName, revision, visual }
-  const root = roots.map(r => join(r, fullName.split('/')[1])).find(r => existsSync(join(r, '.git')))
+  const root = localRoot(fullName, roots)
   if (!root || !revision) return { ...base, state: 'unknown', implementation: null }
   try {
     return { ...base, state: 'present', implementation: extract(project, sources(root, revision)) }

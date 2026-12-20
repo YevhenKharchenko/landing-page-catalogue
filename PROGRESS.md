@@ -99,6 +99,26 @@
 
 ## Verification and limitations
 
+### Stage 30.2 — Private section source index and MCP
+
+Validated the user-generated v1 index without reindexing. All 296 revisions, deployment URLs and 2,446 section identities matched. Counts were 2,378 confirmed, 55 partial, 13 ambiguous, zero unknown and zero failed projects. HTML and styles covered 2,433 rows, scripts 504 and assets 1,984. All 15,409 file references including candidates existed in the corresponding Git trees. All 2,468 HTML ranges were in bounds.
+
+Partial evidence included 37 missing IDs (for example netbyteix Footer) and 18 unresolved asset cases (including clearform About). Repeated IDs across five projects caused ambiguous mappings. Coregamehub uses `home` on three separate partials. These checks establish file existence and location bounds, not exhaustive dependency accuracy.
+
+`match_sections` attaches optional `source` after ranking. Current confirmed and partial rows receive compact file references with a three-asset preview. Ambiguous and unknown rows expose state alone. Invalid, missing or stale data leaves normal matching available. The local path defaults to `discovery/section-sources-all.json` with a `CATALOGUE_SECTION_SOURCES` override. No public data or ranking changes.
+
+**Verification.** All 140 tests, type checking (including the Stage 30.1 guard) and production build passed. SDK checks covered valid, missing, stale and malformed indexes with unchanged rankings. A default-path query from outside the checkout returned confirmed Digitalplain Features references. The private report and loader markers were absent from public and built assets.
+
+### Stage 30.1 — Section-to-source mapping pilot
+
+Added `npm run section-sources` with named selection and explicit `--all` for a later local run. Reused checkout resolution, indexed Git blobs, HTML include normalization and Swiper parsing. Ignored v1 reports identify rows by repository, indexed revision and section index, retain paths, line ranges and selector evidence, and separate confirmed, partial, ambiguous and unknown identities.
+
+The eight named projects took 0.82 s for extraction and writing after catalogue load. All 47 content sections and eight footers had confirmed HTML and styles (119 stylesheet links, including 55 shared base links). Fifteen rows had JS, covering nine static desktop tracks with interactive mobile behavior, one always-interactive gallery and five FAQ click handlers. Forty-six rows had 125 direct asset links. No ambiguous, partial, unknown or failed cases in the sample.
+
+Checked every path and HTML range against the indexed Git trees. Verified Digitalplain Features and Lowtrail Reviews against the Swiper initializers, shared controls in Digitalplain, and separate IDs for Digitalsector's three unknown-purpose sections. Complex selectors, dynamic imports and generated styles remain limitations. No live site visits for extraction, cloning, API calls, full indexing or public catalogue changes.
+
+**Verification.** All 137 tests and the production build passed. The single type check flagged two uses of a possibly undefined selector. Added an explicit guard after that run. Type checking the correction remains outstanding.
+
 ### Stage 29 — Section-level MCP matching
 
 Added read-only `match_sections` with a strict `criteria` object and a default of five results (maximum ten). The independent ranker uses current indexed structural rows, uniquely linked geometry and single-instance carousel evidence. The snapshot covers 2,150 content sections and 296 footers across 296 projects. Each requested field has equal weight with partial credit for nearby geometry, explicit differences and separate unknowns. Existing matcher weights and catalogue data are unchanged.
@@ -630,7 +650,7 @@ Treat absent FAQ or Privacy Policy sections as optional and distinguish absence 
 
 ## Proposed next stage
 
-Stage 29.1 (proposed) — Evaluate section rankings against independently selected examples and review geometry tolerances.
+Stage 30.3 (proposed) — Review duplicate IDs and unresolved asset links before extending the mapper.
 
 Stage 22.7 (proposed) — Calibrate carousel preferences with additional design profiles and review unresolved interaction evidence.
 

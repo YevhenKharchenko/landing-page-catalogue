@@ -13,6 +13,7 @@ import { currentPrivacyShot, isCatalogue, legalFacts, shotKinds, type Project } 
 import { rankProjects } from '../core/match.ts'
 import { rankSections, sectionCriteria } from '../core/section-match.ts'
 import { rankSource } from './implementation-index.ts'
+import { loadSectionSources } from './section-source-index.ts'
 import { visualRanking } from './similarity.ts'
 import { parseProfile } from '../core/profile.ts'
 import { resolveProject, searchMetadata, summary } from '../core/search.ts'
@@ -142,12 +143,15 @@ async function main() {
   })
 
   server.registerTool('match_sections', {
-    description: 'Rank individual indexed sections by desktop structure, CSS pixel geometry and linked carousel observations. Supply at least one criterion. Index is zero-based. Multiple sections may come from one project.',
+    description: 'Rank individual sections by desktop structure, CSS pixel geometry and linked carousels. Includes optional source paths and mapping state. Supply at least one criterion. Index is zero-based. Multiple sections may come from one project.',
     annotations, inputSchema: z.strictObject({ criteria: sectionCriteria, limit: shortlist }),
-  }, ({ criteria, limit }) => {
-    const sections = rankSections(projects, criteria, limit).map(row => {
+  }, async ({ criteria, limit }) => {
+    const ranked = rankSections(projects, criteria, limit)
+    const sources = await loadSectionSources(projects)
+    const sections = ranked.map(row => {
       const { repositoryUrl, deployedUrl, screenshots } = links(resolveProject(projects, row.fullName))
-      return { ...row, repositoryUrl, deployedUrl, screenshots }
+      const source = sources.get(row.fullName)?.get(row.sectionIndex)
+      return { ...row, repositoryUrl, deployedUrl, screenshots, ...(source && { source }) }
     })
     return result({ sections })
   })

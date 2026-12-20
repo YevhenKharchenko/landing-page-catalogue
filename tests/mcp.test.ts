@@ -24,11 +24,12 @@ function assertObject(value: unknown): asserts value is Record<string, unknown> 
   assert.ok(value && typeof value === 'object' && !Array.isArray(value))
 }
 
-async function connect(t: TestContext, url = '', index = '') {
+async function connect(t: TestContext, url = '', index = '', sources = '') {
   const client = new Client({ name: 'catalogue-test', version: '1.0.0' })
   t.after(() => client.close())
   await client.connect(new StdioClientTransport({
-    command: process.execPath, args: [script], cwd: tmpdir(), env: { CATALOGUE_URL: url, CATALOGUE_FINGERPRINTS: index },
+    command: process.execPath, args: [script], cwd: tmpdir(),
+    env: { CATALOGUE_URL: url, CATALOGUE_FINGERPRINTS: index, CATALOGUE_SECTION_SOURCES: sources },
   }))
   return client
 }
@@ -360,7 +361,7 @@ test('search rejects malformed sections, invalid numbers, and ambiguous options'
 })
 
 test('section matching over stdio ranks individual sections with public data alone', async t => {
-  const client = await connect(t)
+  const client = await connect(t, '', '', resolve(tmpdir(), 'missing-section-index-' + process.pid))
   const call = (args: Record<string, unknown>) => client.callTool({ name: 'match_sections', arguments: args })
   for (const args of [{}, { criteria: {} }, { criteria: { desktop: {} } },
     { criteria: { columns: 0 } }, { criteria: { mobile: { leftGutter: -1 } } },
@@ -379,10 +380,49 @@ test('section matching over stdio ranks individual sections with public data alo
     assert.ok(Array.isArray(rows) && rows.length === 5)
     assert.equal(rows[0].score, 100)
     assert.equal(rows[0].coverage, 100)
+    assert.equal(rows[0].source, undefined)
     assert.ok(rows[0].repositoryUrl && rows[0].deployedUrl && rows[0].screenshots.desktop)
     assert.deepEqual(reply.content, [{ type: 'text', text: JSON.stringify(reply.structuredContent) }])
     if (criteria.columns === 2) assert.ok(rows.some(r => r.fullName.endsWith('/digitalplain')
       && r.sectionIndex === 1 && r.matches.includes('mobile.carousel.state')))
+  }
+})
+
+test('private section references enrich SDK results without affecting ranking or fallback', async t => {
+  const dir = await mkdtemp(resolve(tmpdir(), 'section-index-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const file = resolve(dir, 'private.json')
+  const client = await connect(t, '', '', file)
+  const query = async () => {
+    const reply = await client.callTool({ name: 'match_sections', arguments: {
+      criteria: { purpose: 'features', layout: 'card-grid', columns: 2 },
+    } })
+    assertObject(reply.structuredContent)
+    const rows = reply.structuredContent.sections
+    assert.ok(Array.isArray(rows))
+    assert.deepEqual(reply.content, [{ type: 'text', text: JSON.stringify(reply.structuredContent) }])
+    return rows
+  }
+  const baseline = await query()
+  const first = baseline[0]
+  assert.equal(first.source, undefined)
+  const projects: Project[] = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8')).projects
+  const p = projects.find(p => p.fullName === first.fullName)!
+  const html = [{ path: 'src/partials/cards.html', line: 5, endLine: 17 }]
+  const section = { sectionIndex: first.sectionIndex, purpose: first.purpose, id: first.id,
+    state: 'partial', html, styles: [], scripts: [], assets: [], issues: ['stylesheet'] }
+  const record = { fullName: p.fullName, revision: p.lastIndexedRevision, url: p.deployedUrl,
+    sections: [section], issues: [] }
+  const snapshot = (project: unknown) => JSON.stringify({ schemaVersion: 1, projects: [project], failed: [] })
+  await writeFile(file, snapshot(record))
+  const enriched = await query()
+  assert.deepEqual(enriched[0].source, { state: 'partial', html, styles: [], scripts: [], assets: [], assetCount: 0 })
+  delete enriched[0].source
+  assert.deepEqual(enriched, baseline)
+  for (const invalid of ['{', snapshot({ ...record, revision: 'old' }), snapshot({ ...record,
+    sections: [{ ...section, assets: ['../private.json'] }] })]) {
+    await writeFile(file, invalid)
+    assert.deepEqual(await query(), baseline)
   }
 })
 
