@@ -11,6 +11,7 @@ import { filterProjects } from '../core/browse.ts'
 import { checkSectionRange, legalFields, requiredComponents, structuralFields } from '../core/search-input.ts'
 import { currentPrivacyShot, isCatalogue, legalFacts, shotKinds, type Project } from '../core/catalogue.ts'
 import { rankProjects } from '../core/match.ts'
+import { rankSections, sectionCriteria } from '../core/section-match.ts'
 import { rankSource } from './implementation-index.ts'
 import { visualRanking } from './similarity.ts'
 import { parseProfile } from '../core/profile.ts'
@@ -138,6 +139,17 @@ async function main() {
         headerAnalysis: currentHeaderAnalysis(p) ?? null, carouselAnalysis: carouselData(p) ?? null, footerAnalysis: currentFooterAnalysis(p) ?? null,
         Layout, Menu, Visual, CTAs, Blocks, Sections, Stack, Structure, Legal }
     }) })
+  })
+
+  server.registerTool('match_sections', {
+    description: 'Rank individual indexed sections by desktop structure, CSS pixel geometry and linked carousel observations. Supply at least one criterion. Index is zero-based. Multiple sections may come from one project.',
+    annotations, inputSchema: z.strictObject({ criteria: sectionCriteria, limit: shortlist }),
+  }, ({ criteria, limit }) => {
+    const sections = rankSections(projects, criteria, limit).map(row => {
+      const { repositoryUrl, deployedUrl, screenshots } = links(resolveProject(projects, row.fullName))
+      return { ...row, repositoryUrl, deployedUrl, screenshots }
+    })
+    return result({ sections })
   })
 
   server.registerTool('match_design', {

@@ -32,7 +32,7 @@ const desktopFooter = z.strictObject({
   hasStoreBadge: z.boolean().optional(), hasCTA: z.boolean().optional(),
   background: z.enum(footer.background).optional(),
 })
-const carouselView = z.strictObject({
+export const carouselView = z.strictObject({
   state: z.enum(['interactive','static','hidden']).optional(),
   visibleSlides: z.int().positive().optional(),
   partialSlides: z.enum(['none','left','right','both']).optional(),

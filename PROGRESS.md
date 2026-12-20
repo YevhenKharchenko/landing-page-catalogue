@@ -99,6 +99,14 @@
 
 ## Verification and limitations
 
+### Stage 29 — Section-level MCP matching
+
+Added read-only `match_sections` with a strict `criteria` object and a default of five results (maximum ten). The independent ranker uses current indexed structural rows, uniquely linked geometry and single-instance carousel evidence. The snapshot covers 2,150 content sections and 296 footers across 296 projects. Each requested field has equal weight with partial credit for nearby geometry, explicit differences and separate unknowns. Existing matcher weights and catalogue data are unchanged.
+
+Representative exact matches included bonusjet Features (three columns), digitalplain Features (two desktop columns and interactive mobile carousel), and booksie-escape-room Atmosphere and FAQ (split, image right, 1120 px). Repeated projects are allowed. Ambiguous controls and unlinked measurements stay unknown. Screenshot URLs identify whole project views. No new extraction, fingerprint dependency, source mapping or UI changes.
+
+**Verification.** All 134 tests, type checking and production build passed. SDK coverage includes all three queries, argument validation, read-only registration, local and remote links and limits. Unit tests cover near matches, repeated sections, stale evidence, ambiguous instances and reordered mobile sections.
+
 ### Stage 28.3 — Desktop grid and mobile carousel correction
 
 Reused 165 desktop tracks and measured only nine missing tracks on six desktop pages. All 174 static desktop instances were interactive on mobile. Corrected 157 desktop carousel rows across 102 projects (109 single-row, 48 multi-row). Column distribution was 16 two-column, 72 three-column, 35 four-column, 24 five-column and 10 six-column. Digitalplain Features measured x = 0, 350 and y = 0, 281, confirming two columns across two rows.
@@ -622,7 +630,7 @@ Treat absent FAQ or Privacy Policy sections as optional and distinguish absence 
 
 ## Proposed next stage
 
-Stage 28.4 (proposed) — Review the irregular rows against saved views before extending grid detection.
+Stage 29.1 (proposed) — Evaluate section rankings against independently selected examples and review geometry tolerances.
 
 Stage 22.7 (proposed) — Calibrate carousel preferences with additional design profiles and review unresolved interaction evidence.
 

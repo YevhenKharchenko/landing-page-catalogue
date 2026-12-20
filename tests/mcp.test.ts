@@ -359,12 +359,39 @@ test('search rejects malformed sections, invalid numbers, and ambiguous options'
   }
 })
 
-test('stdio initializes outside the repository with seven read-only tools', async t => {
+test('section matching over stdio ranks individual sections with public data alone', async t => {
+  const client = await connect(t)
+  const call = (args: Record<string, unknown>) => client.callTool({ name: 'match_sections', arguments: args })
+  for (const args of [{}, { criteria: {} }, { criteria: { desktop: {} } },
+    { criteria: { columns: 0 } }, { criteria: { mobile: { leftGutter: -1 } } },
+    { criteria: { layout: 'grid' } }, { criteria: { purpose: 'features' }, limit: 11 }]) {
+    assert.ok((await call(args)).isError)
+  }
+  for (const criteria of [
+    { purpose: 'features', layout: 'card-grid', columns: 3 },
+    { layout: 'card-grid', columns: 2, desktop: { carousel: { state: 'static' } },
+      mobile: { carousel: { state: 'interactive' } } },
+    { layout: 'split-text-image', imagePlacement: 'right', desktop: { width: 1120 } },
+  ]) {
+    const reply = await call({ criteria })
+    assertObject(reply.structuredContent)
+    const rows = reply.structuredContent.sections
+    assert.ok(Array.isArray(rows) && rows.length === 5)
+    assert.equal(rows[0].score, 100)
+    assert.equal(rows[0].coverage, 100)
+    assert.ok(rows[0].repositoryUrl && rows[0].deployedUrl && rows[0].screenshots.desktop)
+    assert.deepEqual(reply.content, [{ type: 'text', text: JSON.stringify(reply.structuredContent) }])
+    if (criteria.columns === 2) assert.ok(rows.some(r => r.fullName.endsWith('/digitalplain')
+      && r.sectionIndex === 1 && r.matches.includes('mobile.carousel.state')))
+  }
+})
+
+test('stdio initializes outside the repository with eight read-only tools', async t => {
   const client = await connect(t)
   assert.equal(client.getServerVersion()?.name, 'landing-page-catalogue')
   const { tools } = await client.listTools()
   assert.deepEqual(tools.map(tool => tool.name).sort(),
-    ['compare_projects', 'get_project', 'get_screenshots', 'match_design', 'match_implementation', 'match_visual_family', 'search_projects'])
+    ['compare_projects', 'get_project', 'get_screenshots', 'match_design', 'match_implementation', 'match_sections', 'match_visual_family', 'search_projects'])
   assert.ok(tools.every(tool => tool.annotations?.readOnlyHint))
   const result = await client.callTool({ name: 'search_projects', arguments: {} })
   assertObject(result.structuredContent)
@@ -477,6 +504,10 @@ test('remote stdio tools reuse one validated snapshot, preserve subpaths and rej
     return r.structuredContent
   }
   const first = await call('search_projects', {})
+  const blocks = await call('match_sections', { criteria: { purpose: 'features' }, limit: 10 })
+  assert.ok(Array.isArray(blocks.sections) && blocks.sections.length === 10)
+  assert.equal(blocks.sections[0].screenshots.desktop, base + 'screenshots/fixture/site0/desktop.webp')
+  assert.equal(blocks.sections[0].screenshots.mobile, undefined)
   assert.equal(first.total, 12)
   assert.ok(Array.isArray(first.projects) && first.projects.length === 10)
   const pdf = await call('search_projects', { privacyFormat: 'PDF', privacyNavigation: 'not-applicable' })

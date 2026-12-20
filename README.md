@@ -125,15 +125,33 @@ Use direct Node invocation for clients. For manual stdio testing from the checko
 | `get_project` | `{"name":"fieldvista"}` | Index metadata and current analysis, or null analysis if unavailable |
 | `compare_projects` | `{"names":["fieldvista","digitalharvest"]}` | CLI comparison fields for two or three distinct projects in order |
 | `match_design` | `{"profile":{"schemaVersion":1,"sections":[{"layout":"card-grid","columns":3}]},"limit":5}` | Scores, coverage, matched and unknown field paths, and differences |
+| `match_sections` | `{"criteria":{"purpose":"features","layout":"card-grid","columns":3}}` | Individual sections with scores, evidence and project links |
 | `match_visual_family` | `{"profile":{"schemaVersion":1,"mobileMenuType":"fullscreen","desktopHeader":{"logoPosition":"left"},"mobileFooter":{"composition":"stacked"},"heroLayout":"split"},"limit":3}` | Visual similarity, coverage, evidence highlights and counts |
 | `match_implementation` | `{"name":"digitalplain","limit":3}` | Source compatibility, coverage, component summaries and index scope |
 | `get_screenshots` | `{"name":"fieldvista"}` | Available desktop, mobile, mobile-menu, thumbnail and Privacy Policy screenshot links |
 
-All seven MCP tools include `screenshots.privacy` when the desktop Privacy capture has successful, current metadata. It resolves relative to the public directory as a local `file:` URL or a remote HTTP(S) URL under the catalogue subpath. The server reads metadata without fetching images. CLI JSON search, inspection and comparison retain the current relative capture record in `privacyScreenshots.desktop`. PDF, stale, pending, failed and missing captures are omitted. Use `privacyUrl` from search, inspection or comparison for the document itself.
+All eight MCP tools include `screenshots.privacy` when the desktop Privacy capture has successful, current metadata. It resolves relative to the public directory as a local `file:` URL or a remote HTTP(S) URL under the catalogue subpath. The server reads metadata without fetching images. CLI JSON search, inspection and comparison retain the current relative capture record in `privacyScreenshots.desktop`. PDF, stale, pending, failed and missing captures are omitted. Use `privacyUrl` from search, inspection or comparison for the document itself.
 
 Each result includes repository, deployed website and screenshot URLs for each returned project. Missing websites are null. Failed and unavailable shots are omitted. Names accept `owner/name` or an unambiguous short name. Search and `match_design` default to 10 results. The two experimental similarity tools default to 5. All accept limits of 1–10. Search accepts an empty object or any combination of `query` (CLI terms), `year` (four-digit string or `Unknown`), `legalFormat`, `heroLayout`, `mobileMenuType`, `mobileMenuDirection`, `mobileMenuBackdrop`, `mobileMenuHeaderVisible`, `component`, `sort` (`newest`, `oldest`, `az`, `za`) and a zero-based `offset`. Both design tools take the [v1 design profile](#design-profile-schema-v1) inline with at most 50 blocks. No tool accepts a local path or data source override. The server exposes no modification tools.
 
 Similarity results summarize up to eight matches, five differences and five unknowns per candidate.
+
+#### Match individual sections
+
+Call `match_sections` with a nonempty `criteria` object and optional `limit` (1–10, default 5). The tool reads the public catalogue alone. Each line below is a separate request.
+
+```jsonl
+{"criteria":{"purpose":"features","layout":"card-grid","columns":3}}
+{"criteria":{"layout":"card-grid","columns":2,"desktop":{"carousel":{"state":"static"}},"mobile":{"carousel":{"state":"interactive"}}}}
+{"criteria":{"layout":"split-text-image","imagePlacement":"right","desktop":{"width":1120}}}
+{"criteria":{"mobile":{"leftGutter":25.5,"rightGutter":25.5,"height":413,"carousel":{"visibleSlides":1,"arrows":true,"pagination":"dots"}}},"limit":3}
+```
+
+Use any combination of `purpose`, desktop `layout`, `columns` and `imagePlacement` from the design section vocabulary. Omit unknown facts. Both `desktop` and `mobile` accept effective content `width`, `leftGutter`, `rightGutter`, section `height` (CSS pixels) and a `carousel` object using the existing carousel viewport fields. A section needs a unique viewport link for geometry or carousel evidence. Mobile links must agree with the desktop identity. If several carousel instances share a section, their attributes remain unknown.
+
+Results in `sections` identify each row by `fullName` and zero-based `sectionIndex` in `analysis.sections`, with DOM `id` when linked. The indexed footer is eligible. Multiple rows may come from one site. Links point to the repository, deployment and available project screenshots. No section crops or source paths are generated.
+
+Each requested field has equal weight. `score` is the percentage of possible points earned. Exact matches earn one point. Geometry credit decreases linearly to zero at the larger of 32 px or 20% of requested width, 48 px or 30% of requested height, or 16 px or 50% of the requested gutter. Nonexact measurements appear in `differences` with their expected and actual values. `matches` and `unknown` list field paths. Missing values earn no points and reduce `coverage`, the percentage of fields with known evidence. Zero-credit rows are omitted. Ties favor more exact matches, then coverage, project name and section index.
 
 #### Choose a base from screenshots
 
