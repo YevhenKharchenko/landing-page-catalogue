@@ -791,3 +791,15 @@ Node 24.12.0, default gzipSync and 21 timed parses per string after three warmup
 Chromium loaded only browse.json for catalogue data in development under /index-test/ and in production preview under /nested/site/ at 1440 and 390 px. The full endpoint remained separately accessible. Browser tests covered filtering, responsive controls, previews and comparisons.
 
 Type checking and npm build passed. The full suite passed 139/140 including the exclusion fixture. The privacy test intentionally reloads, so its network assertion now checks distinct endpoints across requests. All five browsing tests passed on rerun.
+
+## Stage 31.5 - Preview navigation and comparison
+
+Type checking and all six browsing tests passed. A filtered A?Z fixture covered 26 matches, navigation in both directions across positions 24/25, first and last boundaries, keyboard focus, a missing mobile image, selection changes and the three-project limit. Preview and grid comparisons retained the chosen view. Privacy checks covered session reload, PDF, stale and failed captures. Network assertions covered on-demand image loading.
+
+Chromium checks at 320, 375, 660, 768, 960, 1024 and 1440 px verified horizontal overflow for three columns on narrow layouts and side-by-side display on wide layouts. Scrolling to the last column updated the counter. Physical touch and other engines remain unverified. UI-only scope excluded the full suite and production build.
+
+## Stage 31.6 - Project selection
+
+Type checking and all seven Chromium browsing tests passed. Header navigation keeps focus on the chosen arrow or the available arrow at a boundary. Bottom pagination returns focus to the first preview. Tests covered filtered page counts, selection retention, long names, missing metadata, one page, no matches and an empty catalogue.
+
+At 320 px all 296 cards across 13 pages fit within two metadata lines (39 px maximum). The page indicator matched the picker throughout. Complete scans supplied 285 exact carousel counts. First-card heights matched baseline at 320, 360, 390, 701, 768, 1024 and 1440 px. The first card still started at 173 px on 320 and 390 px screens and 140 px at 1024 and 1440 px. Full suite and build skipped for UI-only work.

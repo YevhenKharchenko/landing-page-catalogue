@@ -1,5 +1,6 @@
 import { isCatalogue, legalFormats, privacyFormats, privacyNavigations, type Project } from '../core/catalogue.ts'
-import { browse, formatOf, nameOf, yearOf } from '../core/browse.ts'
+import { browse, filterProjects, formatOf, nameOf, pageSize, yearOf } from '../core/browse.ts'
+import { carouselData } from '../core/carousel-filter.ts'
 import { openPreview, projectLinks } from './preview.ts'
 import { setupFilters } from './filters.ts'
 import { backdropStatuses, components, currentAnalysis, directions, layouts, mobileMenuTypes } from '../core/analysis.ts'
@@ -23,6 +24,9 @@ const options = document.querySelector<HTMLElement>('#component-options')!
 
 const grid = document.querySelector('ul')!
 const message = document.querySelector('section')!
+const quickPages = document.querySelector<HTMLElement>('#quick-pages')!
+const [back, forward] = quickPages.querySelectorAll('button')
+const indicator = quickPages.querySelector('span')!
 const pagination = document.querySelector('nav')!
 const compare = document.querySelector<HTMLButtonElement>('#compare')!
 const selected = new Map<string, Project>()
@@ -62,9 +66,39 @@ document.querySelector<HTMLButtonElement>('#clear')!.onclick = () => {
   updateSelection()
 }
 
-function projectCard(project: Project) {
+function toggleSelection(project: Project) {
+  if (selected.has(project.fullName)) selected.delete(project.fullName)
+  else if (selected.size < limit) selected.set(project.fullName, project)
+  updateSelection()
+}
+
+function cardDetails(project: Project) {
+  const details = document.createElement('p')
+  const analysis = currentAnalysis(project)
+  const count = analysis?.sectionCount
+  const hero = analysis?.heroLayout
+  const menu = analysis?.mobileMenu?.type
+  const scan = carouselData(project)
+  const carouselCount = scan?.carousels.length
+  const structure = [
+    hero && hero !== 'unknown' && hero + ' hero',
+    count != null && count + (count === 1 ? ' section' : ' sections'),
+  ].filter(Boolean).join(' · ')
+  const features = [
+    menu && menu !== 'unknown' && menu + ' menu',
+    scan?.status === 'complete' ? carouselCount + (carouselCount === 1 ? ' carousel' : ' carousels')
+      : (carouselCount || analysis?.components.carousel) && 'Carousel detected',
+  ].filter(Boolean).join(' · ')
+  if (!structure && !features) details.textContent = 'Structure unavailable'
+  if (structure) details.append(structure)
+  if (structure && features) details.append(document.createElement('br'))
+  if (features) details.append(features)
+  return details
+}
+
+function projectCard(project: Project, open: () => void) {
   const card = document.createElement('li')
-  const preview = button('Open preview', () => openPreview([project]))
+  const preview = button('Open preview', open)
   preview.className = 'preview'
   preview.setAttribute('aria-label', 'Preview ' + project.fullName)
   const path = project.screenshots?.thumbnail?.path
@@ -80,25 +114,16 @@ function projectCard(project: Project) {
   const title = document.createElement('h2')
   title.textContent = nameOf(project)
   title.title = project.fullName
-  const details = document.createElement('p')
-  const analysis = currentAnalysis(project)
-  details.textContent = (project.createdAt?.slice(0, 10) ?? 'Date unknown') + ' · Legal ' + formatOf(project)
-  if (analysis?.mobileMenu) details.append(' · ' + analysis.mobileMenu.type + ' menu')
-  if (analysis) details.append(' · ' + analysis.heroLayout + ' hero')
   const label = document.createElement('label')
   const box = document.createElement('input')
   box.type = 'checkbox'
   box.value = project.fullName
   box.setAttribute('aria-label', 'Compare ' + project.fullName)
-  box.onchange = () => {
-    if (box.checked && selected.size < limit) selected.set(box.value, project)
-    else selected.delete(box.value)
-    updateSelection()
-  }
+  box.onchange = () => toggleSelection(project)
   label.append(box, 'Compare')
   const links = projectLinks(project)
   links.append(label)
-  card.append(preview, title, details, links)
+  card.append(preview, title, cardDetails(project), links)
   return card
 }
 
@@ -125,7 +150,7 @@ async function loadCatalogue() {
   function render(page = 1) {
     const checked = [...options.querySelectorAll<HTMLInputElement>('input:checked')]
     const required = components.filter(key => checked.some(input => input.value === key))
-    const { items, total, pages, current } = browse(projects, {
+    const criteria = {
       ...filters.structure(),
       ...filters.views(),
       query: search.value, legal: legal.value, year: year.value, sort: sort.value, page,
@@ -134,25 +159,47 @@ async function loadCatalogue() {
       mobileMenuDirection: menuDirection.value, mobileMenuBackdrop: backdropStatuses.find(status => status === menuBackdrop.value),
       mobileMenuHeaderVisible: booleanFilter('#menu-header'),
       layout: layout.value, mobileMenuType: mobileMenuType.value, component: required,
-    })
+    }
+    const { items, total, pages, current } = browse(projects, criteria)
     document.querySelector('#count')!.textContent = String(total)
     filters.update(total)
-    grid.replaceChildren(...items.map(projectCard))
+    grid.replaceChildren(...items.map((project, offset) => projectCard(project, () => {
+      const index = (current - 1) * pageSize + offset
+      openPreview(filterProjects(projects, criteria), {
+        index, selected, limit, toggleSelection,
+        restore(position) {
+          const target = Math.floor(position / pageSize) + 1
+          if (target !== current) render(target)
+          const card = grid.querySelectorAll<HTMLButtonElement>('.preview')[position % pageSize]
+          card.focus({ preventScroll: true })
+          if (position !== index) card.scrollIntoView({ block: 'center' })
+        },
+      })
+    })))
     updateSelection()
     message.hidden = true
     if (!projects.length) showMessage('No projects yet', 'Landing pages will appear here once indexed.')
     else if (!total) showMessage('No matching projects', 'Try another repository name or reset filters.')
 
     pagination.replaceChildren()
+    quickPages.hidden = pages <= 1
     if (pages <= 1) return
-    function goTo(next: number) {
+    function goTo(next: number, control?: HTMLButtonElement) {
       render(next)
       window.scrollTo(0, 0)
+      const target = control?.disabled ? (control === back ? forward : back) : control
+      const focus = target ?? grid.querySelector<HTMLButtonElement>('.preview')!
+      focus.focus({ preventScroll: true })
+      if (focus.getBoundingClientRect().top >= window.innerHeight) focus.scrollIntoView({ block: 'center' })
     }
+    indicator.textContent = current + ' / ' + pages
+    indicator.setAttribute('aria-label', 'Page ' + current + ' of ' + pages)
+    back.onclick = () => goTo(current - 1, back)
+    forward.onclick = () => goTo(current + 1, forward)
     const previous = button('Previous', () => goTo(current - 1))
     const next = button('Next', () => goTo(current + 1))
-    previous.disabled = current === 1
-    next.disabled = current === pages
+    back.disabled = previous.disabled = current === 1
+    forward.disabled = next.disabled = current === pages
     const picker = document.createElement('select')
     picker.setAttribute('aria-label', 'Page')
     for (let i = 1; i <= pages; i++) picker.add(new Option('Page ' + i + ' of ' + pages, String(i)))

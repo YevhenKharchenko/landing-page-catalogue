@@ -6,7 +6,9 @@ Page Index is a static catalogue built with Vite and vanilla TypeScript. Search 
 
 ## Browsing and comparison
 
-The grid shows 24 projects per page, newest first. The header combines Page Index, the live count of all matches, repository search and sorting. Sort by creation time or repository name in either direction. Unknown dates sort last. Changing a control returns to page one. The public JSON remains available at `data/catalogue.json` without a header link.
+The grid shows 24 projects per page, newest first. Use the arrows beside the result count to change pages or the page picker below the grid to jump directly. The header shows the current and total pages when there is more than one page. Sort by creation time or repository name in either direction. Unknown dates sort last. Changing a control returns to page one. The public JSON remains available at `data/catalogue.json` without a header link.
+
+Cards summarize hero layout, section count, mobile menu type and carousels when known. Exact carousel counts require a complete scan. Open a preview for creation date and legal format.
 
 On desktop, use **Hero** and the grouped controls in the row below search. The row wraps on narrower screens. **Components** requires every checked component (Carousel, Accordion or CTA buttons). Accordion uses the existing `accordion` evidence. A section labelled `faq` alone does not qualify. **Mobile menu** groups type, opening edge, backdrop and header visibility. Open **More filters** (General on mobile) for **Legal pages** and creation year. Legal format, Privacy Policy format and Privacy Policy navigation have separate removable chips. Use Enter or Space to open a group, Tab to move between controls and Space to toggle a checkbox. Escape returns focus to the group button. Clicking or moving focus outside closes the dropdown.
 
@@ -26,11 +28,13 @@ Min and Max are inclusive whole-page section counts, including the hero and excl
 
 Each populated requirement and the range contribute one chip and one count. Chips summarize selections, such as **6–9 sections** or **Features · 3-column grid**. Alternatives use “or”. Repeated requirements have separate, individually removable chips and need distinct sections. Requirement numbers appear only in the expanded panel. **Clear structure** leaves search, other filters, sorting and comparisons intact. Escape closes an open checkbox list before closing the surrounding panel or dialog.
 
-Open a thumbnail to inspect Desktop, Mobile, Mobile menu or Privacy Policy. Only the active view loads full screenshots. Full size opens the original WebP in a new tab. Close or press Escape to return to the same grid position.
+Open a thumbnail to inspect Desktop, Mobile, Mobile menu or Privacy Policy. **Previous** and **Next** (or Left/Right arrows) follow the filtered sort order across pages. The counter shows your position among matches. Close or press Escape to focus the last viewed card.
+
+The tab remembers your selected view across previews, comparisons and reloads. Missing captures show a placeholder and keep that preference. Only the active view loads full screenshots. **Full size** opens the original WebP in a new tab.
 
 **Privacy Policy** shows the first 1440 × 900 desktop viewport for a current HTML capture. Use the Privacy Policy link to read the complete document. PDF policies show a placeholder and a direct link, including any page fragment. Each comparison column uses its own document format. Unavailable images keep the document link when known. Switching views never embeds a live site or PDF.
 
-Check Compare on two or three projects, even across pages or filters. The selection bar lets you remove individual projects or clear all. Comparison switches all columns together. Scroll horizontally on narrow screens. Missing captures have placeholders. Search and selection live in memory and reset on reload.
+Select two or three projects from cards or previews, even across pages or filters. Open **Compare** from the selection bar or a preview. Changing views updates all columns together. On narrow screens, swipe horizontally or use Previous, Next or the arrow keys to move between columns. Remove projects in previews or the selection bar. Search and comparison selection reset on reload.
 
 ## Local setup
 

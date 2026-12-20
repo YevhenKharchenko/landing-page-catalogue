@@ -20,6 +20,11 @@
               <span class="visually-hidden">Landing pages</span>
             </h1>
             <span role="status" aria-atomic="true"><span id="count"></span><span class="visually-hidden"> projects</span></span>
+            <div id="quick-pages" role="group" aria-label="Project pages" hidden>
+              <button type="button" aria-label="Previous page">‹</button>
+              <span role="status" aria-atomic="true"></span>
+              <button type="button" aria-label="Next page">›</button>
+            </div>
             <label class="search">
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
@@ -180,6 +185,17 @@
         <h2 id="heading"></h2>
         <div id="views"></div>
         <button id="close" autofocus>Close ×</button>
+      </div>
+      <div id="preview-actions">
+        <div id="traversal">
+          <button id="previous-project">Previous</button>
+          <span id="position" role="status"></span>
+          <button id="next-project">Next</button>
+        </div>
+        <div id="preview-selection">
+          <button id="toggle-project"></button>
+          <button id="preview-compare"></button>
+        </div>
       </div>
       <div id="columns"></div>
     </dialog>

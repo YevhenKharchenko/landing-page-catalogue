@@ -1,6 +1,6 @@
 # Landing Page Catalogue
 
-Current through Stage 31.4.
+Current through Stage 31.6.
 The figures below describe the last recorded catalogue snapshot.
 
 ## Where to look
@@ -63,6 +63,17 @@ The figures below describe the last recorded catalogue snapshot.
 
 ## Recent milestones
 
+### Stage 31.6 - Project selection
+
+- Cards prioritize hero, section count, menu and carousel evidence. Date and legal format remain in previews.
+- Header arrows and the bottom page picker share the current filtered page. Both hide for zero or one page.
+
+### Stage 31.5 - Preview navigation and comparison
+
+- Preview traversal follows filtered sort order across pages. Closing restores the last card and focus.
+- Screenshot preference is tab-scoped, with an in-memory fallback. Missing modes keep their placeholders.
+- Grid and preview share one three-project selection. Narrow comparisons snap to individual columns.
+
 ### Stage 31.4 - Lightweight browsing data
 
 - Vite dev and postbuild share validation and exclusions. The UI loads data/browse.json.
@@ -112,10 +123,9 @@ The figures below describe the last recorded catalogue snapshot.
 
 ## Verification and limitations
 
-- Stage 31.4 passed type checking and production build. The full run passed 139/140.
-  After correcting the reload assertion, all five browsing tests passed on rerun.
+- Stage 31.6 passed type checking and seven browsing tests. [Card and pagination checks](docs/HISTORY.md#stage-316---project-selection) covered all 296 cards at 320 px.
 - JSON decreased from 17.94 to 1.91 MB. Production preview passed at 1440 and 390 px.
-- Chromium checks covered six widths. Physical touch and other browser engines remain open.
+- Chromium comparison checks covered seven widths. Physical touch and other browser engines remain open.
 - Width conflicts affect 124 sections. Transforms affect both mergecraft header views.
 - Fourteen mobile sections lack a unique link. Keep ambiguous layouts unchanged.
 - Repeated IDs and unresolved assets limit source coverage. File checks cannot prove completeness.
@@ -125,10 +135,7 @@ The figures below describe the last recorded catalogue snapshot.
 
 ## Proposed roadmap
 
-1. Improve preview traversal, screenshot mode retention and comparison selection.
-2. Review card metadata and pagination after evaluating browsing workflows.
-
-Independent follow-ups include Stage 30.3 duplicate IDs and unresolved assets,
+Proposed follow-ups include Stage 30.3 duplicate IDs and unresolved assets,
 Stage 22.7 carousel calibration, header/footer and legal profile evaluation,
 and adaptive sampling for narrow exposed menu regions.
 See [earlier proposals](docs/HISTORY.md#proposed-next-stage) for context.
