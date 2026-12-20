@@ -835,3 +835,11 @@ The user reported these manual results from Cline with OpenRouter.
 Nested criteria and retrieval from the private source index worked in the reported results. Exact execution logs, model-specific reliability, token consumption and discovery of all eight tools were not independently verified.
 
 Stage 32.3 documented [Cline setup](../README.md#configure-cline-with-openrouter) and added the required `scripts/section-source-index.ts` module to the lightweight installation list. The mapping data remains optional. No server changes were justified. Verification was limited to `git diff --check` without repeating runtime tests.
+
+### Stage 32.3 cycle close
+
+Active development paused at Stage 32.3. The next 3–5 real landing-page projects will inform whether MCP token use or implementation ranking needs attention. No immediate Stage 33 work is scheduled.
+
+Deferred proposals include duplicate IDs and unresolved assets (Stage 30.3), carousel calibration (Stage 22.7), header, footer and legal profile evaluation, and adaptive sampling for narrow exposed menu regions. See [earlier proposals](#proposed-next-stage).
+
+Known limitations include conflicting section widths, transformed headers, ambiguous mobile section links and incomplete source mappings. Evidence for separate menu backdrops remains sparse. Similarity calibration and template-family hypotheses remain experimental. Physical touch, other browser engines, hosted workflows and client registrations still need independent verification.

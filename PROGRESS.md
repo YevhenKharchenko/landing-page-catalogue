@@ -1,7 +1,16 @@
 # Landing Page Catalogue
 
-Current through Stage 32.3.
+**Stage 32.3 is complete. Active development is paused. The catalogue is ready for practical use.**
+
 The figures below describe the last recorded catalogue snapshot.
+
+## Proposed priorities
+
+1. Validate catalogue-assisted implementation during the next 3–5 real landing-page projects. Record what was reused and where retrieval fell short.
+2. Optimize MCP token consumption only if practical use reveals excessive response sizes or context overhead.
+3. Introduce requirement-aware implementation ranking only if existing retrieval proves insufficient for selecting reusable implementations.
+
+See [deferred proposals](docs/HISTORY.md#stage-323-cycle-close) for earlier ideas.
 
 ## Where to look
 
@@ -71,41 +80,11 @@ The figures below describe the last recorded catalogue snapshot.
 - Exact execution logs, per-model reliability, token use and discovery of all eight tools remain independently unverified.
 - Documentation only. Verification limited to `git diff --check`. No runtime tests repeated.
 
-### Stages 31.6 and 31.7 - Project selection and compact cards
+### Stage 31 - Browsing and comparison
 
-- Cards use full-width 8:5 thumbnails and a wrapping row for sections, menu, carousels and verified accordions.
-- Hero layout remains in filters and previews. Date and legal format remain in previews.
-- Header arrows and the bottom page picker share the current filtered page. Both hide for zero or one page.
-
-### Stage 31.5 - Preview navigation and comparison
-
-- Preview traversal follows filtered sort order across pages. Closing restores the last card and focus.
-- Screenshot preference is tab-scoped, with an in-memory fallback. Missing modes keep their placeholders.
-- Grid and preview share one three-project selection. Narrow comparisons snap to individual columns.
-
-### Stage 31.4 - Lightweight browsing data
-
-- Vite dev and postbuild share validation and exclusions. The UI loads data/browse.json.
-- Only containerAnalysis is omitted. Corrected responsive layouts and screenshot metadata remain.
-- The full endpoint, CLI and MCP retain container evidence. No generated browsing file is tracked.
-- [Measurements](docs/HISTORY.md#stage-314---lightweight-browsing-data) cover payload, parsing and parity.
-
-### Stage 31.3 - Compact Carousel and Structure requirements
-
-- Native disclosures retain active criteria and show editable summaries. Adding a row folds earlier rows.
-- Carousel pairs state and visible slides across widths. Each viewport has separate advanced settings.
-- Structure puts purpose, layout, columns and image placement on one desktop row.
-- [Panel measurements](docs/HISTORY.md#stage-313-panel-measurements) cover the same one-row defaults before and after.
-
-### Stage 31.2 - Compact header and filters
-
-- Stage 31.1 recommended Option A. Branding, count, search and sort share one desktop row.
-- Filter chips precede the panels. Switching Carousel and Structure retains selections.
-- Clear filters preserves search and sort. Reset all restores defaults. Comparisons survive both.
-- Mobile retains the full-screen dialog and persistent actions.
-- First card starts at 140 px on 1024-1440 px test widths and 173 px at 320 and 390.
-- At 768 px the toolbar wraps into two rows of four. Cards and grid are unchanged.
-- See [viewport measurements](docs/HISTORY.md#stage-312--compact-catalogue-header-and-filters).
+- The UI loads lightweight data/browse.json. The full endpoint, CLI and MCP retain container evidence.
+- Preview navigation follows the filtered sort order. Card and preview selections share a three-project limit.
+- See [payload measurements](docs/HISTORY.md#stage-314---lightweight-browsing-data) and [filter layouts](docs/HISTORY.md#stage-312--compact-header-and-filters).
 
 ### Stages 30.1 and 30.2 - Private source mapping
 
@@ -142,12 +121,3 @@ The figures below describe the last recorded catalogue snapshot.
 - Only line-puzzle had a confirmed separate menu backdrop. logicvia remains unknown.
 - Similarity calibration and template-family hypotheses remain experimental.
 - Hosted workflow execution and client registrations still need independent verification.
-
-## Proposed roadmap
-
-**Next priority: Stage 33.**
-
-Proposed follow-ups include Stage 30.3 duplicate IDs and unresolved assets,
-Stage 22.7 carousel calibration, header/footer and legal profile evaluation,
-and adaptive sampling for narrow exposed menu regions.
-See [earlier proposals](docs/HISTORY.md#proposed-next-stage) for context.
