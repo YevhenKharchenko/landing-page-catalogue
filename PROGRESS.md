@@ -1,6 +1,6 @@
 # Landing Page Catalogue
 
-Current through Stage 31.7.
+Current through Stage 32.3.
 The figures below describe the last recorded catalogue snapshot.
 
 ## Where to look
@@ -62,6 +62,14 @@ The figures below describe the last recorded catalogue snapshot.
 - CATALOGUE_SECTION_SOURCES overrides that path. Missing or invalid evidence is optional.
 
 ## Recent milestones
+
+### Stage 32.3 - Cline and OpenRouter
+
+- Added [Windows setup](README.md#configure-cline-with-openrouter) and restored scripts/section-source-index.ts to the lightweight copy list.
+- [Manual results](docs/HISTORY.md#stage-32---cline-and-openrouter) cover digitalplain search and inspection, arczone visual matching and bonusjet and clearpacket section matches.
+- Nested criteria and private source references worked in the reported results. No compatibility changes justified.
+- Exact execution logs, per-model reliability, token use and discovery of all eight tools remain independently unverified.
+- Documentation only. Verification limited to `git diff --check`. No runtime tests repeated.
 
 ### Stages 31.6 and 31.7 - Project selection and compact cards
 
@@ -136,6 +144,8 @@ The figures below describe the last recorded catalogue snapshot.
 - Hosted workflow execution and client registrations still need independent verification.
 
 ## Proposed roadmap
+
+**Next priority: Stage 33.**
 
 Proposed follow-ups include Stage 30.3 duplicate IDs and unresolved assets,
 Stage 22.7 carousel calibration, header/footer and legal profile evaluation,

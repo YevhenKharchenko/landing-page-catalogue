@@ -80,7 +80,7 @@ The [official TypeScript SDK](https://github.com/modelcontextprotocol/typescript
 
 ### Install once
 
-Use Node.js 24.12+ and npm. An existing development checkout with `npm ci` is ready. For a lightweight installation, copy `package.json`, `package-lock.json`, `core/`, `scripts/mcp.ts`, `scripts/similarity.ts` and `scripts/implementation-index.ts`, preserving the paths. Run `npm ci --omit=dev` there. Remote mode needs no `public/` files. Alternatively, once the server is present on the remote branch, use a sparse checkout from a parent directory.
+Use Node.js 24.12+ and npm. An existing development checkout with `npm ci` is ready. For a lightweight installation, copy `package.json`, `package-lock.json`, `core/`, `scripts/mcp.ts`, `scripts/similarity.ts`, `scripts/implementation-index.ts` and `scripts/section-source-index.ts`, preserving the paths. Run `npm ci --omit=dev` there. Remote mode needs no `public/` files. Alternatively, once the server is present on the remote branch, use a sparse checkout from a parent directory.
 
 ```sh
 git clone --filter=blob:none --no-checkout https://github.com/YevhenKharchenko/landing-page-catalogue.git
@@ -124,6 +124,25 @@ claude mcp get catalogue
 ```
 
 Use direct Node invocation for clients. For manual stdio testing from the checkout, `npm run --silent mcp` suppresses the npm banner. The process waits for MCP messages on stdin. Stdout carries only protocol messages and startup errors go to stderr.
+
+### Configure Cline with OpenRouter
+
+In the VS Code extension, select [OpenRouter](https://docs.cline.bot/provider-config/openrouter.md), enter your API key in the provider settings and choose a [free model](https://openrouter.ai/collections/free-models) that supports tool calling. Open [Cline’s MCP settings](https://docs.cline.bot/mcp/mcp-overview.md) and merge the `catalogue` entry into `mcpServers`. Adjust the Windows path to your checkout.
+
+```json
+{
+  "mcpServers": {
+    "catalogue": {
+      "command": "node",
+      "args": ["C:/Projects/landing-page-catalogue/scripts/mcp.ts"]
+    }
+  }
+}
+```
+
+Use the absolute path to `node.exe` if VS Code cannot find Node. This example uses the local snapshot. For remote data, add `env` under `catalogue` with the same `CATALOGUE_URL` shown above. Keep the OpenRouter key in Cline.
+
+Try asking Cline to use `search_projects` for `digitalplain` with `limit: 1`. Keep shortlists small to conserve context. Tool results may share source paths with the provider. [Reported manual results](docs/HISTORY.md#stage-32---cline-and-openrouter) cover four tools, including nested criteria and private source references. Model reliability, token use and discovery of all eight tools remain unverified.
 
 ### Tools
 

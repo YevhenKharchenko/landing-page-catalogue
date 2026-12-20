@@ -819,3 +819,19 @@ Chromium measured all 296 cards across 13 pages at each width. Values are CSS pi
 | 1440 | 4 | 296.5 x 185.3 | 314.5 x 196.6 | 331.1 | 300.6 | 296 to 0 |
 
 No card overflow. All images retained 8:5 proportions. At 280 px, checked after implementation only, 168 cards wrapped without overflow. Accordion labels matched all 172 positive component records and stayed absent on the 13 FAQ-only projects. Type checking and all eight browsing tests passed. Full suite and production build skipped for UI-only changes.
+
+## Stage 32 - Cline and OpenRouter
+
+Stage 32.1 found that Cline’s local stdio configuration fits the existing Node server. Absolute script paths allow startup from another workspace. All eight tools return structured content and equivalent JSON text. Full project analysis can consume substantial context, so the assessment recommended limits of one or two for shortlists.
+
+The user reported these manual results from Cline with OpenRouter.
+
+| Tool | Reported result |
+| --- | --- |
+| `search_projects` and `get_project` | Found and inspected digitalplain |
+| `match_visual_family` | arczone scored 100 with 100% coverage |
+| `match_sections` | bonusjet and clearpacket each scored 100 with 100% coverage. Results included HTML line ranges, styles, scripts and asset references. |
+
+Nested criteria and retrieval from the private source index worked in the reported results. Exact execution logs, model-specific reliability, token consumption and discovery of all eight tools were not independently verified.
+
+Stage 32.3 documented [Cline setup](../README.md#configure-cline-with-openrouter) and added the required `scripts/section-source-index.ts` module to the lightweight installation list. The mapping data remains optional. No server changes were justified. Verification was limited to `git diff --check` without repeating runtime tests.
