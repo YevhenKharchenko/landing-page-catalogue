@@ -177,6 +177,20 @@ When the local inspection cache lacks a matching tree, desktop analysis retains 
 
 For a single block, combine a layout phrase, placement, column count and optional section label. For example, `card grid 3 columns` and `three-column card grids` require one three-column grid. `features split text image right` requires the image on the right in the features split. Standalone carousel and accordion terms remain project-wide component searches. Use a profile for constraints across multiple blocks.
 
+### Stage 28.3 — Desktop grids with mobile carousels
+
+The structural, carousel and container extractors recheck desktop `analysis.sectionLayouts` after a successful refresh. A desktop `carousel` can become a `card-grid` when a single instance is static on desktop, interactive on mobile and linked to the same section in both views. The correction requires current records with no pending refresh, matching track and section identities, all slides measured and no partial desktop slides.
+
+Columns come from the first measured row. Cards must have comparable widths (within 5%), align at their tops or vertical centers within 2 CSS pixels, and have consistent horizontal spacing without significant overlap. Later rows must line up. A shorter final row may be left-aligned, centered or right-aligned. Stacked, staggered or conflicting arrangements keep their existing classification.
+
+Digitalplain Features has four desktop cards arranged in two rows of two. Its mobile carousel remains interactive. The following query combines the desktop section filter and a project-level carousel requirement. These filters are evaluated independently.
+
+```sh
+npm run catalogue -- search --section "purposes=features gridColumns=2" --carousel "role=features desktop.state=static mobile.state=interactive"
+```
+
+Web and CLI structural filters and MCP `search_projects` and `match_design` use the corrected rows. Carousel instance data, component flags and matching weights are unchanged. The initial correction updated 157 sections in 102 projects and left 17 candidates unchanged.
+
 ### Legal page filters
 
 | CLI search flag | MCP search or design profile key | Values |
@@ -515,7 +529,7 @@ The shared browser prepares each landing page in fresh desktop (1440 × 900) and
 - `content.width` excludes borders and padding. `left` and `right` measure each gutter from the viewport edge, in CSS pixels. `alignment` describes box position (full-width, center within 1 px, otherwise left or right by smaller gutter). The extractor follows structural containers and single in-flow wrappers, retaining separate title and body paths. A spanning picture alongside a dedicated content wrapper is treated as media. Conflicting path bounds, transforms and overflow outside the viewport can leave content null. Wrapper conventions and decorative siblings can affect selection. Individual text lines and carousel slides may be narrower.
 - Optional `staticTracks` stores evidence for already-static Swiper instances from current carousel analysis. Each track retains its carousel `id`, source `sectionIndex` and visible slide boxes in DOM order. Slide `x` and `y` are offsets from the wrapper, with `width` and `height` in CSS pixels. Rows can be examined without replaying the carousel. Hidden slides and unresolved roots are skipped. An empty array means no boxes were retained. Missing evidence (including the eight reused pilot pairs) does not trigger a refresh or establish a layout classification.
 
-The eight Stage 28.1 pairs were promoted from the ignored pilot report without a browser visit. The report is no longer required. Wideharborcrest Contact retains different title/body widths on desktop (1200/1440) and mobile (343/375), with null summary content.
+The eight Stage 28.1 pairs were promoted from the ignored pilot report without a browser visit. Stage 28.3 subsequently added only the nine missing static desktop tracks. The report is no longer required. Wideharborcrest Contact retains different title/body widths on desktop (1200/1440) and mobile (343/375), with null summary content.
 
 The initial backfill reached 296 current projects after 288 new measurements and 10 successful retries in about 13 min 45 s. The final dry run queued zero. Of 5,484 regions, 5,358 have a single effective width. The remaining 124 sections have conflicting paths and two header observations have transforms. Fourteen mobile sections lack an unambiguous index. New visits captured 737 slide boxes across 167 static track observations. No layout classifications changed.
 

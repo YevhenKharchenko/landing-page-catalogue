@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { correctDesktopGrids } from '../core/responsive-grid.ts'
 import { analysisVersion, currentAnalysis, hasMenuCapture, isAnalysis, needsAnalysis } from '../core/analysis.ts'
 import type { Catalogue, Project } from '../core/catalogue.ts'
 import type { Evidence } from '../core/evidence.ts'
@@ -52,6 +53,7 @@ export async function analyse(catalogue: Catalogue, selected: Project[], force =
         if (!isAnalysis(analysis)) throw new Error('Invalid analysis')
         p.analysis = analysis
         delete p.analysisPending
+        correctDesktopGrids(p)
         console.log(p.fullName, analysis.heroLayout, analysis.sectionCount)
       } catch (error) {
         failures++

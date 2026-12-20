@@ -1,4 +1,5 @@
 import { currentAnalysis } from '../core/analysis.ts'
+import { correctDesktopGrids } from '../core/responsive-grid.ts'
 import { carouselVersion, isCarouselAnalysis, needsCarouselAnalysis, type CarouselAnalysis } from '../core/carousel.ts'
 import type { Catalogue, Project } from '../core/catalogue.ts'
 import { resolveProject } from '../core/search.ts'
@@ -30,6 +31,7 @@ export async function analyseCarousels(catalogue: Catalogue, selected: Project[]
     if (!isCarouselAnalysis(result)) throw Error('Invalid carousel measurement')
     p.carouselAnalysis = result
     delete p.carouselAnalysisPending
+    correctDesktopGrids(p)
     console.log('Carousel indexed', ++completed + '/' + jobs.length, p.fullName, result.status, result.carousels.length)
   }
   const queue = jobs.values()

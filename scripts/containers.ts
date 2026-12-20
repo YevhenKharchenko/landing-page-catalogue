@@ -1,4 +1,5 @@
 import type { Page } from 'playwright'
+import { correctDesktopGrids } from '../core/responsive-grid.ts'
 import { currentAnalysis, type Analysis } from '../core/analysis.ts'
 import { currentCarouselAnalysis } from '../core/carousel.ts'
 import type { Catalogue, Project } from '../core/catalogue.ts'
@@ -154,6 +155,7 @@ export async function analyseContainers(catalogue: Catalogue, selected: Project[
     if (!isContainerView(pair.desktop) || !isContainerView(pair.mobile)) throw Error('Invalid container geometry')
     p.containerAnalysis = { version: containerVersion, ...pair }
     delete p.containerAnalysisPending
+    correctDesktopGrids(p)
   }, p => { p.containerAnalysisPending = true }, 'prepare')
   await saveCatalogue(catalogue)
   return failures

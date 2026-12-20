@@ -99,6 +99,16 @@
 
 ## Verification and limitations
 
+### Stage 28.3 — Desktop grid and mobile carousel correction
+
+Reused 165 desktop tracks and measured only nine missing tracks on six desktop pages. All 174 static desktop instances were interactive on mobile. Corrected 157 desktop carousel rows across 102 projects (109 single-row, 48 multi-row). Column distribution was 16 two-column, 72 three-column, 35 four-column, 24 five-column and 10 six-column. Digitalplain Features measured x = 0, 350 and y = 0, 281, confirming two columns across two rows.
+
+Structural, container and carousel refreshes apply the same correction using current, uniquely linked evidence and aligned slide boxes. The initial catalogue comparison verified that only the nine track additions and the 157 layout/column pairs changed. Applying the correction again made no changes. No scoring, controls, mobile behavior or screenshot changes.
+
+Seventeen cases across 15 projects stayed unchanged. Sixteen carousel sections had irregular widths, spacing, offsets or row lengths. Acheckabout Process was a single vertical stack with an existing split layout. The local per-section report is `discovery/stage28-3-corrections.json`.
+
+**Verification.** All 130 tests, type checking and the production build passed. Regression coverage includes single and multiple rows, ambiguous geometry, reordered mobile sections, stale evidence, Digitalplain Features and agreement across structural filters, CLI and MCP matching.
+
 ### Stage 28.2 — Incremental container geometry
 
 Promoted all eight validated pilot pairs without visits. Optional `containerAnalysis` v1 stores the original views with revision and deployment URL under each catalogue project. Classification preserves prior evidence. Sync runs after carousel indexing, reports `containerFailures` and retries missing, outdated or pending pairs. A failed visit retains the previous pair and sets `containerAnalysisPending`. Only a valid pair clears it.
@@ -612,7 +622,7 @@ Treat absent FAQ or Privacy Policy sections as optional and distinguish absence 
 
 ## Proposed next stage
 
-Stage 28.3 (proposed) — Validate desktop grid versus mobile carousel evidence on linked sections, including wrapping and controls. Keep unresolved branches separate.
+Stage 28.4 (proposed) — Review the irregular rows against saved views before extending grid detection.
 
 Stage 22.7 (proposed) — Calibrate carousel preferences with additional design profiles and review unresolved interaction evidence.
 

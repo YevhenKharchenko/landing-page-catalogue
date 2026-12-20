@@ -73,8 +73,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -706,7 +706,39 @@
                 }
               ]
             ]
-          }
+          },
+          "staticTracks": [
+            {
+              "id": "html>body:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(1)",
+              "sectionIndex": 4,
+              "slides": [
+                {
+                  "x": 0,
+                  "y": 0,
+                  "width": 256,
+                  "height": 122.390625
+                },
+                {
+                  "x": 288,
+                  "y": 0,
+                  "width": 256,
+                  "height": 122.390625
+                },
+                {
+                  "x": 576,
+                  "y": 0,
+                  "width": 256,
+                  "height": 122.390625
+                },
+                {
+                  "x": 864,
+                  "y": 0,
+                  "width": 256,
+                  "height": 122.390625
+                }
+              ]
+            }
+          ]
         },
         "mobile": {
           "viewport": {
@@ -9596,8 +9628,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -10452,7 +10484,39 @@
                 }
               ]
             ]
-          }
+          },
+          "staticTracks": [
+            {
+              "id": "html>body:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)",
+              "sectionIndex": 4,
+              "slides": [
+                {
+                  "x": 0,
+                  "y": 0,
+                  "width": 256,
+                  "height": 122.390625
+                },
+                {
+                  "x": 288,
+                  "y": 0,
+                  "width": 256,
+                  "height": 122.390625
+                },
+                {
+                  "x": 576,
+                  "y": 0,
+                  "width": 256,
+                  "height": 122.390625
+                },
+                {
+                  "x": 864,
+                  "y": 0,
+                  "width": 256,
+                  "height": 122.390625
+                }
+              ]
+            }
+          ]
         },
         "mobile": {
           "viewport": {
@@ -16428,8 +16492,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -17943,18 +18007,18 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -20376,8 +20440,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -21199,7 +21263,33 @@
                 }
               ]
             ]
-          }
+          },
+          "staticTracks": [
+            {
+              "id": "html>body:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)",
+              "sectionIndex": 1,
+              "slides": [
+                {
+                  "x": 158.5,
+                  "y": 0,
+                  "width": 309,
+                  "height": 394
+                },
+                {
+                  "x": 497.5,
+                  "y": 0,
+                  "width": 309,
+                  "height": 394
+                },
+                {
+                  "x": 836.5,
+                  "y": 0,
+                  "width": 309,
+                  "height": 394
+                }
+              ]
+            }
+          ]
         },
         "mobile": {
           "viewport": {
@@ -21844,28 +21934,28 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -26800,8 +26890,8 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -26820,8 +26910,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -32101,18 +32191,18 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -33120,7 +33210,87 @@
                 }
               ]
             ]
-          }
+          },
+          "staticTracks": [
+            {
+              "id": "html>body:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)",
+              "sectionIndex": 1,
+              "slides": [
+                {
+                  "x": 0,
+                  "y": 0,
+                  "width": 326,
+                  "height": 254
+                },
+                {
+                  "x": 350,
+                  "y": 0,
+                  "width": 326,
+                  "height": 254
+                },
+                {
+                  "x": 0,
+                  "y": 281,
+                  "width": 326,
+                  "height": 254
+                },
+                {
+                  "x": 350,
+                  "y": 281,
+                  "width": 326,
+                  "height": 254
+                }
+              ]
+            },
+            {
+              "id": "html>body:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(3)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)",
+              "sectionIndex": 2,
+              "slides": [
+                {
+                  "x": 75.5,
+                  "y": 0,
+                  "width": 355,
+                  "height": 403.984375
+                },
+                {
+                  "x": 510.5,
+                  "y": 0,
+                  "width": 355,
+                  "height": 403.984375
+                },
+                {
+                  "x": 945.5,
+                  "y": 0.359375,
+                  "width": 355,
+                  "height": 403.25
+                }
+              ]
+            },
+            {
+              "id": "html>body:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(4)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)",
+              "sectionIndex": 3,
+              "slides": [
+                {
+                  "x": 0.5,
+                  "y": 0,
+                  "width": 437,
+                  "height": 236
+                },
+                {
+                  "x": 469.5,
+                  "y": 0,
+                  "width": 437,
+                  "height": 236
+                },
+                {
+                  "x": 938.5,
+                  "y": 0,
+                  "width": 437,
+                  "height": 236
+                }
+              ]
+            }
+          ]
         },
         "mobile": {
           "viewport": {
@@ -35186,8 +35356,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -37816,8 +37986,8 @@
             "imagePlacement": "full-width"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -39055,7 +39225,45 @@
                 }
               ]
             ]
-          }
+          },
+          "staticTracks": [
+            {
+              "id": "html>body:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(3)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)",
+              "sectionIndex": 2,
+              "slides": [
+                {
+                  "x": 36,
+                  "y": 0,
+                  "width": 200,
+                  "height": 406
+                },
+                {
+                  "x": 268,
+                  "y": 0,
+                  "width": 200,
+                  "height": 406
+                },
+                {
+                  "x": 500,
+                  "y": 0,
+                  "width": 200,
+                  "height": 406
+                },
+                {
+                  "x": 732,
+                  "y": 0,
+                  "width": 200,
+                  "height": 406
+                },
+                {
+                  "x": 964,
+                  "y": 0,
+                  "width": 200,
+                  "height": 406
+                }
+              ]
+            }
+          ]
         },
         "mobile": {
           "viewport": {
@@ -40114,8 +40322,8 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -40124,8 +40332,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -51187,8 +51395,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 6,
             "imagePlacement": null
           },
           {
@@ -59948,18 +60156,18 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -61721,13 +61929,13 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": "background"
           },
           {
@@ -63380,13 +63588,13 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -72217,8 +72425,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
@@ -75715,8 +75923,8 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -79229,8 +79437,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -82784,8 +82992,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -85775,8 +85983,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -96872,8 +97080,8 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -100301,8 +100509,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 6,
             "imagePlacement": null
           },
           {
@@ -103738,8 +103946,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 6,
             "imagePlacement": null
           },
           {
@@ -111474,8 +111682,8 @@
             "imagePlacement": "both-sides"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -111484,8 +111692,8 @@
             "imagePlacement": "below"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -111494,8 +111702,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -114758,8 +114966,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
@@ -123801,8 +124009,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -125313,8 +125521,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -127005,8 +127213,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": "background"
           },
           {
@@ -132911,8 +133119,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -145719,8 +145927,8 @@
             "imagePlacement": "full-width"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -148996,8 +149204,8 @@
             "imagePlacement": "full-width"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -152233,8 +152441,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -153708,8 +153916,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -155183,8 +155391,8 @@
             "imagePlacement": "alternating"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -161745,8 +161953,8 @@
             "imagePlacement": "full-width"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -163610,8 +163818,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": "full-width"
           },
           {
@@ -167276,8 +167484,8 @@
             "imagePlacement": "full-width"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -170615,8 +170823,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -170625,8 +170833,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -173943,8 +174151,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -176950,23 +177158,23 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -179233,23 +179441,23 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -181516,23 +181724,23 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -187092,8 +187300,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
@@ -188755,8 +188963,8 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -196590,13 +196798,13 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
@@ -197625,7 +197833,75 @@
                 }
               ]
             ]
-          }
+          },
+          "staticTracks": [
+            {
+              "id": "html>body:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)",
+              "sectionIndex": 4,
+              "slides": [
+                {
+                  "x": 149.5,
+                  "y": 0,
+                  "width": 347,
+                  "height": 176.75
+                },
+                {
+                  "x": 546.5,
+                  "y": 0,
+                  "width": 347,
+                  "height": 176.75
+                },
+                {
+                  "x": 943.5,
+                  "y": 0,
+                  "width": 347,
+                  "height": 197.4375
+                }
+              ]
+            },
+            {
+              "id": "html>body:nth-of-type(1)>main:nth-of-type(1)>section:nth-of-type(6)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)",
+              "sectionIndex": 5,
+              "slides": [
+                {
+                  "x": 57,
+                  "y": 0,
+                  "width": 458,
+                  "height": 248
+                },
+                {
+                  "x": 565,
+                  "y": 0,
+                  "width": 458,
+                  "height": 248
+                },
+                {
+                  "x": 57,
+                  "y": 278,
+                  "width": 458,
+                  "height": 248
+                },
+                {
+                  "x": 565,
+                  "y": 278,
+                  "width": 458,
+                  "height": 248
+                },
+                {
+                  "x": 57,
+                  "y": 556,
+                  "width": 458,
+                  "height": 248
+                },
+                {
+                  "x": 565,
+                  "y": 556,
+                  "width": 458,
+                  "height": 248
+                }
+              ]
+            }
+          ]
         },
         "mobile": {
           "viewport": {
@@ -204652,8 +204928,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": "background"
           },
           {
@@ -211742,8 +212018,8 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -211752,8 +212028,8 @@
             "imagePlacement": "below"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 6,
             "imagePlacement": null
           },
           {
@@ -213510,8 +213786,8 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 6,
             "imagePlacement": null
           },
           {
@@ -215356,8 +215632,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": "full-width"
           },
           {
@@ -218180,8 +218456,8 @@
             "imagePlacement": "below"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -220980,8 +221256,8 @@
             "imagePlacement": "below"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -220995,8 +221271,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -234136,8 +234412,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -247518,8 +247794,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -249452,13 +249728,13 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 6,
             "imagePlacement": null
           },
           {
@@ -254464,13 +254740,13 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -254484,8 +254760,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -272806,13 +273082,13 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": "below"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -272821,13 +273097,13 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": "background"
           },
           {
@@ -277077,8 +277353,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
@@ -281892,8 +282168,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -290183,8 +290459,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 6,
             "imagePlacement": null
           },
           {
@@ -305225,18 +305501,18 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -318769,8 +319045,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -318804,8 +319080,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -321366,8 +321642,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
@@ -321381,8 +321657,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -321391,8 +321667,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
@@ -323944,8 +324220,8 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 6,
             "imagePlacement": null
           },
           {
@@ -323964,8 +324240,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -327512,8 +327788,8 @@
             "imagePlacement": "full-width"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -329169,8 +329445,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -330838,8 +331114,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": "background"
           },
           {
@@ -337601,13 +337877,13 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -342863,8 +343139,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -346466,8 +346742,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -352165,8 +352441,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -358624,8 +358900,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -360470,8 +360746,8 @@
             "imagePlacement": "left"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -371510,8 +371786,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -374200,8 +374476,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -405821,13 +406097,13 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": "background"
           },
           {
@@ -414498,8 +414774,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -429511,8 +429787,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -432383,13 +432659,13 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -434323,8 +434599,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -435940,8 +436216,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -437692,8 +437968,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": "background"
           },
           {
@@ -440944,13 +441220,13 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -445713,8 +445989,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -451380,8 +451656,13 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
+            "imagePlacement": "background"
+          },
+          {
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": "background"
           },
           {
@@ -451390,13 +451671,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
-            "imagePlacement": "background"
-          },
-          {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": "background"
           },
           {
@@ -455450,8 +455726,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -458982,8 +459258,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -464161,8 +464437,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -466202,8 +466478,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -474226,8 +474502,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -474236,13 +474512,13 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -476070,8 +476346,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
@@ -476080,8 +476356,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -486120,8 +486396,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -491006,13 +491282,13 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -499806,8 +500082,8 @@
             "imagePlacement": "above"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -511332,8 +511608,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -511367,8 +511643,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 2,
             "imagePlacement": null
           },
           {
@@ -513384,8 +513660,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": "background"
           },
           {
@@ -515121,8 +515397,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -516701,8 +516977,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -518497,8 +518773,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {
@@ -520032,13 +520308,13 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -520052,8 +520328,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 3,
             "imagePlacement": null
           },
           {
@@ -525110,8 +525386,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 6,
             "imagePlacement": null
           },
           {
@@ -530138,8 +530414,8 @@
             "imagePlacement": "right"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 6,
             "imagePlacement": null
           },
           {
@@ -530153,8 +530429,8 @@
             "imagePlacement": null
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 4,
             "imagePlacement": null
           },
           {
@@ -544099,8 +544375,8 @@
             "imagePlacement": "background"
           },
           {
-            "layout": "carousel",
-            "columns": null,
+            "layout": "card-grid",
+            "columns": 5,
             "imagePlacement": null
           },
           {

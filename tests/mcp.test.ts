@@ -258,6 +258,8 @@ test('carousel and footer profiles give identical scores and ranking across core
   t.after(() => rm(dir, { recursive: true, force: true }))
   const file = resolve(dir, 'profile.json')
   for (const profile of [
+    { schemaVersion: 1, sections: [{ purpose: 'features', layout: 'card-grid', columns: 2 }],
+      carousels: [{ role: 'features', desktop: { state: 'static' }, mobile: { state: 'interactive' } }] },
     { schemaVersion: 1, carousels: [{ role: 'gallery', mobile: { centered: true, swipe: true } }], carouselCount: 2 },
     { schemaVersion: 1, desktopFooter: { hasContact: true, navigation: 'vertical' },
       mobileFooter: { legalLayout: 'vertical', legalLinkCount: 3, hasStoreBadge: false } },
@@ -312,6 +314,8 @@ test('shared filters, CLI and all MCP pages return the same projects', async t =
     await compare({ sectionConstraints: [{ gridColumns: [3], purposes: purpose ? [purpose] : undefined }] },
       ['--section', 'gridColumns=3' + (purpose ? ' purposes=' + purpose : '')])
   }
+  await compare({ sectionConstraints: [{ gridColumns: [2], purposes: ['features'] }] },
+    ['--section', 'gridColumns=2 purposes=features'])
   await compare({ sectionConstraints: [{ layouts: ['card-grid'] }, { gridColumns: [3] }] },
     ['--section', 'layouts=card-grid', '--section', 'gridColumns=3'])
   await compare({ sectionConstraints: [
