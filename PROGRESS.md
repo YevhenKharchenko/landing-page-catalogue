@@ -1,6 +1,6 @@
 # Landing Page Catalogue
 
-**Stage 32.3 is complete. Active development is paused. The catalogue is ready for practical use.**
+**Stage 32.4 is complete. Active development is paused. The catalogue is ready for practical use.**
 
 The figures below describe the last recorded catalogue snapshot.
 
@@ -71,6 +71,13 @@ See [deferred proposals](docs/HISTORY.md#stage-323-cycle-close) for earlier idea
 - CATALOGUE_SECTION_SOURCES overrides that path. Missing or invalid evidence is optional.
 
 ## Recent milestones
+
+### Stage 32.4 - Favicon and focused secrets audit
+
+- Added public/favicon.svg using the UI accent. Production build passed. Offline Chromium loaded the built icon under the Pages subpath at 16×16 and 32×32.
+- scripts/sync.ts clears GITHUB_TOKEN after GitHub client setup to prevent browser subprocess inheritance. The focused offline sync test passed.
+- No tracked .env files or apparent credential leaks in reviewed code, workflow or scanned assets. Client environment access uses BASE_URL only. No private discovery files found in public/ or dist/.
+- No local secret scanner was available for Git history. Hosted logs and screenshot pixels were not inspected. Pattern checks cannot rule out all secrets.
 
 ### Stage 32.3 - Cline and OpenRouter
 

@@ -40,6 +40,9 @@ globalThis.fetch = async input => {
 // Use real Chromium and WebP encoding, with all site requests fulfilled offline.
 const launch = chromium.launch.bind(chromium)
 chromium.launch = async options => {
+  if (/[\\/]sync\.ts$/.test(process.argv[1]) && 'GITHUB_TOKEN' in process.env) {
+    throw new Error('Sync must clear GITHUB_TOKEN before browser launch')
+  }
   console.log('browser launch')
   const browser = await launch(options)
   const newPage = browser.newPage.bind(browser)

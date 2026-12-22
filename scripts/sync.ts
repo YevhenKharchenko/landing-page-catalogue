@@ -27,6 +27,8 @@ const statePath = 'sync-state.json'
 async function main() {
   const { config, catalogue, account } = await settings()
   const client = github()
+  // Keep the sync credential out of browser subprocesses launched below.
+  delete process.env.GITHUB_TOKEN
   const raw = await readOptional(statePath)
   const state = raw && JSON.parse(raw.toString())
   if (state && (state.schemaVersion !== 1 || !state.checks)) throw new Error('Invalid sync state')
