@@ -2577,6 +2577,14 @@
       "revision": "706dc1992e439fa6f1fdf3a8ded0971b740b0e5f",
       "included": false,
       "decision": "needs review"
+    },
+    "yevhenkharchenko/manzhosiv-yar": {
+      "pushedAt": "2026-12-28T10:45:16Z",
+      "branch": "main",
+      "url": "https://yevhenkharchenko.github.io/manzhosiv-yar/",
+      "revision": "1a2d89bea61c904023dcc0aca26017b28ab5995f",
+      "included": false,
+      "decision": "needs review"
     }
   }
 }
